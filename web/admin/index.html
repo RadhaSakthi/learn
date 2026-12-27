@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Admin Dashboard · Radhasakthi Learning Hub</title>
+  <link rel="stylesheet" href="/shared/platform.css" />
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --ok: #16a34a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 20px 16px 56px; }
+    .head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .head-row h1 { margin: 0; font-size: 22px; font-weight: 800; }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    select, input[type="search"] {
+      font-family: inherit;
+      font-size: 13px;
+      padding: 8px 11px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--ink);
+    }
+    .btn {
+      border: 1px solid transparent;
+      background: var(--primary);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .btn-soft { background: #fff; color: var(--ink); border-color: var(--border); }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .kpi-val { font-size: 26px; font-weight: 800; line-height: 1.1; }
+    .kpi-lbl { font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 4px; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      overflow-x: auto;
+    }
+    .panel h2 { margin: 0 0 12px; font-size: 16px; font-weight: 800; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    tr.clickable:hover { background: #f8fafc; cursor: pointer; }
+    .user-cell { display: flex; align-items: center; gap: 9px; }
+    .user-cell img { width: 28px; height: 28px; border-radius: 999px; object-fit: cover; background: #e2e8f0; }
+    .sub-txt { font-size: 11.5px; color: var(--muted); }
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+    .pill-ok { background: #dcfce7; color: #166534; }
+    .bar { width: 90px; height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 6px; }
+    .bar-fill { height: 100%; background: var(--primary); }
+    .denied {
+      max-width: 480px;
+      margin: 60px auto;
+      background: #fff;
+      border: 1px solid #fecaca;
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+    }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 500;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 620px; max-height: 85vh; overflow-y: auto;
+      background: #fff; border-radius: 18px; padding: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" id="admin-root" style="display:none;">
+    <div class="head-row">
+      <div>
+        <h1>📊 Learning Platform Admin Dashboard</h1>
+        <div class="sub-txt" id="last-refresh">Loading live DynamoDB data...</div>
+      </div>
+      <div class="controls">
+        <select id="app-filter">
+          <option value="all">All Apps</option>
+        </select>
+        <input type="search" id="search-input" placeholder="Search student name or email..." />
+        <button class="btn btn-soft" id="btn-refresh">↻ Refresh</button>
+        <button class="btn" id="btn-csv">⬇ Export CSV</button>
+      </div>
+    </div>
+
+    <div class="kpis" id="kpi-row"></div>
+
+    <div class="panel">
+      <h2>👩‍🎓 Student Progress &amp; Engagement</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Student</th>
+            <th>Apps</th>
+            <th>Mastery</th>
+            <th>Tasks</th>
+            <th>Streak</th>
+            <th>Logins</th>
+            <th>Last Active</th>
+          </tr>
+        </thead>
+        <tbody id="students-tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <h2>🕒 Recent Login &amp; App Activity (Latest 100)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Student</th>
+            <th>App</th>
+            <th>Event</th>
+            <th>Device</th>
+          </tr>
+        </thead>
+        <tbody id="logins-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="denied" id="denied-box" style="display:none;">
+    <h2>🔒 Admin Access Required</h2>
+    <p>Your signed-in Google account is not on the administrator list for this dashboard.</p>
+    <p><a href="/" class="btn" style="text-decoration:none; display:inline-block;">← Back to Learning Hub</a></p>
+  </div>
+
+  <div class="modal-bg" id="detail-modal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h2 style="margin:0; font-size:18px;" id="modal-title">Student Details</h2>
+        <button class="btn btn-soft" onclick="closeModal()">Close</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/shared/config.js"></script>
+  <script src="/shared/platform.js"></script>
+  <script>
+    let currentData = null;
+
+    function esc(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function fmtTime(iso) {
+      if (!iso) return "—";
+      try {
+        return new Date(iso).toLocaleString();
+      } catch (_) {
+        return iso;
+      }
+    }
+
+    function closeModal() {
+      document.getElementById("detail-modal").classList.remove("open");
+    }
+
+    async function openStudentDetail(userId) {
+      const modal = document.getElementById("detail-modal");
+      const body = document.getElementById("modal-body");
+      modal.classList.add("open");
+      body.innerHTML = "<p>Loading student record...</p>";
+      try {
+        const d = await LearnPlatform.apiFetch(`/admin/users/${encodeURIComponent(userId)}`);
+        document.getElementById("modal-title").textContent = `${d.profile.name} (${d.profile.email})`;
+        body.innerHTML = `
+          <p class="sub-txt">First login: ${fmtTime(d.profile.firstLoginAt)} · Last login: ${fmtTime(d.profile.lastLoginAt)} · Total sign-ins: ${d.profile.loginCount}</p>
+          <h3 style="margin:14px 0 8px; font-size:14px;">App Progress</h3>
+          ${d.progress.length ? d.progress.map(p => `
+            <div style="border:1px solid var(--border); border-radius:10px; padding:10px; margin-bottom:8px;">
+              <strong>${esc(p.appId)}</strong> — ${p.summary.completionPct || 0}% mastery
+              (${p.summary.masteredCount || 0}/${p.summary.totalCount || 0} cards · ${p.summary.tasksDone || 0}/${p.summary.tasksTotal || 0} tasks · 🔥 ${p.summary.streakDays || 0}d streak)
+              <div class="sub-txt">Updated: ${fmtTime(p.updatedAt)}</div>
+            </div>
+          `).join("") : `<p class="sub-txt">No saved app progress yet.</p>`}
+          <h3 style="margin:14px 0 8px; font-size:14px;">Recent Login / App Open History</h3>
+          <table>
+            <thead><tr><th>Time</th><th>App</th><th>Event</th><th>Device</th></tr></thead>
+            <tbody>
+              ${d.logins.map(l => `
+                <tr>
+                  <td>${fmtTime(l.timestamp)}</td>
+                  <td><span class="pill">${esc(l.appId)}</span></td>
+                  <td>${esc(l.eventKind)}</td>
+                  <td>${esc(l.device)}</td>
+                </tr>
+              `).join("") || `<tr><td colspan="4" class="sub-txt">No events</td></tr>`}
+            </tbody>
+          </table>
+        `;
+      } catch (err) {
+        body.innerHTML = `<p style="color:#dc2626;">${esc(err.message)}</p>`;
+      }
+    }
+
+    function renderTable() {
+      if (!currentData) return;
+      const q = document.getElementById("search-input").value.trim().toLowerCase();
+      const users = (currentData.users || []).filter(u =>
+        !q || (u.name || "").toLowerCase().includes(q) || (u.email || "").toLowerCase().includes(q)
+      );
+
+      document.getElementById("students-tbody").innerHTML = users.length ? users.map(u => {
+        const primary = (u.progress && u.progress[0]) ? u.progress[0].summary : null;
+        const pct = primary ? (primary.completionPct || 0) : 0;
+        const mastered = primary ? `${primary.masteredCount || 0}/${primary.totalCount || 0}` : "—";
+        const tasks = primary ? `${primary.tasksDone || 0}/${primary.tasksTotal || 0}` : "—";
+        const streak = primary ? (primary.streakDays || 0) : 0;
+        const appsHtml = (u.appsUsed || []).map(a => `<span class="pill">${esc(a)}</span>`).join(" ") || `<span class="sub-txt">portal only</span>`;
+        return `
+          <tr class="clickable" onclick="openStudentDetail('${esc(u.userId)}')">
+            <td>
+              <div class="user-cell">
+                ${u.picture ? `<img src="${esc(u.picture)}" alt="" referrerpolicy="no-referrer" />` : ""}
+                <div>
+                  <strong>${esc(u.name || "Student")}</strong>
+                  <div class="sub-txt">${esc(u.email)}</div>
+                </div>
+              </div>
+            </td>
+            <td>${appsHtml}</td>
+            <td>
+              <span class="bar"><span class="bar-fill" style="width:${pct}%;"></span></span>
+              <strong>${pct}%</strong> <span class="sub-txt">(${mastered})</span>
+            </td>
+            <td>${tasks}</td>
+            <td>${streak > 0 ? `🔥 ${streak}d` : "0"}</td>
+            <td>${u.loginCount || 0}</td>
+            <td>${fmtTime(u.lastLoginAt)}</td>
+          </tr>
+        `;
+      }).join("") : `<tr><td colspan="7" class="sub-txt">No students match this filter yet.</td></tr>`;
+
+      document.getElementById("logins-tbody").innerHTML = (currentData.recentLogins || []).length
+        ? currentData.recentLogins.map(l => `
+          <tr>
+            <td>${fmtTime(l.timestamp)}</td>
+            <td><strong>${esc(l.name)}</strong> <span class="sub-txt">${esc(l.email)}</span></td>
+            <td><span class="pill">${esc(l.appId)}</span></td>
+            <td><span class="pill ${l.eventKind === "google_login" ? "pill-ok" : ""}">${esc(l.eventKind)}</span></td>
+            <td>${esc(l.device)}</td>
+          </tr>
+        `).join("")
+        : `<tr><td colspan="5" class="sub-txt">No login activity recorded yet.</td></tr>`;
+    }
+
+    function exportCsv() {
+      if (!currentData) return;
+      const rows = [["Name", "Email", "Apps", "Completion %", "Mastered", "Tasks Done", "Streak Days", "Logins", "First Login", "Last Active"]];
+      for (const u of currentData.users || []) {
+        const s = (u.progress && u.progress[0] && u.progress[0].summary) || {};
+        rows.push([
+          u.name || "",
+          u.email || "",
+          (u.appsUsed || []).join("; "),
+          s.completionPct ?? 0,
+          `${s.masteredCount ?? 0}/${s.totalCount ?? 0}`,
+          `${s.tasksDone ?? 0}/${s.tasksTotal ?? 0}`,
+          s.streakDays ?? 0,
+          u.loginCount ?? 0,
+          u.firstLoginAt || "",
+          u.lastLoginAt || ""
+        ]);
+      }
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `radhasakthi-learn-students-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+    }
+
+    async function loadOverview() {
+      const sel = document.getElementById("app-filter");
+      const appId = sel.value;
+      const qs = appId && appId !== "all" ? `?appId=${encodeURIComponent(appId)}` : "";
+      const data = await LearnPlatform.apiFetch(`/admin/overview${qs}`);
+      currentData = data;
+
+      // Populate app filter options dynamically
+      const prev = sel.value;
+      const known = new Set(["apchem-mp3", ...(data.apps || [])]);
+      sel.innerHTML = `<option value="all">All Apps</option>` +
+        Array.from(known).sort().map(a => `<option value="${esc(a)}">${esc(a)}</option>`).join("");
+      sel.value = prev;
+
+      const k = data.kpis || {};
+      document.getElementById("kpi-row").innerHTML = `
+        <div class="kpi"><div class="kpi-val">${k.totalStudents ?? 0}</div><div class="kpi-lbl">Total Students</div></div>
+        <div class="kpi"><div class="kpi-val">${k.activeToday ?? 0}</div><div class="kpi-lbl">Active Today</div></div>
+        <div class="kpi"><div class="kpi-val">${k.activeLast7Days ?? 0}</div><div class="kpi-lbl">Active Last 7 Days</div></div>
+        <div class="kpi"><div class="kpi-val">${k.totalLogins ?? 0}</div><div class="kpi-lbl">Total Sign-Ins</div></div>
+        <div class="kpi"><div class="kpi-val">${k.averageCompletionPct ?? 0}%</div><div class="kpi-lbl">Avg Mastery</div></div>
+      `;
+      document.getElementById("last-refresh").textContent = `Last updated: ${new Date().toLocaleTimeString()}`;
+      renderTable();
+    }
+
+    LearnPlatform.init({
+      appId: "admin",
+      appTitle: "Admin Dashboard",
+      appIcon: "📊",
+      loadProgress: false,
+      onReady: async ({ user }) => {
+        if (!user.isAdmin) {
+          document.getElementById("denied-box").style.display = "block";
+          return;
+        }
+        document.getElementById("admin-root").style.display = "block";
+        document.getElementById("app-filter").addEventListener("change", loadOverview);
+        document.getElementById("search-input").addEventListener("input", renderTable);
+        document.getElementById("btn-refresh").addEventListener("click", loadOverview);
+        document.getElementById("btn-csv").addEventListener("click", exportCsv);
+        await loadOverview();
+      }
+    });
+  </script>
+</body>
+</html>

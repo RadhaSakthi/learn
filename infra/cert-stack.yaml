@@ -1,0 +1,28 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: ACM TLS certificate in us-east-1 for CloudFront custom domain learn.radhasakthi.com
+
+Parameters:
+  DomainName:
+    Type: String
+    Default: learn.radhasakthi.com
+  HostedZoneId:
+    Type: String
+    Default: Z05509871ZVWNXKE8VN0A
+
+Resources:
+  LearnCertificate:
+    Type: AWS::CertificateManager::Certificate
+    Properties:
+      DomainName: !Ref DomainName
+      ValidationMethod: DNS
+      DomainValidationOptions:
+        - DomainName: !Ref DomainName
+          HostedZoneId: !Ref HostedZoneId
+      Tags:
+        - Key: Project
+          Value: radhasakthi-learn
+
+Outputs:
+  CertificateArn:
+    Description: ARN of the validated ACM certificate in us-east-1
+    Value: !Ref LearnCertificate

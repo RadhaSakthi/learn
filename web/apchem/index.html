@@ -1,0 +1,3335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AP Chem MP3" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>AP Chem · MP3 Study Hub</title>
+  <link id="apple-touch-icon" rel="apple-touch-icon" href="" />
+  <link rel="stylesheet" href="/shared/platform.css" />
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --ink: #0f172a;
+      --ink-2: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --thermo: #ea580c;
+      --thermo-soft: #fff7ed;
+      --thermo-border: #fed7aa;
+      --electro: #7c3aed;
+      --electro-soft: #f5f3ff;
+      --electro-border: #ddd6fe;
+      --soln: #0d9488;
+      --soln-soft: #f0fdfa;
+      --soln-border: #99f6e4;
+      --acid: #475569;
+      --acid-soft: #f1f5f9;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --ok: #16a34a;
+      --ok-soft: #f0fdf4;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+      --radius-sm: 11px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      max-width: 560px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding-bottom: calc(82px + var(--safe-bottom));
+    }
+
+    /* Sticky Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #fff;
+      padding: calc(10px + var(--safe-top)) 14px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      color: #94a3b8;
+    }
+
+    /* Block Day Toggle */
+    .block-toggle {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .block-toggle button {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .block-toggle button.active {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    }
+
+    /* Main Content Area */
+    main {
+      padding: 14px;
+    }
+
+    .view {
+      display: none;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      margin: 0 0 8px;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .section-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 16px 2px 8px;
+    }
+
+    /* Hero Countdown Card */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      border: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      right: -35px;
+      top: -40px;
+      background: radial-gradient(circle, rgba(96, 165, 250, 0.28) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .pill-hero { background: rgba(255, 255, 255, 0.16); color: #e0f2fe; }
+    .pill-urgent { background: #ef4444; color: #fff; }
+    .pill-soon { background: #f59e0b; color: #111827; }
+    .pill-thermo { background: var(--thermo-soft); color: var(--thermo); border: 1px solid var(--thermo-border); }
+    .pill-electro { background: var(--electro-soft); color: var(--electro); border: 1px solid var(--electro-border); }
+    .pill-soln { background: var(--soln-soft); color: var(--soln); border: 1px solid var(--soln-border); }
+    .pill-acid { background: var(--acid-soft); color: var(--acid); border: 1px solid var(--border); }
+    .pill-ok { background: var(--ok-soft); color: var(--ok); }
+    .pill-warn { background: var(--warn-soft); color: var(--warn); }
+    .pill-danger { background: var(--danger-soft); color: var(--danger); }
+
+    .hero h2 {
+      margin: 8px 0 4px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    .hero-countdown {
+      text-align: right;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 6px 11px;
+      min-width: 74px;
+    }
+
+    .hero-countdown .num {
+      display: block;
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.05;
+    }
+
+    .hero-countdown .lbl {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #bfdbfe;
+    }
+
+    .hero-bar-wrap {
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+
+    .hero-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-bottom: 5px;
+      color: #e2e8f0;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .hero .progress-track {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      padding: 9px 13px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.08s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-white { background: #fff; color: #0f172a; }
+    .btn-ghost-light { background: rgba(255, 255, 255, 0.15); color: #fff; border-color: rgba(255, 255, 255, 0.22); }
+    .btn-soft { background: var(--surface-2); color: var(--ink); border-color: var(--border); }
+    .btn-ok { background: var(--ok); color: #fff; }
+    .btn-warn { background: var(--warn-soft); color: #92400e; border-color: #fde68a; }
+    .btn-danger-soft { background: var(--danger-soft); color: var(--danger); border-color: #fecaca; }
+    .btn-sm { font-size: 12px; padding: 6px 10px; border-radius: 9px; }
+    .btn-block { width: 100%; }
+
+    /* Reminder Alert Items */
+    .reminder-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 10px 11px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      font-size: 13.5px;
+    }
+
+    .reminder-item:last-child { margin-bottom: 0; }
+    .reminder-urgent { background: var(--danger-soft); border: 1px solid #fecaca; color: #7f1d1d; }
+    .reminder-warn { background: var(--warn-soft); border: 1px solid #fde68a; color: #78350f; }
+    .reminder-info { background: var(--primary-soft); border: 1px solid #bfdbfe; color: #1e3a8a; }
+    .reminder-ok { background: var(--ok-soft); border: 1px solid #bbf7d0; color: #14532d; }
+
+    .reminder-icon { font-size: 17px; line-height: 1.2; flex-shrink: 0; }
+    .reminder-body strong { display: block; font-size: 13.5px; margin-bottom: 2px; }
+    .reminder-body span { font-size: 12.5px; opacity: 0.92; }
+
+    /* Unit Summary Grid */
+    .unit-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .unit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+    }
+
+    .unit-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .unit-name {
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .unit-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Segmented Controls & Filter Chips */
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #e2e8f0;
+      border-radius: 12px;
+      padding: 3px;
+      margin-bottom: 12px;
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-2);
+      padding: 8px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .segmented button.active {
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+    }
+
+    .chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+
+    .chips::-webkit-scrollbar { display: none; }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink-2);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    /* Priority Standard Accordion / Card */
+    .ps-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .ps-header {
+      width: 100%;
+      background: #fff;
+      border: none;
+      padding: 13px 14px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: inherit;
+    }
+
+    .ps-header-left h3 {
+      margin: 4px 0 2px;
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .ps-header-left p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .ps-chevron {
+      font-size: 18px;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .ps-card.open .ps-chevron {
+      transform: rotate(180deg);
+    }
+
+    .ps-body {
+      display: none;
+      padding: 0 14px 14px;
+      border-top: 1px solid var(--border);
+      background: #fcfdff;
+    }
+
+    .ps-card.open .ps-body {
+      display: block;
+    }
+
+    .sub-heading {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin: 14px 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Know By Heart Pointer Item */
+    .kbh-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 4px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 9px;
+    }
+
+    .kbh-item.status-mastered {
+      border-left-color: var(--ok);
+      background: #fbfffd;
+    }
+
+    .kbh-item.status-review {
+      border-left-color: var(--warn);
+      background: #fffdf7;
+    }
+
+    .kbh-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--ink);
+      margin: 0 0 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .kbh-body {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      margin: 0 0 8px;
+    }
+
+    .kbh-body .eq {
+      display: inline-block;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 2px 0;
+    }
+
+    .kbh-tip {
+      font-size: 12.5px;
+      background: #fefce8;
+      border: 1px solid #fef08a;
+      color: #713f12;
+      border-radius: 8px;
+      padding: 6px 9px;
+      margin-bottom: 8px;
+    }
+
+    .kbh-controls {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .status-btn {
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .status-btn.active-review {
+      background: var(--warn-soft);
+      color: #92400e;
+      border-color: #f59e0b;
+    }
+
+    .status-btn.active-mastered {
+      background: var(--ok-soft);
+      color: #166534;
+      border-color: #22c55e;
+    }
+
+    /* Vocab Chips */
+    .vocab-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .vocab-chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .vocab-chip.checked {
+      background: var(--ok-soft);
+      border-color: #86efac;
+      color: #166534;
+    }
+
+    .vocab-def-box {
+      margin-top: 8px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      font-size: 13px;
+      color: #1e3a8a;
+      display: none;
+    }
+
+    .vocab-def-box.show { display: block; }
+
+    /* Practice Box */
+    .practice-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+    }
+
+    .practice-q {
+      font-size: 13.5px;
+      color: var(--ink);
+      margin: 0 0 8px;
+    }
+
+    .practice-ans {
+      display: none;
+      margin-top: 8px;
+      padding: 9px 10px;
+      background: var(--ok-soft);
+      border: 1px solid #bbf7d0;
+      border-radius: 9px;
+      font-size: 13px;
+      color: #14532d;
+    }
+
+    .practice-ans.show { display: block; }
+
+    .diagram-wrap {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      margin: 8px 0;
+      text-align: center;
+    }
+
+    .diagram-wrap svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Flashcard Drill Mode */
+    .flashcard-shell {
+      perspective: 1000px;
+    }
+
+    .flashcard {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 18px;
+      min-height: 280px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .flashcard-prompt {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.35;
+      margin: 14px 0;
+    }
+
+    .flashcard-answer {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-size: 14.5px;
+      color: var(--ink-2);
+    }
+
+    .flashcard-hint {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--primary);
+      font-weight: 600;
+      margin-top: 16px;
+    }
+
+    .drill-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    /* Schedule Cards */
+    .sched-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 13px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .sched-card.is-test {
+      border: 2px solid #f59e0b;
+      background: #fffdf4;
+    }
+
+    .sched-card.is-past {
+      opacity: 0.72;
+    }
+
+    .sched-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .sched-date {
+      font-weight: 800;
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+
+    .sched-pair {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .sched-activities {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      margin: 4px 0 8px;
+    }
+
+    .task-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 7px 8px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      margin-top: 6px;
+      cursor: pointer;
+    }
+
+    .task-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 1px;
+      accent-color: var(--ok);
+      flex-shrink: 0;
+    }
+
+    .task-row.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .video-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      padding: 5px 9px;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+
+    /* Stats Row */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stat-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 8px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
+    /* Bottom Tab Bar (iOS style) */
+    .tabbar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding: 6px 8px calc(6px + var(--safe-bottom));
+    }
+
+    .tabbar-inner {
+      max-width: 560px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 5px 4px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+
+    .tab-btn .ico {
+      font-size: 20px;
+      line-height: 1.1;
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(84px + var(--safe-bottom));
+      transform: translateX(-50%) translateY(14px);
+      background: #0f172a;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 15px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 90;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-top: 6px;
+    }
+
+    .mini-table th, .mini-table td {
+      border: 1px solid var(--border);
+      padding: 5px 6px;
+      text-align: left;
+    }
+
+    .mini-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+    }
+
+    .steps-list {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+
+    .steps-list li {
+      margin-bottom: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Sticky Bar -->
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="brand">
+          <h1>🧪 AP Chem · MP3</h1>
+          <p id="header-sub">Study Hub · Jan 5 – Mar 12, 2027</p>
+        </div>
+        <div class="block-toggle" role="group" aria-label="Select Block Day">
+          <button id="btn-block-A" type="button" onclick="setBlockDay('A')">1st Day (A)</button>
+          <button id="btn-block-B" type="button" onclick="setBlockDay('B')">2nd Day (B)</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- TAB 1: HOME / TODAY -->
+      <section id="view-home" class="view active"></section>
+
+      <!-- TAB 2: KNOW BY HEART -->
+      <section id="view-kbh" class="view"></section>
+
+      <!-- TAB 3: SCHEDULE & DEADLINES -->
+      <section id="view-schedule" class="view"></section>
+
+      <!-- TAB 4: PROGRESS & REMINDERS -->
+      <section id="view-progress" class="view"></section>
+    </main>
+
+    <!-- Bottom Tab Navigation -->
+    <nav class="tabbar" aria-label="Main Navigation">
+      <div class="tabbar-inner">
+        <button class="tab-btn active" data-tab="home" onclick="switchTab('home')">
+          <span class="ico">🏠</span>
+          <span>Today</span>
+        </button>
+        <button class="tab-btn" data-tab="kbh" onclick="switchTab('kbh')">
+          <span class="ico">🧠</span>
+          <span>By Heart</span>
+        </button>
+        <button class="tab-btn" data-tab="schedule" onclick="switchTab('schedule')">
+          <span class="ico">📅</span>
+          <span>Deadlines</span>
+        </button>
+        <button class="tab-btn" data-tab="progress" onclick="switchTab('progress')">
+          <span class="ico">📈</span>
+          <span>Progress</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="/shared/config.js"></script>
+  <script src="/shared/platform.js"></script>
+  <script>
+    // =========================================================================
+    // 1. DATA MODEL — Directly from Mrs. Wieland's MP3 PDFs (2026-27)
+    // =========================================================================
+
+    const TEACHER_RESOURCES = {
+      notion: "https://tidal-garden-259.notion.site/AP-Chemistry-Priority-Standards-568aa762ed38459daa89d28769bc2b19",
+      allVideos: "https://docs.google.com/spreadsheets/d/1uq3YmS6o3KXYAh5L2KDw1k5ko9I5OtyGCYyDyagk1_8/edit?pli=1&gid=469650053#gid=469650053",
+      apAlignment: "https://docs.google.com/document/d/1_6feiQlFwqhF8gO2qQFoc0EnGoMwCxMUOIRxETN7yHI/edit?usp=sharing",
+      thermoPractice: "https://drive.google.com/drive/folders/1sOkXnaJ9ytTpFQQ0ogsiReE7mw23AbOl?usp=sharing",
+      electroPractice: "https://drive.google.com/drive/folders/13NlgI2jz7ClSo8iqgvr5tAj6o3NTXNZI?usp=sharing",
+      solnPractice: "https://drive.google.com/drive/folders/1jZamw-G-KPX8kXm4U9w6_eGLAvqElkt2?usp=sharing"
+    };
+
+    const UNITS = [
+      {
+        id: "thermo",
+        name: "Thermochemistry",
+        short: "Thermo",
+        psRange: "PS19 – PS21",
+        color: "#ea580c",
+        pillClass: "pill-thermo",
+        testDates: { A: "2027-01-22", B: "2027-01-25" },
+        extraPracticeUrl: TEACHER_RESOURCES.thermoPractice
+      },
+      {
+        id: "electro",
+        name: "Electrochemistry",
+        short: "Electrochem",
+        psRange: "PS22 – PS23",
+        color: "#7c3aed",
+        pillClass: "pill-electro",
+        testDates: { A: "2027-02-09", B: "2027-02-10" },
+        extraPracticeUrl: TEACHER_RESOURCES.electroPractice
+      },
+      {
+        id: "soln",
+        name: "Solutions & Solubility",
+        short: "Solutions",
+        psRange: "PS24 – PS26",
+        color: "#0d9488",
+        pillClass: "pill-soln",
+        testDates: { A: "2027-03-04", B: "2027-03-05" },
+        extraPracticeUrl: TEACHER_RESOURCES.solnPractice
+      }
+    ];
+
+    // Full MP3 Schedule from Wieland AP Chemistry One-Stop-Shop 26-27 - MP3.pdf
+    // Block A = 1st date in pair (e.g., Jan 5), Block B = 2nd date in pair (e.g., Jan 6, White Day)
+    const SCHEDULE = [
+      {
+        id: "d1",
+        dayLabel: "Day 1",
+        pairLabel: "1/5–6",
+        dateA: "2027-01-05",
+        dateB: "2027-01-06",
+        unit: "thermo",
+        type: "class",
+        activities: ["Welcome back", "Personalized Learning for PS19 (Calorimetry & Enthalpy)"],
+        tasks: [
+          { id: "t-d1-1", text: "Work on Personalized Learning (PS19)" },
+          { id: "t-d1-2", text: "Bring S'mores stuff (if signed up)" }
+        ],
+        videos: []
+      },
+      {
+        id: "d2",
+        dayLabel: "Day 2",
+        pairLabel: "1/7–8",
+        dateA: "2027-01-07",
+        dateB: "2027-01-08",
+        unit: "thermo",
+        type: "class",
+        activities: ["Make & eat S'mores while working on Personalized Learning (PS19)"],
+        tasks: [
+          { id: "t-d2-1", text: "Finish all PS19 Personalized Learning formative assessments (assigned MC PPCs & FRQ Learning Check)" }
+        ],
+        videos: []
+      },
+      {
+        id: "d3",
+        dayLabel: "Day 3",
+        pairLabel: "1/11–12",
+        dateA: "2027-01-11",
+        dateB: "2027-01-12",
+        unit: "thermo",
+        type: "class",
+        activities: ["Other ways to get ΔH (PS19): Hess's Law, Bond Energy, Enthalpy of Formation"],
+        tasks: [
+          { id: "t-d3-1", text: "Thermo PPCs PS19 MC #16–24 & PS19 FRQ #1ab, #2a-c" },
+          { id: "t-d3-2", text: "Pre-Lab for Heats of RXNs Lab (PS19 content grade)" }
+        ],
+        videos: [
+          { label: "Master Video Sheet (Hess / Bond / ΔHf)", url: TEACHER_RESOURCES.allVideos }
+        ]
+      },
+      {
+        id: "d4",
+        dayLabel: "Day 4",
+        pairLabel: "1/13–14",
+        dateA: "2027-01-13",
+        dateB: "2027-01-14",
+        unit: "thermo",
+        type: "quiz",
+        badge: "QUIZ + LAB",
+        title: "PS19 Quiz & Heats of RXNs Lab",
+        activities: ["Start PS20 Entropy", "Heats of RXNs Lab in class"],
+        tasks: [
+          { id: "t-d4-1", text: "PS19 Quiz in AP Classroom — 1st attempt due by 6:00 AM start of next class (10 Qs, 25 min)", critical: true },
+          { id: "t-d4-2", text: "Finish Heats of RXNs Lab — DUE Fri Jan 15 at 11:59 PM", critical: true }
+        ],
+        videos: []
+      },
+      {
+        id: "d5",
+        dayLabel: "Day 5",
+        pairLabel: "1/15–19",
+        dateA: "2027-01-15",
+        dateB: "2027-01-19",
+        unit: "thermo",
+        type: "deadline",
+        badge: "PS19 QUIZ DUE 6AM",
+        title: "Free Energy (PS21) · PS19 Quiz Cutoff",
+        activities: ["Thermodynamics: Free Energy (PS21)", "Start Standard vs. Nonstandard Conditions"],
+        tasks: [
+          { id: "t-d5-1", text: "Thermo PPCs PS20–21 MC #1–16" },
+          { id: "t-d5-2", text: "Confirm Heats of RXNs Lab submitted by Jan 15 11:59 PM" }
+        ],
+        videos: [
+          { label: "PS21 Gibbs Video", url: "https://drive.google.com/file/d/1jg6CYoH9b2Urs0Si2oqoLGFvjXqRq26-/view?usp=sharing" }
+        ]
+      },
+      {
+        id: "d6",
+        dayLabel: "Day 6",
+        pairLabel: "1/20–21",
+        dateA: "2027-01-20",
+        dateB: "2027-01-21",
+        unit: "thermo",
+        type: "review",
+        badge: "TEST REVIEW",
+        activities: ["Wrap up PS21: Standard vs. Nonstandard Conditions", "Review — Escape Room"],
+        tasks: [
+          { id: "t-d6-1", text: "Thermo PPCs PS20–21 FRQ #1 and #2a,b,d" },
+          { id: "t-d6-2", text: "Study for Thermo Test (Master all PS19–21 Know By Heart cards!)", critical: true }
+        ],
+        videos: [
+          { label: "Thermo Extra Practice & FRQs", url: TEACHER_RESOURCES.thermoPractice }
+        ]
+      },
+      {
+        id: "d7",
+        dayLabel: "Day 7",
+        pairLabel: "1/22–25",
+        dateA: "2027-01-22",
+        dateB: "2027-01-25",
+        unit: "thermo",
+        type: "test",
+        badge: "MAJOR TEST",
+        title: "Thermochemistry Test (PS19–21)",
+        activities: ["THERMO TEST (PS19, PS20, PS21)"],
+        tasks: [
+          { id: "t-d7-1", text: "Watch MANDATORY Electrochem Video: Oxidation Numbers & REDOX (15 min)", critical: true }
+        ],
+        videos: []
+      },
+      {
+        id: "e1",
+        dayLabel: "Day 1",
+        pairLabel: "1/26–27",
+        dateA: "2027-01-26",
+        dateB: "2027-01-27",
+        unit: "electro",
+        type: "class",
+        activities: ["Electrochem notes packet", "Redox Reactions & Redox Titrations (PS22)"],
+        tasks: [
+          { id: "t-e1-1", text: "Start Electrochem PPCs" },
+          { id: "t-e1-2", text: "Redox Titration Pre-Lab (content grade)", critical: true }
+        ],
+        videos: []
+      },
+      {
+        id: "e2",
+        dayLabel: "Day 2",
+        pairLabel: "1/28–29",
+        dateA: "2027-01-28",
+        dateB: "2027-01-29",
+        unit: "electro",
+        type: "lab",
+        badge: "LAB DAY",
+        title: "REDOX Titration Lab (PS22)",
+        activities: ["Start Parts & Functions of Electrochemical Cells (PS23)", "REDOX Titration Lab (PS22)"],
+        tasks: [
+          { id: "t-e2-1", text: "Complete REDOX Titration Lab work & stoichiometry calculations" }
+        ],
+        videos: [
+          { label: "Parts of a Cell Video", url: "https://drive.google.com/file/d/1czEPkj_CAQd7GiCHwZJW1orltu2s9YQh/view?usp=sharing" }
+        ]
+      },
+      {
+        id: "e3",
+        dayLabel: "Day 3",
+        pairLabel: "2/1–2",
+        dateA: "2027-02-01",
+        dateB: "2027-02-02",
+        unit: "electro",
+        type: "class",
+        activities: ["Finish Parts & Functions of Electrochemical Cells (PS23)", "Do Cell Potential E°cell (PS23)"],
+        tasks: [
+          { id: "t-e3-1", text: "Review AN OX / RED CAT & E°cell calculation cards" }
+        ],
+        videos: []
+      },
+      {
+        id: "e4",
+        dayLabel: "Day 4",
+        pairLabel: "2/3–4",
+        dateA: "2027-02-03",
+        dateB: "2027-02-04",
+        unit: "electro",
+        type: "class",
+        activities: ["Relate Cell Potential to Free Energy (ΔG° = −nFE°)", "Finish PS23: Cell potential at standard & nonstandard conditions"],
+        tasks: [
+          { id: "t-e4-1", text: "Practice Q vs. Ecell predictions & ΔG° = −nFE° problems" }
+        ],
+        videos: [
+          { label: "Standard vs. Nonstandard Potential", url: "https://drive.google.com/file/d/1w2s_XDYK9jWJnkZh1Rf1Wianicb9Vha-/view?usp=sharing" }
+        ]
+      },
+      {
+        id: "e5",
+        dayLabel: "Day 5",
+        pairLabel: "2/5–8",
+        dateA: "2027-02-05",
+        dateB: "2027-02-08",
+        unit: "electro",
+        type: "review",
+        badge: "TEST REVIEW",
+        activities: ["Wrap up PS22 (Current, Faraday's Law, Electroplating)", "Electrochem Review"],
+        tasks: [
+          { id: "t-e5-1", text: "Finish Electrochem PPCs & study for Electrochem Test (Master PS22–23 By Heart!)", critical: true }
+        ],
+        videos: [
+          { label: "Electroplating Video", url: "https://drive.google.com/file/d/1Mk5j-8f45Qzyv3eDbqXPaNf3B14fKG7i/view?usp=sharing" },
+          { label: "Electrochem Extra Practice", url: TEACHER_RESOURCES.electroPractice }
+        ]
+      },
+      {
+        id: "e6",
+        dayLabel: "Day 6",
+        pairLabel: "2/9–10",
+        dateA: "2027-02-09",
+        dateB: "2027-02-10",
+        unit: "electro",
+        type: "test",
+        badge: "MAJOR TEST",
+        title: "Electrochemistry Test (PS22–23)",
+        activities: ["ELECTROCHEM TEST (PS22 & PS23)"],
+        tasks: [
+          { id: "t-e6-1", text: "Complete Electrochem Test!" }
+        ],
+        videos: []
+      },
+      {
+        id: "s1",
+        dayLabel: "Day 1",
+        pairLabel: "2/11–16",
+        dateA: "2027-02-11",
+        dateB: "2027-02-16",
+        unit: "soln",
+        type: "class",
+        activities: ["Solutions notes packet", "Solutions Process & Particle View (PS24)"],
+        tasks: [
+          { id: "t-s1-1", text: "Review IMFs & Hydration Particle Drawings (PS24)" }
+        ],
+        videos: []
+      },
+      {
+        id: "s2",
+        dayLabel: "Day 2",
+        pairLabel: "2/17–18",
+        dateA: "2027-02-17",
+        dateB: "2027-02-18",
+        unit: "soln",
+        type: "class",
+        activities: ["Wrap up PS24 — Solution Separation (Chromatography, Distillation, Filtration)", "PS25 — Solution Prep & Concentrations"],
+        tasks: [
+          { id: "t-s2-1", text: "Practice Molarity, Dilutions & Separation scenarios" }
+        ],
+        videos: [
+          { label: "Separate Solutions Video", url: "https://drive.google.com/file/d/199gD8An4HGYqzKpZHJAWlqFcsVeuqvz-/view?usp=sharing" }
+        ]
+      },
+      {
+        id: "s3",
+        dayLabel: "Day 3",
+        pairLabel: "2/19–22",
+        dateA: "2027-02-19",
+        dateB: "2027-02-22",
+        unit: "soln",
+        type: "lab",
+        badge: "MINI-LABS",
+        title: "Beer's Law & PS24/25 Mini-Labs",
+        activities: ["Finish PS25 — Beer-Lambert Law", "Practice PS24 & PS25 together (Mini-Labs)"],
+        tasks: [
+          { id: "t-s3-1", text: "Master Beer's Law (A = εbc) & lab error analysis" }
+        ],
+        videos: []
+      },
+      {
+        id: "s4",
+        dayLabel: "Day 4",
+        pairLabel: "2/23–24",
+        dateA: "2027-02-23",
+        dateB: "2027-02-24",
+        unit: "soln",
+        type: "lab",
+        badge: "MINI-LABS + Ksp",
+        activities: ["Finish Mini-Labs", "Start Solution Equilibrium — Ksp (PS26)"],
+        tasks: [
+          { id: "t-s4-1", text: "Finish Mini-Labs & review Ksp basics" }
+        ],
+        videos: [
+          { label: "Intro PS26 Video", url: "https://drive.google.com/file/d/1229fjSOYIFqJE5YDQ0wCCaAVDdtEnFa6/view?usp=sharing" }
+        ]
+      },
+      {
+        id: "s5",
+        dayLabel: "Day 5",
+        pairLabel: "2/25–26",
+        dateA: "2027-02-25",
+        dateB: "2027-02-26",
+        unit: "soln",
+        type: "class",
+        activities: ["More Solution Equilibrium (Common Ion Effect, pH Effect, Q vs. Ksp)"],
+        tasks: [
+          { id: "t-s5-1", text: "Practice Ksp, Common Ion, and Precipitate (Q vs Ksp) calculations" }
+        ],
+        videos: [
+          { label: "Ksp Video", url: "https://drive.google.com/file/d/1OjtkVDxXebUls4vdNedk6IqcODj-2lIj/view?usp=sharing" }
+        ]
+      },
+      {
+        id: "s6",
+        dayLabel: "Day 6",
+        pairLabel: "3/1–2",
+        dateA: "2027-03-01",
+        dateB: "2027-03-02",
+        unit: "soln",
+        type: "review",
+        badge: "TEST REVIEW",
+        activities: ["Wrap up & Review Solutions (PS24–26)"],
+        tasks: [
+          { id: "t-s6-1", text: "Study for Solutions Test (Master all PS24–26 Know By Heart cards!)", critical: true }
+        ],
+        videos: [
+          { label: "Solutions Extra Practice", url: TEACHER_RESOURCES.solnPractice }
+        ]
+      },
+      {
+        id: "s7",
+        dayLabel: "Day 7",
+        pairLabel: "3/4–5",
+        dateA: "2027-03-04",
+        dateB: "2027-03-05",
+        unit: "soln",
+        type: "test",
+        badge: "MAJOR TEST",
+        title: "Solutions Test (PS24–26)",
+        activities: ["SOLUTIONS TEST (PS24, PS25, PS26)"],
+        tasks: [
+          { id: "t-s7-1", text: "Complete Solutions Test!" }
+        ],
+        videos: []
+      },
+      {
+        id: "a1",
+        dayLabel: "Day 1",
+        pairLabel: "3/8–9",
+        dateA: "2027-03-08",
+        dateB: "2027-03-09",
+        unit: "acid",
+        type: "class",
+        badge: "NEXT UNIT INTRO",
+        activities: ["Acids/Bases note packet", "Work on Acid/Base Simulations"],
+        tasks: [
+          { id: "t-a1-1", text: "Watch mandatory Acids/Bases videos", critical: true }
+        ],
+        videos: []
+      },
+      {
+        id: "a2",
+        dayLabel: "Day 2",
+        pairLabel: "3/11–12",
+        dateA: "2027-03-11",
+        dateB: "2027-03-12",
+        unit: "acid",
+        type: "class",
+        badge: "END OF MP3",
+        activities: ["Recap intro simulation, definitions, and strength", "Start pH calcs of Strong & Weak Acids and Bases (PS27)"],
+        tasks: [
+          { id: "t-a2-1", text: "Wrap up MP3 strong!" }
+        ],
+        videos: []
+      }
+    ];
+
+    // Inline SVG Diagrams matching the teacher's PDFs
+    const DIAGRAMS = {
+      galvanicCell: `
+        <div class="diagram-wrap">
+          <svg viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Zinc-Copper Galvanic Cell Diagram">
+            <!-- Wire & Voltmeter -->
+            <polyline points="78,52 78,22 148,22" fill="none" stroke="#334155" stroke-width="2.5"/>
+            <polyline points="212,22 282,22 282,52" fill="none" stroke="#334155" stroke-width="2.5"/>
+            <circle cx="180" cy="22" r="18" fill="#fff" stroke="#0f172a" stroke-width="2"/>
+            <text x="180" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">V</text>
+            <text x="112" y="15" text-anchor="middle" font-size="10" font-weight="700" fill="#7c3aed">e⁻ →</text>
+            <text x="248" y="15" text-anchor="middle" font-size="10" font-weight="700" fill="#7c3aed">e⁻ →</text>
+            <!-- Left Beaker (Zn) -->
+            <rect x="35" y="75" width="110" height="75" rx="6" fill="#e0f2fe" stroke="#64748b" stroke-width="2"/>
+            <rect x="68" y="52" width="20" height="75" rx="2" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>
+            <text x="78" y="48" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Zn (−)</text>
+            <text x="90" y="142" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">ZnSO₄(aq)</text>
+            <text x="90" y="166" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">Anode (Oxidation)</text>
+            <!-- Right Beaker (Cu) -->
+            <rect x="215" y="75" width="110" height="75" rx="6" fill="#bae6fd" stroke="#64748b" stroke-width="2"/>
+            <rect x="272" y="52" width="20" height="75" rx="2" fill="#d97706" stroke="#78350f" stroke-width="1.5"/>
+            <text x="282" y="48" text-anchor="middle" font-size="10" font-weight="700" fill="#0f172a">Cu (+)</text>
+            <text x="270" y="142" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">CuSO₄(aq)</text>
+            <text x="270" y="166" text-anchor="middle" font-size="10" font-weight="700" fill="#16a34a">Cathode (Reduction)</text>
+            <!-- Salt Bridge -->
+            <path d="M 122 108 L 122 60 Q 122 48 134 48 L 226 48 Q 238 48 238 60 L 238 108" fill="none" stroke="#f59e0b" stroke-width="13" stroke-linecap="round"/>
+            <path d="M 122 108 L 122 60 Q 122 48 134 48 L 226 48 Q 238 48 238 60 L 238 108" fill="none" stroke="#fef3c7" stroke-width="9" stroke-linecap="round"/>
+            <text x="180" y="51" text-anchor="middle" font-size="9.5" font-weight="800" fill="#92400e">Salt Bridge (KCl)</text>
+            <text x="180" y="68" text-anchor="middle" font-size="9" font-weight="700" fill="#b45309">← Cl⁻  |  K⁺ →</text>
+          </svg>
+        </div>`,
+      chromatography: `
+        <div class="diagram-wrap">
+          <svg viewBox="0 0 280 145" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Paper Chromatography with Hexane Mobile Phase">
+            <rect x="85" y="10" width="60" height="125" fill="#fff" stroke="#334155" stroke-width="1.8"/>
+            <!-- Solvent front & baseline -->
+            <line x1="85" y1="24" x2="145" y2="24" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="85" y1="112" x2="145" y2="112" stroke="#64748b" stroke-width="1.5"/>
+            <!-- Hexane pool -->
+            <rect x="60" y="118" width="110" height="17" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.5"/>
+            <text x="32" y="124" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">Hexane</text>
+            <text x="32" y="136" text-anchor="middle" font-size="9" fill="#0f766e">(C₆H₁₄, nonpolar)</text>
+            <!-- Spots X and Y -->
+            <ellipse cx="115" cy="44" rx="6" ry="9" fill="#0d9488" opacity="0.85"/>
+            <ellipse cx="115" cy="78" rx="6" ry="9" fill="#6366f1" opacity="0.85"/>
+            <!-- Labels -->
+            <line x1="122" y1="44" x2="170" y2="44" stroke="#0f172a" stroke-width="1.2"/>
+            <text x="175" y="48" font-size="11" font-weight="700" fill="#0f172a">Component X</text>
+            <line x1="122" y1="78" x2="170" y2="78" stroke="#0f172a" stroke-width="1.2"/>
+            <text x="175" y="82" font-size="11" font-weight="700" fill="#0f172a">Component Y</text>
+            <text x="38" y="34" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">Filter Paper</text>
+            <text x="38" y="46" text-anchor="middle" font-size="9" fill="#64748b">(polar stationary)</text>
+          </svg>
+        </div>`,
+      concentrationBeakers: `
+        <div class="diagram-wrap">
+          <svg viewBox="0 0 340 165" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four Particulate Concentration Beakers A, B, D, E">
+            <!-- Beaker A: 50 mL, 6 particles -->
+            <g transform="translate(10,8)">
+              <rect x="0" y="0" width="72" height="64" rx="8" fill="#eff6ff" stroke="#64748b" stroke-width="1.6"/>
+              <text x="6" y="13" font-size="9.5" font-weight="700" fill="#334155">A · 50 mL</text>
+              <circle cx="20" cy="28" r="4.5" fill="#2563eb"/><circle cx="44" cy="24" r="4.5" fill="#2563eb"/><circle cx="58" cy="36" r="4.5" fill="#2563eb"/>
+              <circle cx="18" cy="48" r="4.5" fill="#2563eb"/><circle cx="38" cy="44" r="4.5" fill="#2563eb"/><circle cx="54" cy="54" r="4.5" fill="#2563eb"/>
+            </g>
+            <!-- Beaker B: 50 mL, 11 particles (most concentrated) -->
+            <g transform="translate(94,8)">
+              <rect x="0" y="0" width="72" height="64" rx="8" fill="#eff6ff" stroke="#64748b" stroke-width="1.6"/>
+              <text x="6" y="13" font-size="9.5" font-weight="700" fill="#334155">B · 50 mL</text>
+              <circle cx="15" cy="24" r="4" fill="#2563eb"/><circle cx="30" cy="23" r="4" fill="#2563eb"/><circle cx="46" cy="24" r="4" fill="#2563eb"/><circle cx="60" cy="26" r="4" fill="#2563eb"/>
+              <circle cx="18" cy="38" r="4" fill="#2563eb"/><circle cx="34" cy="36" r="4" fill="#2563eb"/><circle cx="50" cy="39" r="4" fill="#2563eb"/>
+              <circle cx="14" cy="53" r="4" fill="#2563eb"/><circle cx="29" cy="51" r="4" fill="#2563eb"/><circle cx="44" cy="54" r="4" fill="#2563eb"/><circle cx="59" cy="52" r="4" fill="#2563eb"/>
+            </g>
+            <!-- Beaker D: 50 mL, 4 particles -->
+            <g transform="translate(178,8)">
+              <rect x="0" y="0" width="72" height="64" rx="8" fill="#fff7ed" stroke="#64748b" stroke-width="1.6"/>
+              <text x="6" y="13" font-size="9.5" font-weight="700" fill="#334155">D · 50 mL</text>
+              <circle cx="20" cy="30" r="4.5" fill="#ea580c"/><circle cx="50" cy="26" r="4.5" fill="#ea580c"/>
+              <circle cx="26" cy="50" r="4.5" fill="#ea580c"/><circle cx="54" cy="48" r="4.5" fill="#ea580c"/>
+            </g>
+            <!-- Beaker E: 25 mL, 2 particles (same conc as D!) -->
+            <g transform="translate(262,8)">
+              <rect x="0" y="20" width="66" height="44" rx="8" fill="#faf5ff" stroke="#64748b" stroke-width="1.6"/>
+              <text x="6" y="33" font-size="9.5" font-weight="700" fill="#334155">E · 25 mL</text>
+              <circle cx="22" cy="50" r="4.5" fill="#9333ea"/><circle cx="46" cy="48" r="4.5" fill="#9333ea"/>
+            </g>
+            <text x="170" y="96" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Count particles ÷ volume (mL) to compare concentration!</text>
+            <text x="170" y="114" text-anchor="middle" font-size="10.5" fill="#64748b">A: 6/50  ·  B: 11/50  ·  D: 4/50  ·  E: 2/25 (= 4/50)</text>
+            <rect x="20" y="126" width="300" height="28" rx="8" fill="#f0fdfa" stroke="#99f6e4"/>
+            <text x="170" y="144" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e">Same ratio of particles per mL = Same Molarity!</text>
+          </svg>
+        </div>`
+    };
+
+    // Priority Standards (PS19–PS26) with KNOW BY HEART cards, Vocab, Practice, & Links
+    const TOPICS = [
+      {
+        id: "PS19",
+        unit: "thermo",
+        title: "PS19: Enthalpy & Calorimetry",
+        apUnit: "AP Classroom Unit 6 (All)",
+        summary: "Heat transfer, calorimetry, energy diagrams, bond energies, ΔHf°, and Hess's Law.",
+        pointers: [
+          {
+            id: "ps19-1",
+            title: "Calorimetry Formula & Hidden Traps",
+            prompt: "State the calorimetry formula, c of water, and the #1 mass trap when mixing two solutions.",
+            body: `<span class="eq">q = m · c · ΔT</span> where <span class="eq">ΔT = T_final − T_initial</span> and <span class="eq">c_water = 4.18 J/(g·°C)</span>. Assume density of dilute aqueous solutions = <strong>1.0 g/mL</strong>. When mixing two solutions (e.g., 45 mL + 35 mL), <strong>m is the TOTAL combined mass (80 g)</strong>!`,
+            tip: "Memory check: q is in Joules (J). Always divide by 1000 to get kJ before finding ΔH in kJ/mol!"
+          },
+          {
+            id: "ps19-2",
+            title: "1st Law: System vs. Surroundings & Thermal Equilibrium",
+            prompt: "How are q_system and q_surroundings related, and what causes thermal equilibrium at the molecular level?",
+            body: `<span class="eq">q_system = −q_surroundings</span> (heat lost = heat gained). Thermal energy transfers via <strong>molecular collisions</strong> from faster (hotter) particles to slower (cooler) particles until both reach the same temperature (<strong>same average kinetic energy</strong> = thermal equilibrium).`,
+            tip: "When solution temp goes UP, water (surroundings) gained heat (+q_surr), so the reaction (system) LOST heat (−q_sys → exothermic!)."
+          },
+          {
+            id: "ps19-3",
+            title: "Endothermic vs. Exothermic Cheat Table",
+            prompt: "Compare ΔH sign, beaker temperature, heat side in equation, and energy diagram for Endo vs. Exo.",
+            body: `<strong>Exothermic:</strong> ΔH is <strong>negative (−)</strong>, heat is a <strong>product</strong> (right side), beaker gets <strong>warmer</strong>, products are <strong>lower</strong> in energy than reactants.<br/><strong>Endothermic:</strong> ΔH is <strong>positive (+)</strong>, heat is a <strong>reactant</strong> (left side), beaker gets <strong>colder</strong>, products are <strong>higher</strong> in energy than reactants.`,
+            tip: "EXothermic = heat EXits the system into your hand (feels hot!). ENdothermic = heat ENters the system (feels cold!)."
+          },
+          {
+            id: "ps19-4",
+            title: "Bond Breaking vs. Bond Forming (AP Favorite!)",
+            prompt: "Does breaking a bond absorb or release energy? What about forming a bond?",
+            body: `<strong>Breaking bonds ALWAYS absorbs energy (+)</strong>. <strong>Forming bonds ALWAYS releases energy (−)</strong>. A reaction is exothermic when MORE energy is released forming product bonds than is required to break reactant bonds.`,
+            tip: "Mnemonic: BARF — Break = Absorb, Release = Form!"
+          },
+          {
+            id: "ps19-5",
+            title: "Molar Enthalpy (ΔH kJ/mol_rxn) & Limiting Reactant",
+            prompt: "How do you go from calorimeter heat (q) to molar enthalpy (ΔH in kJ/mol_rxn)?",
+            body: `<span class="eq">ΔH_rxn = q_sys (in kJ) / moles of rxn</span>. Always find the <strong>limiting reactant</strong> first! Moles of rxn = (moles of limiting reactant) ÷ (its coefficient in the balanced equation).`,
+            tip: "Check sign! If temp rose, ΔH MUST be negative."
+          },
+          {
+            id: "ps19-6",
+            title: "3 Ways to Calculate ΔH (Watch Products vs. Reactants!)",
+            prompt: "Write the equations for Bond Energy, Enthalpy of Formation, and Hess's Law rules.",
+            body: `1) <strong>Bond Energies:</strong> <span class="eq">ΔH = ΣBE(broken / reactants) − ΣBE(formed / products)</span> <em>(ONLY one that is Reactants − Products!)</em><br/>2) <strong>Formation (ΔHf°):</strong> <span class="eq">ΔH°rxn = ΣΔHf°(products) − ΣΔHf°(reactants)</span>. Elements in standard state (O₂(g), Na(s)) have <strong>ΔHf° = 0</strong>.<br/>3) <strong>Hess's Law:</strong> Flip rxn → flip ΔH sign. Multiply rxn by n → multiply ΔH by n. Add steps → add ΔH values.`,
+            tip: "BIG TRAP: Bond Energy = Broken − Formed (R − P). Formation (ΔHf°, S°, ΔGf°) = Products − Reactants (P − R)!"
+          }
+        ],
+        vocab: [
+          { term: "Enthalpy (H)", def: "Heat energy content of a system at constant pressure; ΔH is heat absorbed/released per mole of reaction." },
+          { term: "Mole reaction (mol_rxn)", def: "One complete stoichiometric 'run' of the balanced chemical equation as written." },
+          { term: "Specific heat capacity (c)", def: "Energy (J) needed to raise 1 gram of a substance by 1 °C (water = 4.18 J/g°C)." },
+          { term: "Endo vs. Exothermic", def: "Endothermic absorbs heat (+ΔH, surroundings cool); exothermic releases heat (−ΔH, surroundings warm)." },
+          { term: "System vs. Surroundings", def: "System = the reacting chemicals; Surroundings = water, calorimeter, beaker, air." },
+          { term: "Enthalpy of formation (ΔHf°)", def: "Enthalpy change to form 1 mole of a compound from its elements in their standard states (0 for pure elements)." }
+        ],
+        practice: [
+          {
+            q: "(19.1) How much heat is absorbed when 265 g of water is warmed from 65 °C to 70 °C?",
+            a: "<strong>5,539 J (or 5.54 kJ)</strong>. Work: q = (265 g)(4.18 J/g°C)(70 − 65 °C) = 5,538.5 J ≈ 5,539 J."
+          },
+          {
+            q: "(19.5) NaOH(s) → Na⁺(aq) + OH⁻(aq) + 43 kJ. (a) Endo or exothermic? (b) Does the beaker get warmer or colder?",
+            a: "<strong>(a) Exothermic</strong> (heat is a product, so ΔH = −43 kJ/mol). <strong>(b) Beaker gets warmer</strong> because the system releases heat into the surrounding water/beaker."
+          },
+          {
+            q: "(19.9) 45 mL of 1.0 M HCl + 35 mL of 1.0 M NaOH in a calorimeter warms from 21.0 °C to 27.5 °C. Calc molar ΔH_rxn (c = 4.18 J/g°C, d = 1.0 g/mL).",
+            a: "<strong>ΔH = −62 kJ/mol</strong>. Work: Total mass = 45 + 35 = 80 g. q_surr = (80)(4.18)(6.5) = +2,173.6 J → q_sys = −2.174 kJ. Limiting reactant = NaOH: 0.035 L × 1.0 M = 0.035 mol. ΔH = −2.174 / 0.035 = −62.1 kJ/mol."
+          }
+        ],
+        links: [
+          { label: "Thermo Extra Practice", url: TEACHER_RESOURCES.thermoPractice },
+          { label: "All Priority Standard Videos", url: TEACHER_RESOURCES.allVideos }
+        ]
+      },
+      {
+        id: "PS20",
+        unit: "thermo",
+        title: "PS20: Entropy (ΔS)",
+        apUnit: "AP Classroom Unit 9.1, 9.2",
+        summary: "Microstates, predicting ΔS sign, KMT temperature effect, and calculating ΔS°rxn.",
+        pointers: [
+          {
+            id: "ps20-1",
+            title: "Entropy = Microstates (Not Just 'Messiness'!)",
+            prompt: "How should you define entropy on the AP exam, and which sign does nature favor?",
+            body: `Entropy (<strong>S</strong>) measures the <strong>number of possible microstates</strong> (possible particle positions and energy distributions). Nature favors <strong>+ΔS</strong> (an increase in microstates / greater dispersal of matter and energy).`,
+            tip: "AP FRQ phrasing: Say 'more possible microstates / particle arrangements' instead of just 'more chaos'."
+          },
+          {
+            id: "ps20-2",
+            title: "How to Predict the Sign of ΔS Instantly",
+            prompt: "List the 3 fastest ways to tell if ΔS is positive (+) or negative (−).",
+            body: `1) <strong>Phase:</strong> Solid &lt; Liquid &lt; Aqueous &lt;&lt; <strong>Gas</strong> (going right → +ΔS).<br/>2) <strong>Moles of gas:</strong> More moles of gas on product side → <strong>+ΔS</strong>; fewer moles of gas → <strong>−ΔS</strong>.<br/>3) <strong>Volume / Mixing:</strong> Expanding gas or dissolving a solute into solvent usually gives <strong>+ΔS</strong>.`,
+            tip: "Always check GAS MOLES first — gas entropy dominates solids and liquids!"
+          },
+          {
+            id: "ps20-3",
+            title: "Why S° of Elements ≠ 0 (Unlike ΔHf° = 0)",
+            prompt: "Why is ΔHf° = 0 for elements at 298 K, while S° is NOT zero?",
+            body: `By the 3rd Law of Thermodynamics, <strong>S = 0 only for a perfect crystal at 0 K (absolute zero)</strong>. At 298 K, even pure elements have thermal motion (vibrating/moving particles), so they have multiple microstates and <strong>S° > 0</strong>.`,
+            tip: "Favorite conceptual MC/FRQ question!"
+          },
+          {
+            id: "ps20-4",
+            title: "Why Higher Temperature Increases Entropy (KMT)",
+            prompt: "Use KMT to explain why increasing temperature increases entropy.",
+            body: `Higher temperature increases average kinetic energy and <strong>broadens the Maxwell-Boltzmann speed/KE distribution</strong>. Particles can occupy a wider range of velocities/energy states → <strong>more microstates → higher S</strong>.`,
+            tip: "Link: Higher T → wider KE distribution → more microstates → higher S."
+          },
+          {
+            id: "ps20-5",
+            title: "Calculating ΔS°rxn (Units Warning!)",
+            prompt: "Write the equation for ΔS°rxn and its standard units.",
+            body: `<span class="eq">ΔS°rxn = ΣS°(products) − ΣS°(reactants)</span>.<br/><strong>UNITS ARE J/(mol·K)</strong> — NOT kJ! Divide by 1000 before plugging into ΔG = ΔH − TΔS if ΔH is in kJ.`,
+            tip: "Don't forget stoichiometric coefficients when summing S°!"
+          }
+        ],
+        vocab: [
+          { term: "Entropy (S)", def: "Measure of dispersal of energy/matter based on the number of accessible microstates." },
+          { term: "Microstates", def: "Specific microscopic arrangements of particle positions and kinetic energies." },
+          { term: "Possible particle positions", def: "Spatial configurations particles can occupy (gases have vastly more than solids/liquids)." }
+        ],
+        practice: [
+          {
+            q: "(20.4) CH₃NH₂(g) + H₂(g) → CH₃NH₄(g). Is this entropically favorable, and what is the sign of ΔS?",
+            a: "<strong>Not entropically favorable; ΔS is negative (−)</strong> because 2 moles of gas become 1 mole of gas (fewer microstates)."
+          },
+          {
+            q: "(20.5) Calc ΔS°rxn for 2 H₂O(l) → 2 H₂(g) + O₂(g). Given S° (J/mol·K): H₂O(l)=70, H₂(g)=130.7, O₂(g)=205.2.",
+            a: "<strong>+326.6 J/(mol·K)</strong>. Work: [2(130.7) + 205.2] − [2(70)] = 466.6 − 140 = +326.6 J/(mol·K)."
+          }
+        ],
+        links: [
+          { label: "Thermo Extra Practice", url: TEACHER_RESOURCES.thermoPractice }
+        ]
+      },
+      {
+        id: "PS21",
+        unit: "thermo",
+        title: "PS21: Gibbs Free Energy (ΔG) & K",
+        apUnit: "AP Classroom Unit 9.3–9.6",
+        summary: "Thermodynamic favorability, ΔG = ΔH − TΔS, ΔG° = −RT ln K, nonstandard Q, kinetics & coupling.",
+        pointers: [
+          {
+            id: "ps21-1",
+            title: "The 'Grand Daddy' Equation & Unit Conversion Trap",
+            prompt: "Write the Grand Daddy equation, favorability sign rules, and the 2 unit rules.",
+            body: `<span class="eq">ΔG° = ΔH° − TΔS°</span><br/>• <strong>ΔG &lt; 0:</strong> Thermodynamically <strong>favored</strong>.<br/>• <strong>ΔG &gt; 0:</strong> Unfavored.<br/>• <strong>ΔG = 0:</strong> At equilibrium.<br/><strong>UNIT RULES:</strong> (1) <strong>T MUST be in Kelvin</strong> (°C + 273.15). (2) <strong>Convert ΔS from J to kJ (÷ 1000)</strong> to match ΔH in kJ!`,
+            tip: "90% of errors on PS21 come from forgetting to divide ΔS by 1000 or leaving T in °C!"
+          },
+          {
+            id: "ps21-2",
+            title: "The 4 Sign Combinations of ΔH and ΔS (MEMORIZE COLD!)",
+            prompt: "For each of the 4 sign combos of ΔH and ΔS, when is the reaction thermodynamically favored?",
+            body: `<table class="mini-table">
+              <tr><th>ΔH</th><th>ΔS</th><th>When Favored (ΔG &lt; 0)?</th></tr>
+              <tr><td><strong>− (exo)</strong></td><td><strong>+ (more S)</strong></td><td><strong>ALWAYS</strong> (all T)</td></tr>
+              <tr><td><strong>+ (endo)</strong></td><td><strong>− (less S)</strong></td><td><strong>NEVER</strong> (no T)</td></tr>
+              <tr><td><strong>− (exo)</strong></td><td><strong>− (less S)</strong></td><td><strong>LOW T</strong> (enthalpy-driven)</td></tr>
+              <tr><td><strong>+ (endo)</strong></td><td><strong>+ (more S)</strong></td><td><strong>HIGH T</strong> (entropy-driven)</td></tr>
+            </table>`,
+            tip: "Easy rule: If ΔH and ΔS are BOTH (−) → LOW T. Both (+) → HIGH T. (−/+) → Always!"
+          },
+          {
+            id: "ps21-3",
+            title: "Connecting ΔG° and Equilibrium Constant (K)",
+            prompt: "Write the equation relating ΔG° and K, the value of R, and how the sign of ΔG° predicts K.",
+            body: `<span class="eq">ΔG° = −RT ln(K)</span> &nbsp;and&nbsp; <span class="eq">K = e^(−ΔG° / RT)</span><br/>Use <strong>R = 8.314 J/(mol·K)</strong> → convert ΔG° to <strong>JOULES (× 1000)</strong>!<br/>• <strong>ΔG° &lt; 0 ⇔ K &gt; 1</strong> (products favored)<br/>• <strong>ΔG° &gt; 0 ⇔ K &lt; 1</strong> (reactants favored)<br/>• <strong>ΔG° = 0 ⇔ K = 1</strong>`,
+            tip: "Bigger negative ΔG° → MUCH larger K (exponentially larger!)."
+          },
+          {
+            id: "ps21-4",
+            title: "Standard (ΔG°) vs. Nonstandard (ΔG) with Q",
+            prompt: "How does Q compare to 1 to tell whether ΔG is more or less negative than ΔG°?",
+            body: `<span class="eq">ΔG = ΔG° + RT ln(Q)</span>. Standard conditions mean all aqueous = 1 M, gases = 1 atm, so <strong>Q = 1</strong> and ΔG = ΔG°.<br/>• If <strong>Q &lt; 1</strong> (more reactants, farther left of K): ln(Q) is negative → <strong>ΔG is MORE negative than ΔG°</strong> (stronger forward drive).<br/>• If <strong>Q &gt; 1</strong> (more products, closer to K): ln(Q) is positive → <strong>ΔG is LESS negative / more positive than ΔG°</strong>.`,
+            tip: "Think of a number line: Q → K. The farther Q is to the LEFT of K, the more negative ΔG becomes!"
+          },
+          {
+            id: "ps21-5",
+            title: "ΔG° from Formation Values",
+            prompt: "How do you calculate ΔG°rxn from ΔGf° values?",
+            body: `<span class="eq">ΔG°rxn = ΣΔGf°(products) − ΣΔGf°(reactants)</span>. Just like ΔHf°, pure elements in their standard states have <strong>ΔGf° = 0</strong>.`,
+            tip: "Products minus Reactants — multiply each by its balanced coefficient."
+          },
+          {
+            id: "ps21-6",
+            title: "Thermodynamics vs. Kinetics & Coupled Reactions",
+            prompt: "Why might a ΔG < 0 reaction not happen at a measurable rate? How can you drive a ΔG > 0 reaction?",
+            body: `<strong>Kinetics:</strong> A thermodynamically favored reaction (ΔG &lt; 0) can still be super slow if it has a <strong>high activation energy (Ea)</strong> — it is <em>kinetically controlled</em>.<br/><strong>Driving ΔG &gt; 0:</strong> (1) Apply an <strong>external energy source</strong> (electricity/electrolysis or light), OR (2) <strong>Couple</strong> it with a strongly favored reaction (ΔG ≪ 0, like ATP hydrolysis) that shares an intermediate so <strong>ΔG_net &lt; 0</strong>.`,
+            tip: "ΔG tells you IF a reaction is favored, NEVER how FAST it goes!"
+          }
+        ],
+        vocab: [
+          { term: "Thermodynamically favorable", def: "A process with ΔG < 0 that proceeds toward products without continuous external energy input." },
+          { term: "Standard vs. Nonstandard", def: "Standard (°): 1 M solutions, 1 atm gases, 298 K (Q = 1). Nonstandard: any other concentrations/pressures (Q ≠ 1)." },
+          { term: "Gibbs free energy of formation (ΔGf°)", def: "Free energy change to form 1 mole of a substance from its elements at standard state (0 for elements)." }
+        ],
+        practice: [
+          {
+            q: "(21.6 & 21.3) Calc ΔG at 25 °C for A + 2B → C + 35 kJ, given ΔS = −1500 J/(mol·K). Is it favored?",
+            a: "<strong>+412 kJ/mol → NOT favored</strong> (ΔG > 0). Work: ΔH = −35 kJ, T = 298 K, ΔS = −1.500 kJ/mol·K. ΔG = −35 − (298)(−1.500) = −35 + 447 = +412 kJ/mol."
+          },
+          {
+            q: "(21.7) If ΔG° = −35 kJ/mol at 25 °C, (a) predict size of Keq, (b) calculate Keq.",
+            a: "<strong>(a) K > 1</strong> (since ΔG° < 0). <strong>(b) K = 1.4 × 10⁶</strong>. Work: K = e^(−(−35000)/(8.314×298)) = e^(14.13) = 1.4 × 10⁶."
+          },
+          {
+            q: "(21.8) If ΔG° = −200 kJ/mol and K = 5 × 10⁴, how does ΔG compare to ΔG° when Q = 0.0045?",
+            a: "<strong>ΔG is MORE negative than ΔG°</strong>. Since Q = 0.0045 &lt; 1, the system is farther left from K than at standard conditions (Q = 1), so there is a stronger forward drive."
+          }
+        ],
+        links: [
+          { label: "PS21 Gibbs Video", url: "https://drive.google.com/file/d/1jg6CYoH9b2Urs0Si2oqoLGFvjXqRq26-/view?usp=sharing" },
+          { label: "Thermo Extra Practice", url: TEACHER_RESOURCES.thermoPractice }
+        ]
+      },
+      {
+        id: "PS22",
+        unit: "electro",
+        title: "PS22: Redox, Titrations & Faraday's Law",
+        apUnit: "AP Classroom Unit 4.9, 9.10",
+        summary: "Oxidation numbers, half-reaction balancing, redox titration stoichiometry, and I = q/t electroplating.",
+        pointers: [
+          {
+            id: "ps22-1",
+            title: "OIL RIG — Oxidation vs. Reduction",
+            prompt: "Define oxidation and reduction in terms of electrons AND oxidation number change.",
+            body: `<strong>Oxidation:</strong> <strong>Loss</strong> of electrons → oxidation number <strong>INCREASES</strong> (e⁻ on product/right side of half-rxn).<br/><strong>Reduction:</strong> <strong>Gain</strong> of electrons → oxidation number <strong>DECREASES</strong> (e⁻ on reactant/left side of half-rxn).`,
+            tip: "OIL RIG (Oxidation Is Loss, Reduction Is Gain) — Reduction literally REDUCES the oxidation number!"
+          },
+          {
+            id: "ps22-2",
+            title: "Oxidation Number Priority Rules",
+            prompt: "What are the must-memorize rules for assigning oxidation numbers?",
+            body: `1) Pure element = <strong>0</strong> (Zn, O₂).<br/>2) Monatomic ion = <strong>its charge</strong> (Fe³⁺ = +3).<br/>3) Group 1 = <strong>+1</strong>, Group 2 = <strong>+2</strong>, F = <strong>−1</strong> (always).<br/>4) H = <strong>+1</strong> with nonmetals (−1 with metals).<br/>5) O = <strong>−2</strong> (except peroxides like H₂O₂ where O = <strong>−1</strong>).<br/>6) Sum of all ox #s = <strong>0</strong> (neutral) or <strong>ion charge</strong>.`,
+            tip: "Example: In Na₂SO₄, 2(+1) + S + 4(−2) = 0 → S = +6!"
+          },
+          {
+            id: "ps22-3",
+            title: "Half-Reaction Balancing Steps (Acidic & Basic)",
+            prompt: "List the 6 steps to balance a redox equation by the half-reaction method.",
+            body: `1) Split into oxidation & reduction half-reactions.<br/>2) Balance all atoms EXCEPT O and H.<br/>3) Balance <strong>O</strong> by adding <strong>H₂O</strong>.<br/>4) Balance <strong>H</strong> by adding <strong>H⁺</strong>.<br/>5) Balance <strong>charge</strong> by adding <strong>e⁻</strong> to the more positive side.<br/>6) Multiply to make e⁻ equal, add, and cancel. <em>(Basic: add OH⁻ to both sides for every H⁺ to make H₂O.)</em>`,
+            tip: "Final sanity check: Both ATOMS and TOTAL CHARGE must match on left and right!"
+          },
+          {
+            id: "ps22-4",
+            title: "Redox Titrations & Equivalence Point",
+            prompt: "How do you solve redox titration stoichiometry problems?",
+            body: `At the <strong>equivalence point</strong>, titrant and analyte have reacted in their exact balanced redox mole ratio:<br/><span class="eq">L_titrant × M_titrant → mol_titrant × (coeff ratio) → mol_analyte ÷ L_analyte = M_analyte</span>`,
+            tip: "ALWAYS use the mole-to-mole ratio from the balanced redox equation (e.g., 1 Cr₂O₇²⁻ : 3 H₂O₂)!"
+          },
+          {
+            id: "ps22-5",
+            title: "Faraday's Law (Electroplating & Current)",
+            prompt: "Write Faraday's Law equation, Faraday's constant, and the 4-step electroplating roadmap.",
+            body: `<span class="eq">I = q / t</span> → <span class="eq">q = I · t</span> &nbsp;|&nbsp; <span class="eq">F = 96,485 C / mol e⁻</span><br/><strong>Roadmap:</strong> Current (A) × Time (<strong>SECONDS!</strong>) = C → ÷ 96,485 = <strong>mol e⁻</strong> → ÷ n (charge of ion) = <strong>mol metal</strong> → × molar mass = <strong>grams plated</strong>!`,
+            tip: "BIG TRAP: Convert minutes or hours into SECONDS! And remember Ag⁺ uses 1 e⁻, Cu²⁺ uses 2 e⁻, Al³⁺ uses 3 e⁻."
+          }
+        ],
+        vocab: [
+          { term: "Reduction vs. Oxidation", def: "Reduction gains e⁻ (ox # drops); Oxidation loses e⁻ (ox # rises)." },
+          { term: "Oxidation numbers", def: "Bookkeeping charges assigned to atoms assuming electrons belong to the more electronegative atom." },
+          { term: "Equivalence point", def: "Point in a titration where stoichiometric moles of titrant exactly react with all analyte." },
+          { term: "Moles of electrons", def: "Stoichiometric quantity of e⁻ transferred; 1 mol e⁻ carries 96,485 Coulombs of charge (Faraday's constant)." }
+        ],
+        practice: [
+          {
+            q: "(22.1) Find the oxidation number of S in Na₂SO₄.",
+            a: "<strong>+6</strong>. Work: 2(+1) + S + 4(−2) = 0 → S − 6 = 0 → S = +6."
+          },
+          {
+            q: "(22.2 & 22.4) Identify what is oxidized/reduced and balance: Ag⁺(aq) + Zn(s) → Ag(s) + Zn²⁺(aq).",
+            a: "<strong>Ag⁺ is reduced; Zn is oxidized.</strong> Balanced: <strong>2 Ag⁺(aq) + Zn(s) → 2 Ag(s) + Zn²⁺(aq)</strong> (2 e⁻ transferred)."
+          },
+          {
+            q: "(22.6) Given 8 H⁺ + Cr₂O₇²⁻ + 3 H₂O₂ → 2 Cr³⁺ + 3 O₂ + 7 H₂O. Find [H₂O₂] if 35.34 mL of 0.75 M K₂Cr₂O₇ oxidizes 25.53 mL of H₂O₂.",
+            a: "<strong>3.1 M H₂O₂</strong>. Work: mol Cr₂O₇²⁻ = 0.03534 L × 0.75 M = 0.02651 mol. mol H₂O₂ = 0.02651 × (3/1) = 0.07952 mol. [H₂O₂] = 0.07952 / 0.02553 L = 3.11 M ≈ 3.1 M."
+          }
+        ],
+        links: [
+          { label: "Electroplating Video", url: "https://drive.google.com/file/d/1Mk5j-8f45Qzyv3eDbqXPaNf3B14fKG7i/view?usp=sharing" },
+          { label: "Electrochem Extra Practice", url: TEACHER_RESOURCES.electroPractice }
+        ]
+      },
+      {
+        id: "PS23",
+        unit: "electro",
+        title: "PS23: Electrochemical Cells & E°cell",
+        apUnit: "AP Classroom Unit 9.7, 9.8, 9.9",
+        summary: "Galvanic vs. electrolytic cells, cell diagrams, salt bridge, E°cell, ΔG° = −nFE°, and nonstandard Q.",
+        pointers: [
+          {
+            id: "ps23-1",
+            title: "AN OX · RED CAT · FAT CAT (True for ALL Cells!)",
+            prompt: "What happens at the anode vs. cathode, and which direction do electrons ALWAYS flow?",
+            body: `• <strong>Anode = Oxidation</strong> (AN OX — vowels together!)<br/>• <strong>Cathode = Reduction</strong> (RED CAT — consonants together!)<br/>• <strong>Electrons ALWAYS flow</strong> through the external wire <strong>From Anode To Cathode</strong> (<strong>FAT CAT</strong>).`,
+            tip: "These 3 rules NEVER change — true in both galvanic AND electrolytic cells!"
+          },
+          {
+            id: "ps23-2",
+            title: "Galvanic vs. Electrolytic Cells",
+            prompt: "Compare Galvanic (Voltaic) and Electrolytic cells on favorability, E°cell, ΔG°, K, and power source.",
+            body: `<strong>Galvanic:</strong> Thermodynamically <strong>favored</strong> (<strong>E° &gt; 0, ΔG° &lt; 0, K &gt; 1</strong>). Generates voltage (voltmeter). Two separate half-cells + salt bridge.<br/><strong>Electrolytic:</strong> Thermodynamically <strong>unfavored</strong> (<strong>E° &lt; 0, ΔG° &gt; 0, K &lt; 1</strong>). Needs a <strong>battery/power supply</strong> to force reaction (often in 1 container).`,
+            tip: "Galvanic = Gives electricity (spontaneous). Electrolytic = needs Electricity put in."
+          },
+          {
+            id: "ps23-3",
+            title: "Salt Bridge & Electrode Mass Changes",
+            prompt: "What is the role of the salt bridge, which way do ions flow, and which electrode gains/loses mass?",
+            body: `• <strong>Salt bridge role:</strong> Maintains <strong>electrical neutrality</strong> in both half-cells by allowing ions to migrate (without it, charge builds up and E drops to 0 V instantly!).<br/>• <strong>Ion flow:</strong> <strong>Anions → Anode</strong>, <strong>Cations → Cathode</strong>.<br/>• <strong>Mass change:</strong> Solid <strong>Anode loses mass</strong> (dissolves into ions). Solid <strong>Cathode gains mass</strong> (ions plate out as solid metal).`,
+            tip: "Easy rhyme: Anions to Anode, Cations to Cathode! Electrons travel in wire; IONS travel in salt bridge!"
+          },
+          {
+            id: "ps23-4",
+            title: "Calculating E°cell (NEVER Multiply E°!)",
+            prompt: "Write the E°cell formula and state the #1 AP trap when balancing half-reactions.",
+            body: `<span class="eq">E°cell = E°red(cathode) − E°red(anode)</span><br/>For a galvanic cell, the half-rxn with the <strong>more positive E°red</strong> is the <strong>cathode</strong> (reduction).<br/><strong>#1 AP TRAP:</strong> E° is an <strong>intensive</strong> property — <strong>NEVER multiply E° by stoichiometric coefficients</strong> when balancing electrons!`,
+            tip: "Example: Cu²⁺ (+0.34 V) vs Zn²⁺ (−0.76 V) → E°cell = 0.34 − (−0.76) = +1.10 V!"
+          },
+          {
+            id: "ps23-5",
+            title: "Linking E°cell, ΔG°, and K",
+            prompt: "Write the equation linking ΔG° and E°cell, define n and F, and check the units.",
+            body: `<span class="eq">ΔG° = −n · F · E°cell</span><br/>• <strong>n</strong> = moles of e⁻ transferred in the balanced equation.<br/>• <strong>F</strong> = 96,485 C/mol e⁻.<br/>• Output is in <strong>Joules (J/mol_rxn)</strong> → divide by 1000 for <strong>kJ/mol_rxn</strong>!<br/>Favored triangle: <strong>E° &gt; 0 ⇔ ΔG° &lt; 0 ⇔ K &gt; 1</strong>.`,
+            tip: "Volt × Coulomb = Joule (1 V = 1 J/C)!"
+          },
+          {
+            id: "ps23-6",
+            title: "Nonstandard Cell Potential (Q vs. Ecell)",
+            prompt: "How do concentration changes (anode vs. cathode) or electrode size affect Ecell compared to E°cell?",
+            body: `Cell potential is a driving force toward equilibrium (<strong>E = 0 when Q = K</strong>).<br/>• <strong>Increase cathode ion (reactant) OR decrease anode ion (product)</strong> → <strong>Q &lt; 1</strong> (farther from K) → <strong>Ecell &gt; E°cell</strong> (voltage goes UP!).<br/>• <strong>Decrease cathode ion OR increase anode ion</strong> → <strong>Q &gt; 1</strong> (closer to K) → <strong>Ecell &lt; E°cell</strong> (voltage goes DOWN!).<br/>• Changing the <strong>mass/size of a solid electrode</strong> does NOT appear in Q → <strong>NO change in voltage!</strong>`,
+            tip: "Think Le Chatelier: pushing the reaction forward raises voltage; pushing it backward lowers voltage!"
+          }
+        ],
+        vocab: [
+          { term: "Anode", def: "Electrode where oxidation occurs (loses electrons; solid metal typically loses mass)." },
+          { term: "Cathode", def: "Electrode where reduction occurs (gains electrons; solid metal typically gains mass)." },
+          { term: "Galvanic cell", def: "Spontaneous electrochemical cell (E° > 0, ΔG° < 0) that converts chemical energy into electrical energy." },
+          { term: "Electrolytic cell", def: "Nonspontaneous cell (E° < 0, ΔG° > 0) driven by an external electrical power source." },
+          { term: "Salt bridge", def: "Ion pathway connecting half-cells to maintain charge neutrality (anions → anode, cations → cathode)." },
+          { term: "Cell potential (Ecell)", def: "Voltage (J/C) measuring the driving force of a redox reaction toward equilibrium." }
+        ],
+        practice: [
+          {
+            diagram: "galvanicCell",
+            q: "(23.8–23.12) Using the Zn/Cu cell above (E°red Zn²⁺ = −0.76 V, Cu²⁺ = +0.34 V): (a) Galvanic or electrolytic? (b) Which electrode loses mass? (c) Which way do anions flow? (d) Left beaker half-rxn? (e) Calc E°cell. (f) Balanced favorable rxn. (g) Sign of ΔG° and size of K? (h) Calc ΔG°.",
+            a: "<strong>(a)</strong> Galvanic. <strong>(b)</strong> Zn electrode (anode). <strong>(c)</strong> Cu side → Zn side through salt bridge (anions → anode). <strong>(d)</strong> Zn(s) → Zn²⁺(aq) + 2 e⁻. <strong>(e)</strong> E°cell = 0.34 − (−0.76) = <strong>+1.10 V</strong>. <strong>(f)</strong> Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s). <strong>(g)</strong> ΔG° &lt; 0 and K &gt; 1. <strong>(h)</strong> ΔG° = −(2)(96485)(1.10) = −212,267 J = <strong>−212 kJ/mol_rxn</strong>."
+          }
+        ],
+        links: [
+          { label: "Parts of a Cell Video", url: "https://drive.google.com/file/d/1czEPkj_CAQd7GiCHwZJW1orltu2s9YQh/view?usp=sharing" },
+          { label: "Standard vs Nonstandard Potential", url: "https://drive.google.com/file/d/1w2s_XDYK9jWJnkZh1Rf1Wianicb9Vha-/view?usp=sharing" },
+          { label: "Electrochem Extra Practice", url: TEACHER_RESOURCES.electroPractice }
+        ]
+      },
+      {
+        id: "PS24",
+        unit: "soln",
+        title: "PS24: Solutions, IMFs & Separations",
+        apUnit: "AP Classroom Unit 3.7–3.10 & 7.14",
+        summary: "Like dissolves like, aqueous hydration drawings, enthalpy/entropy of solution, chromatography & distillation.",
+        pointers: [
+          {
+            id: "ps24-1",
+            title: "'Like Dissolves Like' & (aq) vs. (l)",
+            prompt: "Explain 'like dissolves like' using IMFs, and distinguish (aq) from (l).",
+            body: `Solutes dissolve best when <strong>solute–solvent IMFs</strong> are similar in strength to solute–solute and solvent–solvent IMFs: polar/ionic in polar solvents (H-bonding, dipole-dipole, ion-dipole); nonpolar in nonpolar solvents (LDF).<br/><strong>(l)</strong> = pure melted liquid (1 substance only). <strong>(aq)</strong> = solute particles separated and surrounded by water.`,
+            tip: "On AP FRQs, NEVER just write 'like dissolves like' — name the actual IMFs (ion-dipole, H-bonding, LDF)!"
+          },
+          {
+            id: "ps24-2",
+            title: "Particle View of Ionic Dissolving (Hydration)",
+            prompt: "How must water molecules be oriented around cations vs. anions in a particle drawing?",
+            body: `• <strong>Cations (+, e.g., Li⁺):</strong> Surrounded by the <strong>δ⁻ Oxygen side</strong> of H₂O (ion-dipole attraction).<br/>• <strong>Anions (−, e.g., Br⁻):</strong> Surrounded by the <strong>δ⁺ Hydrogen side</strong> of H₂O.<br/>• <strong>Ion sizes:</strong> Draw cations smaller and anions larger (e.g., Li⁺ much smaller than Br⁻).`,
+            tip: "Opposite partial charges attract: O(δ⁻) points to (+), H(δ⁺) points to (−)!"
+          },
+          {
+            id: "ps24-3",
+            title: "Heat of Solution (ΔH_soln) & Entropy of Dissolving",
+            prompt: "Break down the 3 enthalpy steps of dissolving, and explain why endothermic salts can still dissolve.",
+            body: `<span class="eq">ΔH_soln = ΔH_solute (+) + ΔH_solvent (+) + ΔH_mix (−)</span><br/>• Separating solute & solvent absorbs energy (+). Mixing/hydrating releases energy (−).<br/>• If dissolving is <strong>endothermic</strong> (ΔH_soln &gt; 0): |ΔH_solute + ΔH_solvent| &gt; |ΔH_mix|. Raising T increases solubility (Le Chatelier).<br/>• Endothermic salts still dissolve when <strong>+ΔS</strong> (more microstates as ions disperse) makes <strong>ΔG = ΔH − TΔS &lt; 0</strong>!`,
+            tip: "Remember: Breaking interactions = (+), forming solute-solvent attractions = (−)."
+          },
+          {
+            id: "ps24-4",
+            title: "Separation Methods: Filtration, Distillation, Chromatography",
+            prompt: "What physical property does each separation method rely on, and how do you read a chromatogram?",
+            body: `• <strong>Filtration:</strong> Separates insoluble solid from liquid by <strong>particle size</strong>.<br/>• <strong>Distillation:</strong> Separates miscible liquids by <strong>boiling point / IMF strength</strong> (weaker IMFs = lower BP = boils & collects FIRST!).<br/>• <strong>Chromatography:</strong> Separates by <strong>polarity / IMF affinity</strong> to mobile vs. stationary phase. The spot that travels <strong>FARTHER (higher Rf)</strong> has stronger attraction to the <strong>mobile phase</strong> (matches mobile phase polarity!).`,
+            tip: "Chromatography shortcut: Farther = Friend of the Mobile Phase!"
+          }
+        ],
+        vocab: [
+          { term: "Solute / Solvent", def: "Solute is dissolved (usually minor component); solvent does the dissolving (major component)." },
+          { term: "Polar vs. Nonpolar", def: "Polar molecules have an asymmetric net dipole; nonpolar molecules have symmetric charge distribution (LDF only)." },
+          { term: "Filtration", def: "Separates an undissolved solid from a liquid using a porous filter." },
+          { term: "Distillation", def: "Separates liquids with different boiling points (different IMF strengths) via vaporization and condensation." },
+          { term: "Chromatography", def: "Separates mixture components based on differing IMF affinities for a stationary phase vs. a moving mobile phase." },
+          { term: "Mobile vs. Stationary phase", def: "Mobile phase = moving solvent; Stationary phase = fixed surface (paper/silica)." }
+        ],
+        practice: [
+          {
+            diagram: "chromatography",
+            q: "(24.8) In the chromatogram above, Hexane (nonpolar) is the mobile phase on polar filter paper. Compare the polarity of Component X and Component Y.",
+            a: "<strong>Component X is MORE nonpolar than Y.</strong> X traveled farther with the nonpolar hexane mobile phase, meaning X has stronger LDF attraction to hexane (less attraction to polar paper)."
+          },
+          {
+            q: "(24.7) Describe the particle view of LiBr(aq) showing solute–solvent interactions.",
+            a: "<strong>Li⁺ and Br⁻ ions are separated</strong> and individually hydrated: the <strong>Oxygen (δ⁻) end of H₂O</strong> points toward the smaller <strong>Li⁺</strong> ion, and the <strong>Hydrogen (δ⁺) ends of H₂O</strong> point toward the larger <strong>Br⁻</strong> ion."
+          },
+          {
+            q: "(24.9) Dissolving KNO₃ is endothermic. Predict the relative size of |ΔH_solute + ΔH_solvent| vs. |ΔH_mix|.",
+            a: "<strong>|ΔH_solute| (energy to break lattice/solvent) is LARGER than |ΔH_mix|</strong> (energy released by hydration), so net ΔH_soln is positive."
+          }
+        ],
+        links: [
+          { label: "Separate Solutions Video", url: "https://drive.google.com/file/d/199gD8An4HGYqzKpZHJAWlqFcsVeuqvz-/view?usp=sharing" },
+          { label: "Solutions Extra Practice", url: TEACHER_RESOURCES.solnPractice }
+        ]
+      },
+      {
+        id: "PS25",
+        unit: "soln",
+        title: "PS25: Molarity, Dilutions & Beer's Law",
+        apUnit: "AP Classroom Unit 3.13",
+        summary: "Molarity calculations, solution preparation lab procedure, particulate models, and Beer-Lambert Law.",
+        pointers: [
+          {
+            id: "ps25-1",
+            title: "Molarity & Dilution Equations",
+            prompt: "Write the equations for Molarity and Dilution and explain why M₁V₁ = M₂V₂ works.",
+            body: `<span class="eq">M = mol solute / L solution</span> &nbsp;|&nbsp; <span class="eq">M₁V₁ = M₂V₂</span><br/>During dilution, adding solvent changes volume and molarity, but <strong>total moles of solute stay constant</strong> (n₁ = n₂). Always convert mL to L when finding moles!`,
+            tip: "Quick check: 300 mL = 0.300 L (move decimal 3 places left)."
+          },
+          {
+            id: "ps25-2",
+            title: "Exact Lab Procedure to Prepare a Solution (AP FRQ!)",
+            prompt: "What glassware must you name to prepare a solution from a solid or by dilution?",
+            body: `Always name a <strong>volumetric flask</strong> (most precise for final volume) and a <strong>pipette</strong> (for measuring stock solution).<br/>1) Measure solid (balance) OR pipette V₁ of stock into volumetric flask.<br/>2) Add some distilled water and swirl to dissolve/mix.<br/>3) Fill with distilled water <strong>exactly to the calibration mark</strong>, cap, and invert to mix.`,
+            tip: "Never say 'dissolve in 100 mL of water' to make 100 mL of solution — say 'add water TO the 100 mL mark'!"
+          },
+          {
+            id: "ps25-3",
+            title: "Particulate Concentration Models",
+            prompt: "How do you compare concentration across beakers with different volumes?",
+            body: `Concentration = <strong>number of solute particles ÷ solution volume</strong>. A beaker with <strong>half the particles in half the volume</strong> has the <strong>EXACT SAME concentration</strong>!`,
+            tip: "Always divide particles by mL — don't just count total dots!"
+          },
+          {
+            id: "ps25-4",
+            title: "Beer-Lambert Law (A = εbc) & Lab Errors",
+            prompt: "Write Beer's Law, how to pick wavelength, and how wet cuvettes vs. fingerprints affect measured concentration.",
+            body: `<span class="eq">A = ε · b · c</span> (Absorbance = molar absorptivity × path length × concentration).<br/>• <strong>Directly proportional:</strong> Higher concentration → higher absorbance (linear calibration curve).<br/>• Set wavelength to <strong>λ_max</strong> (wavelength of maximum absorbance / complementary color).<br/>• <strong>Water left in cuvette</strong> → dilutes sample → lower A → calculated [c] is <strong>too LOW</strong>.<br/>• <strong>Fingerprints on cuvette</strong> → block extra light → higher A → calculated [c] is <strong>too HIGH</strong>.`,
+            tip: "Rinse the cuvette with a small portion of the SAMPLE solution first (not water) to avoid dilution!"
+          }
+        ],
+        vocab: [
+          { term: "Molarity (M)", def: "Moles of solute per liter of total solution (mol/L)." },
+          { term: "Colorimeter", def: "Instrument measuring how much light of a chosen wavelength a colored solution absorbs." },
+          { term: "Volumetric flask", def: "Precision glassware calibrated to contain one exact total solution volume." },
+          { term: "Dilution", def: "Lowering concentration by adding more solvent while moles of solute stay constant (M₁V₁ = M₂V₂)." },
+          { term: "Concentration", def: "Amount of solute per unit volume of solution." }
+        ],
+        practice: [
+          {
+            diagram: "concentrationBeakers",
+            q: "(25.3) Using the beaker diagram above: (a) Which beaker is most concentrated? (b) Which two beakers have the same concentration?",
+            a: "<strong>(a) Beaker B</strong> (11 particles / 50 mL). <strong>(b) Beakers D & E</strong> (4/50 mL = 2/25 mL)."
+          },
+          {
+            q: "(25.5) How do concentration and absorbance relate?",
+            a: "<strong>Directly proportional</strong> (A = εbc): higher concentration gives higher absorbance (when set to the proper wavelength λ_max)."
+          },
+          {
+            q: "(25.2) What volume of a 1.5 M solution is needed to have 0.45 mol of solute?",
+            a: "<strong>300 mL (0.30 L)</strong>. Work: V = mol / M = 0.45 mol / 1.5 M = 0.30 L = 300 mL."
+          }
+        ],
+        links: [
+          { label: "Solutions Extra Practice", url: TEACHER_RESOURCES.solnPractice }
+        ]
+      },
+      {
+        id: "PS26",
+        unit: "soln",
+        title: "PS26: Solubility Equilibrium (Ksp)",
+        apUnit: "AP Classroom Unit 7.11, 7.12, 7.13",
+        summary: "Ksp expressions, molar solubility (s), common ion effect, pH effects, and Q vs. Ksp precipitation.",
+        pointers: [
+          {
+            id: "ps26-1",
+            title: "Writing Ksp Expressions (Solids Excluded!)",
+            prompt: "Write the general Ksp expression for MₐX_b(s) and explain what happens if you add more solid.",
+            body: `For <span class="eq">M_aX_b(s) ⇌ a M^(b+)(aq) + b X^(a−)(aq)</span>:<br/><span class="eq">Ksp = [M^(b+)]^a · [X^(a−)]^b</span><br/>Pure solids are <strong>NEVER included</strong>. Adding extra solid to an already saturated solution does <strong>NOT</strong> change ion concentrations!`,
+            tip: "Don't forget exponents match the stoichiometric coefficients!"
+          },
+          {
+            id: "ps26-2",
+            title: "Molar Solubility (s) Shortcuts & Comparing Ksp Trap",
+            prompt: "Write the Ksp–s formulas for 1:1, 1:2, and 1:3 salts, and state when you can directly compare Ksp values.",
+            body: `• <strong>1:1 salt</strong> (AgCl): <span class="eq">Ksp = s²</span> → <span class="eq">s = √Ksp</span><br/>• <strong>1:2 or 2:1 salt</strong> (PbI₂, Ag₂CrO₄): <span class="eq">Ksp = (s)(2s)² = 4s³</span><br/>• <strong>1:3 or 3:1 salt</strong> (Al(OH)₃): <span class="eq">Ksp = (s)(3s)³ = 27s⁴</span><br/><strong>BIG TRAP:</strong> You can ONLY compare Ksp values directly to see which salt is more soluble if they have the <strong>SAME ion ratio</strong>! Otherwise, solve for <strong>s</strong>!`,
+            tip: "Remember to double AND square for 1:2 salts: (2s)² = 4s², times s = 4s³!"
+          },
+          {
+            id: "ps26-3",
+            title: "Common Ion Effect",
+            prompt: "How does adding a common ion affect molar solubility (s) and Ksp?",
+            body: `Adding a soluble salt that shares an ion shifts equilibrium <strong>LEFT</strong> (Le Chatelier) → <strong>molar solubility (s) DECREASES</strong>! However, <strong>Ksp DOES NOT CHANGE</strong> (only temperature changes Ksp).<br/>In an ICE table, plug in the initial common ion concentration and assume +x is negligible compared to it.`,
+            tip: "Example: AgCl dissolves MUCH less in 0.10 M NaCl than in pure water because Cl⁻ is already present!"
+          },
+          {
+            id: "ps26-4",
+            title: "How pH Affects Salt Solubility",
+            prompt: "Which salts become MORE soluble when acid (lower pH) is added, and which are unaffected?",
+            body: `• <strong>Basic anions</strong> (OH⁻, CO₃²⁻, F⁻, S²⁻, PO₄³⁻, C₂O₄²⁻): Adding <strong>acid (H⁺, lower pH)</strong> reacts with the basic anion, removing it from solution → shifts equilibrium <strong>RIGHT</strong> → <strong>solubility INCREASES</strong>!<br/>• <strong>Neutral anions</strong> (conjugates of strong acids: Cl⁻, Br⁻, I⁻, NO₃⁻): Changing pH has <strong>NO effect</strong> on solubility.`,
+            tip: "Ask: 'Is the anion a weak base?' If YES → acid eats it → more salt dissolves!"
+          },
+          {
+            id: "ps26-5",
+            title: "Predicting Precipitation: Q vs. Ksp",
+            prompt: "What must you do BEFORE calculating Q when mixing two solutions, and how does Q vs. Ksp predict a precipitate?",
+            body: `<strong>STEP 1 (DO NOT SKIP!):</strong> Recalculate diluted ion concentrations after mixing using <span class="eq">M₁V₁ = M₂V_total</span>!<br/>• <strong>Q &gt; Ksp:</strong> Supersaturated → <strong>Precipitate FORMS</strong> (shifts left).<br/>• <strong>Q = Ksp:</strong> Saturated (at equilibrium).<br/>• <strong>Q &lt; Ksp:</strong> Unsaturated → <strong>NO precipitate</strong>.`,
+            tip: "Mixing equal volumes cuts every concentration in HALF before plugging into Q!"
+          }
+        ],
+        vocab: [
+          { term: "Solubility (s)", def: "Maximum amount (mol/L or g/L) of solute that dissolves in a given solvent at equilibrium." },
+          { term: "Solubility constant (Ksp)", def: "Equilibrium constant for a slightly soluble ionic solid dissolving into aqueous ions (depends only on T)." },
+          { term: "Common ion", def: "An ion already present in solution from another source that suppresses dissolving of a salt sharing that ion." },
+          { term: "Precipitate", def: "Insoluble solid formed when mixed aqueous ions exceed Ksp (Q > Ksp)." }
+        ],
+        practice: [
+          {
+            q: "(26.5) AgCl has a solubility of 0.10 g in 100.0 g of water (0.100 L) at 25 °C (MM AgCl = 143.32 g/mol). (a) Molar solubility of AgCl? (b) Ksp of AgCl?",
+            a: "<strong>(a) 6.98 × 10⁻³ M</strong>. Work: (0.10 g / 143.32 g/mol) / 0.100 L = 6.98 × 10⁻³ M. <strong>(b) Ksp = 4.9 × 10⁻⁵</strong>. Work: Ksp = s² = (6.98 × 10⁻³)² = 4.87 × 10⁻⁵."
+          }
+        ],
+        links: [
+          { label: "Intro PS26 Video", url: "https://drive.google.com/file/d/1229fjSOYIFqJE5YDQ0wCCaAVDdtEnFa6/view?usp=sharing" },
+          { label: "Ksp Video", url: "https://drive.google.com/file/d/1OjtkVDxXebUls4vdNedk6IqcODj-2lIj/view?usp=sharing" },
+          { label: "Solutions Extra Practice", url: TEACHER_RESOURCES.solnPractice }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE & PERSISTENCE (Cloud Sync via LearnPlatform + Per-User Cache)
+    // =========================================================================
+
+    const LEGACY_STORAGE_KEY = "shrihari_apchem_mp3_v1";
+
+    function defaultState() {
+      return {
+        blockDay: "A",           // 'A' (1st date) or 'B' (2nd date)
+        kbhStatus: {},           // { pointerId: 'review' | 'mastered' }
+        vocabChecked: {},        // { "PS19:0": true }
+        tasksDone: {},           // { taskId: true }
+        studyDays: [],           // ['2026-12-26', ...] for streak
+        lastStudied: null,
+        openPS: { PS19: true },  // expanded PS cards
+        kbhMode: "sheet",        // 'sheet' | 'drill'
+        kbhFilter: "all",        // 'all' | 'thermo' | 'electro' | 'soln'
+        drillFilter: "unmastered", // 'unmastered' | 'all' | 'thermo' | 'electro' | 'soln'
+        schedFilter: "all"       // 'all' | 'assessments' | 'upcoming'
+      };
+    }
+
+    let state = defaultState();
+    let signedInUser = null;
+    let platformReady = false;
+    let activeTab = "home";
+    let drillQueue = [];
+    let drillIdx = 0;
+    let drillRevealed = false;
+
+    function loadLegacyLocalState() {
+      try {
+        const raw = localStorage.getItem(LEGACY_STORAGE_KEY);
+        if (!raw) return null;
+        return Object.assign(defaultState(), JSON.parse(raw));
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function buildProgressSummary() {
+      const s = getOverallStats();
+      return {
+        completionPct: s.kbhPct,
+        masteredCount: s.kbhMastered,
+        totalCount: s.kbhTotal,
+        tasksDone: s.tasksDone,
+        tasksTotal: s.tasksTotal,
+        vocabDone: s.vocabDone,
+        vocabTotal: s.vocabTotal,
+        streakDays: s.streak,
+        lastStudiedAt: state.lastStudied || ""
+      };
+    }
+
+    function saveState() {
+      if (platformReady && window.LearnPlatform) {
+        window.LearnPlatform.saveProgress(state, buildProgressSummary());
+      }
+    }
+
+    function recordStudyActivity() {
+      const today = toISODate(new Date());
+      if (!state.studyDays.includes(today)) {
+        state.studyDays.push(today);
+        state.studyDays.sort();
+      }
+      state.lastStudied = new Date().toISOString();
+      saveState();
+    }
+
+    function getStudyStreak() {
+      if (!state.studyDays.length) return 0;
+      const set = new Set(state.studyDays);
+      let streak = 0;
+      const d = new Date();
+      // Count today or yesterday as active streak start
+      if (!set.has(toISODate(d))) {
+        d.setDate(d.getDate() - 1);
+      }
+      while (set.has(toISODate(d))) {
+        streak++;
+        d.setDate(d.getDate() - 1);
+      }
+      return streak;
+    }
+
+    // =========================================================================
+    // 3. DATE & METRIC HELPERS
+    // =========================================================================
+
+    function toISODate(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function parseLocalISO(iso) {
+      const [y, m, d] = iso.split("-").map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function daysUntil(iso) {
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const target = parseLocalISO(iso);
+      return Math.round((target - today) / 86400000);
+    }
+
+    function formatShortDate(iso) {
+      const d = parseLocalISO(iso);
+      return d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+    }
+
+    function getItemDate(item) {
+      return state.blockDay === "A" ? item.dateA : item.dateB;
+    }
+
+    function getAllPointers() {
+      return TOPICS.flatMap(t => t.pointers.map(p => ({ ...p, psId: t.id, unit: t.unit, psTitle: t.title })));
+    }
+
+    function getUnitMastery(unitId) {
+      const pts = getAllPointers().filter(p => p.unit === unitId);
+      const mastered = pts.filter(p => state.kbhStatus[p.id] === "mastered").length;
+      const review = pts.filter(p => state.kbhStatus[p.id] === "review").length;
+      return { total: pts.length, mastered, review, pct: pts.length ? Math.round((mastered / pts.length) * 100) : 0 };
+    }
+
+    function getPSMastery(psId) {
+      const topic = TOPICS.find(t => t.id === psId);
+      const total = topic.pointers.length;
+      const mastered = topic.pointers.filter(p => state.kbhStatus[p.id] === "mastered").length;
+      return { total, mastered, pct: total ? Math.round((mastered / total) * 100) : 0 };
+    }
+
+    function getOverallStats() {
+      const pts = getAllPointers();
+      const mastered = pts.filter(p => state.kbhStatus[p.id] === "mastered").length;
+      const review = pts.filter(p => state.kbhStatus[p.id] === "review").length;
+      const allTasks = SCHEDULE.flatMap(s => s.tasks);
+      const doneTasks = allTasks.filter(t => state.tasksDone[t.id]).length;
+      const totalVocab = TOPICS.reduce((a, t) => a + t.vocab.length, 0);
+      const checkedVocab = Object.values(state.vocabChecked).filter(Boolean).length;
+      return {
+        kbhTotal: pts.length,
+        kbhMastered: mastered,
+        kbhReview: review,
+        kbhPct: Math.round((mastered / pts.length) * 100),
+        tasksTotal: allTasks.length,
+        tasksDone: doneTasks,
+        tasksPct: Math.round((doneTasks / allTasks.length) * 100),
+        vocabTotal: totalVocab,
+        vocabDone: checkedVocab,
+        streak: getStudyStreak()
+      };
+    }
+
+    function getKeyAssessments() {
+      const B = state.blockDay;
+      return [
+        {
+          id: "evt-ps19-quiz",
+          title: "PS19 Quiz (AP Classroom — 6 AM Cutoff)",
+          unit: "thermo",
+          kind: "Quiz",
+          date: B === "A" ? "2027-01-15" : "2027-01-19",
+          note: "10 questions · 25 min · 1st attempt due by 6:00 AM before Day 5"
+        },
+        {
+          id: "evt-heats-lab",
+          title: "Heats of RXNs Lab Due (11:59 PM)",
+          unit: "thermo",
+          kind: "Lab Due",
+          date: "2027-01-15",
+          note: "Hard deadline: Fri Jan 15 at 11:59 PM for both blocks"
+        },
+        {
+          id: "evt-thermo-test",
+          title: "Thermochemistry Test (PS19–21)",
+          unit: "thermo",
+          kind: "Major Test",
+          date: B === "A" ? "2027-01-22" : "2027-01-25",
+          note: "Covers PS19 Enthalpy, PS20 Entropy, PS21 Gibbs Free Energy"
+        },
+        {
+          id: "evt-redox-lab",
+          title: "REDOX Titration Lab (PS22)",
+          unit: "electro",
+          kind: "Lab",
+          date: B === "A" ? "2027-01-28" : "2027-01-29",
+          note: "Pre-Lab must be completed on Day 1 before lab day"
+        },
+        {
+          id: "evt-electro-test",
+          title: "Electrochemistry Test (PS22–23)",
+          unit: "electro",
+          kind: "Major Test",
+          date: B === "A" ? "2027-02-09" : "2027-02-10",
+          note: "Covers PS22 Redox/Titrations/Faraday & PS23 Cells/E°cell"
+        },
+        {
+          id: "evt-soln-labs",
+          title: "Solutions Mini-Labs (PS24 & PS25)",
+          unit: "soln",
+          kind: "Labs",
+          date: B === "A" ? "2027-02-19" : "2027-02-22",
+          note: "Separations, Molarity prep, and Beer-Lambert Law"
+        },
+        {
+          id: "evt-soln-test",
+          title: "Solutions Test (PS24–26)",
+          unit: "soln",
+          kind: "Major Test",
+          date: B === "A" ? "2027-03-04" : "2027-03-05",
+          note: "Covers PS24 IMFs/Separations, PS25 Molarity/Beer's Law, PS26 Ksp"
+        }
+      ].sort((a, b) => a.date.localeCompare(b.date));
+    }
+
+    function getUnitInfo(unitId) {
+      return UNITS.find(u => u.id === unitId) || { short: "Acids/Bases", pillClass: "pill-acid", color: "#475569" };
+    }
+
+    // =========================================================================
+    // 4. SMART REMINDERS ENGINE
+    // =========================================================================
+
+    function buildSmartReminders() {
+      const reminders = [];
+      const assessments = getKeyAssessments();
+      const upcoming = assessments.filter(a => daysUntil(a.date) >= 0);
+      const nextMajorTest = upcoming.find(a => a.kind === "Major Test");
+
+      if (nextMajorTest) {
+        const d = daysUntil(nextMajorTest.date);
+        const m = getUnitMastery(nextMajorTest.unit);
+        const u = getUnitInfo(nextMajorTest.unit);
+        if (m.pct < 100) {
+          const left = m.total - m.mastered;
+          reminders.push({
+            level: d <= 5 ? "urgent" : "warn",
+            icon: d <= 5 ? "🚨" : "🧠",
+            title: `${u.short} By-Heart Check (${m.mastered}/${m.total} memorized)`,
+            text: `${nextMajorTest.title} is ${d === 0 ? "TODAY" : d === 1 ? "tomorrow" : `in ${d} days`} (${formatShortDate(nextMajorTest.date)}). ${left} must-know pointer${left === 1 ? "" : "s"} left to master!`,
+            actionLabel: `Drill ${u.short}`,
+            action: `startDrillFor('${nextMajorTest.unit}')`
+          });
+        } else {
+          reminders.push({
+            level: "ok",
+            icon: "✅",
+            title: `${u.short} Know-By-Heart Complete!`,
+            text: `Awesome work — all ${m.total} pointers for ${u.psRange} are memorized! Do a quick flashcard refresh before ${formatShortDate(nextMajorTest.date)}.`,
+            actionLabel: "Quick Refresh",
+            action: `startDrillFor('${nextMajorTest.unit}')`
+          });
+        }
+      }
+
+      // Check upcoming non-test critical deadlines within 14 days
+      const soonDeadlines = upcoming.filter(a => a.kind !== "Major Test" && daysUntil(a.date) <= 21).slice(0, 2);
+      for (const item of soonDeadlines) {
+        const d = daysUntil(item.date);
+        reminders.push({
+          level: d <= 3 ? "urgent" : "info",
+          icon: item.kind === "Quiz" ? "⏱️" : "🧪",
+          title: `${item.title} · ${formatShortDate(item.date)}`,
+          text: `${d === 0 ? "Due TODAY" : d === 1 ? "Due tomorrow" : `In ${d} days`} — ${item.note}`
+        });
+      }
+
+      // Check cards marked "Need Review"
+      const stats = getOverallStats();
+      if (stats.kbhReview > 0) {
+        reminders.push({
+          level: "warn",
+          icon: "🔁",
+          title: `${stats.kbhReview} Card${stats.kbhReview === 1 ? "" : "s"} Marked "Need Review"`,
+          text: "Reviewing shaky pointers right away locks them into long-term memory.",
+          actionLabel: "Review Now",
+          action: "startDrillFor('unmastered')"
+        });
+      }
+
+      // Daily streak nudge
+      const today = toISODate(new Date());
+      if (!state.studyDays.includes(today)) {
+        reminders.push({
+          level: "info",
+          icon: "🔥",
+          title: stats.streak > 0 ? `Keep Your ${stats.streak}-Day Streak Alive!` : "Start Your MP3 Study Streak Today",
+          text: "Master or review just 1 Know-By-Heart card today to log your daily check-in."
+        });
+      }
+
+      return reminders.slice(0, 4);
+    }
+
+    // =========================================================================
+    // 5. RENDERERS
+    // =========================================================================
+
+    function updateHeader() {
+      document.getElementById("btn-block-A").classList.toggle("active", state.blockDay === "A");
+      document.getElementById("btn-block-B").classList.toggle("active", state.blockDay === "B");
+      const blockDesc = state.blockDay === "A"
+        ? "Block A (1st Date · Jan 5, Jan 22...)"
+        : "Block B (2nd Date · Jan 6, Jan 25...)";
+      const studentName = signedInUser ? (signedInUser.givenName || signedInUser.name || "Student") : "Student";
+      document.getElementById("header-sub").textContent = `${studentName} · ${blockDesc}`;
+    }
+
+    function renderHome() {
+      const container = document.getElementById("view-home");
+      const assessments = getKeyAssessments();
+      const nextUp = assessments.find(a => daysUntil(a.date) >= 0) || assessments[assessments.length - 1];
+      const nextTest = assessments.find(a => a.kind === "Major Test" && daysUntil(a.date) >= 0) || nextUp;
+      const dHero = daysUntil(nextTest.date);
+      const unitM = getUnitMastery(nextTest.unit);
+      const uInfo = getUnitInfo(nextTest.unit);
+      const reminders = buildSmartReminders();
+      const stats = getOverallStats();
+
+      const countNum = dHero < 0 ? "Done" : dHero === 0 ? "TODAY" : dHero;
+      const countLbl = dHero < 0 ? "MP3 Over" : dHero === 0 ? "Good Luck!" : dHero === 1 ? "Day Left" : "Days Left";
+
+      const upcomingList = assessments.filter(a => daysUntil(a.date) >= 0).slice(0, 4);
+
+      container.innerHTML = `
+        <!-- Hero Countdown -->
+        <div class="card hero">
+          <div class="hero-top">
+            <div>
+              <span class="pill pill-hero">NEXT MAJOR TEST · BLOCK ${state.blockDay}</span>
+              <h2>${nextTest.title}</h2>
+              <p class="hero-sub">📅 ${formatShortDate(nextTest.date)} · ${nextTest.note}</p>
+            </div>
+            <div class="hero-countdown">
+              <span class="num">${countNum}</span>
+              <span class="lbl">${countLbl}</span>
+            </div>
+          </div>
+
+          <div class="hero-bar-wrap">
+            <div class="hero-bar-label">
+              <span><strong>${uInfo.short}</strong> Know-By-Heart Readiness</span>
+              <span><strong>${unitM.mastered}/${unitM.total}</strong> (${unitM.pct}%)</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${unitM.pct}%; background:#38bdf8;"></div>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <button class="btn btn-white" style="flex:1;" onclick="openUnitKBH('${nextTest.unit}')">🧠 Study ${uInfo.short}</button>
+            <button class="btn btn-ghost-light" onclick="startDrillFor('${nextTest.unit}')">⚡ Flashcards</button>
+          </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="stats-row">
+          <div class="stat-box" onclick="switchTab('kbh')">
+            <div class="stat-val">${stats.kbhPct}%</div>
+            <div class="stat-lbl">By Heart (${stats.kbhMastered}/${stats.kbhTotal})</div>
+          </div>
+          <div class="stat-box" onclick="switchTab('schedule')">
+            <div class="stat-val">${stats.tasksDone}/${stats.tasksTotal}</div>
+            <div class="stat-lbl">Tasks Done</div>
+          </div>
+          <div class="stat-box" onclick="switchTab('progress')">
+            <div class="stat-val">🔥 ${stats.streak}</div>
+            <div class="stat-lbl">Day Streak</div>
+          </div>
+        </div>
+
+        <!-- Smart Progress Reminders -->
+        <div class="section-label">Progress Reminders</div>
+        <div class="card">
+          ${reminders.map(r => `
+            <div class="reminder-item reminder-${r.level}">
+              <div class="reminder-icon">${r.icon}</div>
+              <div class="reminder-body" style="flex:1;">
+                <strong>${r.title}</strong>
+                <span>${r.text}</span>
+                ${r.action ? `<div style="margin-top:6px;"><button class="btn btn-soft btn-sm" onclick="${r.action}">${r.actionLabel} →</button></div>` : ""}
+              </div>
+            </div>
+          `).join("")}
+        </div>
+
+        <!-- Upcoming Assessments & Deadlines -->
+        <div class="section-label">Upcoming Quizzes, Labs & Tests (Block ${state.blockDay})</div>
+        <div class="card">
+          ${upcomingList.length ? upcomingList.map((a, idx, arr) => {
+            const d = daysUntil(a.date);
+            const u = getUnitInfo(a.unit);
+            const badge = d === 0 ? "pill-urgent" : d <= 4 ? "pill-soon" : u.pillClass;
+            const dText = d === 0 ? "TODAY" : d === 1 ? "Tomorrow" : `In ${d}d`;
+            const border = idx < arr.length - 1 ? "border-bottom:1px solid var(--border);" : "";
+            return `
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:9px 0; ${border}">
+                <div>
+                  <div style="font-weight:700; font-size:13.5px;">${a.title}</div>
+                  <div style="font-size:12px; color:var(--muted);">${formatShortDate(a.date)} · ${a.kind}</div>
+                </div>
+                <span class="pill ${badge}">${dText}</span>
+              </div>
+            `;
+          }).join("") : `<p style="margin:0; color:var(--muted); font-size:13.5px;">All MP3 assessments completed! 🎉</p>`}
+          <div style="margin-top:11px; display:flex; gap:8px;">
+            <button class="btn btn-soft btn-sm" style="flex:1;" onclick="switchTab('schedule')">Full MP3 Schedule →</button>
+            <button class="btn btn-primary btn-sm" onclick="downloadICS('all')">📲 Add to iPhone Cal</button>
+          </div>
+        </div>
+
+        <!-- 3 MP3 Units Overview -->
+        <div class="section-label">MP3 Units · Tap to Memorize</div>
+        <div class="unit-grid">
+          ${UNITS.map(u => {
+            const m = getUnitMastery(u.id);
+            const tDate = u.testDates[state.blockDay];
+            const dLeft = daysUntil(tDate);
+            return `
+              <div class="unit-card" onclick="openUnitKBH('${u.id}')">
+                <div class="unit-head">
+                  <span class="unit-name">${u.name}</span>
+                  <span class="pill ${u.pillClass}">${u.psRange}</span>
+                </div>
+                <div class="unit-meta">
+                  <span>Test: <strong>${formatShortDate(tDate)}</strong> (${dLeft >= 0 ? `in ${dLeft}d` : "passed"})</span>
+                  <span><strong>${m.mastered}/${m.total}</strong> memorized (${m.pct}%)</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width:${m.pct}%; background:${u.color};"></div>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function renderKBH() {
+      const container = document.getElementById("view-kbh");
+      const mode = state.kbhMode;
+
+      let contentHtml = "";
+      if (mode === "sheet") {
+        const filteredTopics = state.kbhFilter === "all"
+          ? TOPICS
+          : TOPICS.filter(t => t.unit === state.kbhFilter);
+
+        contentHtml = `
+          <div class="chips">
+            <button class="chip ${state.kbhFilter === "all" ? "active" : ""}" onclick="setKBHFilter('all')">All (PS19–26)</button>
+            <button class="chip ${state.kbhFilter === "thermo" ? "active" : ""}" onclick="setKBHFilter('thermo')">🔥 Thermo (19–21)</button>
+            <button class="chip ${state.kbhFilter === "electro" ? "active" : ""}" onclick="setKBHFilter('electro')">⚡ Electrochem (22–23)</button>
+            <button class="chip ${state.kbhFilter === "soln" ? "active" : ""}" onclick="setKBHFilter('soln')">💧 Solutions (24–26)</button>
+          </div>
+
+          ${filteredTopics.map(topic => {
+            const u = getUnitInfo(topic.unit);
+            const m = getPSMastery(topic.id);
+            const isOpen = !!state.openPS[topic.id];
+            return `
+              <div class="ps-card ${isOpen ? "open" : ""}" id="ps-${topic.id}">
+                <button class="ps-header" type="button" onclick="togglePS('${topic.id}')">
+                  <div class="ps-header-left">
+                    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                      <span class="pill ${u.pillClass}">${topic.apUnit}</span>
+                      <span class="pill ${m.pct === 100 ? "pill-ok" : "pill-warn"}">${m.mastered}/${m.total} By Heart</span>
+                    </div>
+                    <h3>${topic.title}</h3>
+                    <p>${topic.summary}</p>
+                  </div>
+                  <span class="ps-chevron">▾</span>
+                </button>
+
+                <div class="ps-body">
+                  <div class="sub-heading">
+                    <span>🧠 Must Know By Heart</span>
+                    <button class="btn btn-soft btn-sm" onclick="startDrillFor('${topic.id}')">⚡ Drill ${topic.id}</button>
+                  </div>
+
+                  ${topic.pointers.map(p => {
+                    const st = state.kbhStatus[p.id] || "unseen";
+                    return `
+                      <div class="kbh-item status-${st}">
+                        <div class="kbh-title">
+                          <span>${p.title}</span>
+                          ${st === "mastered" ? `<span class="pill pill-ok">✓ By Heart</span>` : st === "review" ? `<span class="pill pill-warn">Review</span>` : ""}
+                        </div>
+                        <div class="kbh-body">${p.body}</div>
+                        ${p.tip ? `<div class="kbh-tip">💡 ${p.tip}</div>` : ""}
+                        <div class="kbh-controls">
+                          <button type="button" class="status-btn ${st === "review" ? "active-review" : ""}" onclick="setPointerStatus('${p.id}', 'review')">🔁 Need Review</button>
+                          <button type="button" class="status-btn ${st === "mastered" ? "active-mastered" : ""}" onclick="setPointerStatus('${p.id}', 'mastered')">✅ Know By Heart</button>
+                        </div>
+                      </div>
+                    `;
+                  }).join("")}
+
+                  <div class="sub-heading"><span>📖 Key Vocabulary (Tap for definition)</span></div>
+                  <div class="vocab-grid">
+                    ${topic.vocab.map((v, idx) => {
+                      const vk = `${topic.id}:${idx}`;
+                      const ck = !!state.vocabChecked[vk];
+                      return `<button type="button" class="vocab-chip ${ck ? "checked" : ""}" onclick="tapVocab('${topic.id}', ${idx})">${ck ? "✓" : "○"} ${v.term}</button>`;
+                    }).join("")}
+                  </div>
+                  <div class="vocab-def-box" id="vdef-${topic.id}"></div>
+
+                  <div class="sub-heading"><span>✏️ Official PDF Practice Check</span></div>
+                  ${topic.practice.map((pr, idx) => `
+                    <div class="practice-card">
+                      ${pr.diagram ? DIAGRAMS[pr.diagram] : ""}
+                      <p class="practice-q">${pr.q}</p>
+                      <button type="button" class="btn btn-soft btn-sm" onclick="toggleAnswer('${topic.id}-${idx}')">Show / Hide Answer</button>
+                      <div class="practice-ans" id="ans-${topic.id}-${idx}">${pr.a}</div>
+                    </div>
+                  `).join("")}
+
+                  <div class="sub-heading"><span>🔗 Teacher Videos & Extra Practice</span></div>
+                  <div class="video-links">
+                    ${topic.links.map(l => `<a class="link-pill" href="${l.url}" target="_blank" rel="noopener">↗ ${l.label}</a>`).join("")}
+                    <a class="link-pill" href="${TEACHER_RESOURCES.notion}" target="_blank" rel="noopener">↗ Priority Standards Site</a>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        `;
+      } else {
+        // Active Recall Flashcard Drill Mode
+        if (!drillQueue.length) buildDrillQueue();
+        const card = drillQueue[drillIdx];
+        contentHtml = `
+          <div class="chips">
+            <button class="chip ${state.drillFilter === "unmastered" ? "active" : ""}" onclick="setDrillFilter('unmastered')">🎯 Unmastered Only</button>
+            <button class="chip ${state.drillFilter === "all" ? "active" : ""}" onclick="setDrillFilter('all')">All Cards</button>
+            <button class="chip ${state.drillFilter === "thermo" ? "active" : ""}" onclick="setDrillFilter('thermo')">🔥 Thermo</button>
+            <button class="chip ${state.drillFilter === "electro" ? "active" : ""}" onclick="setDrillFilter('electro')">⚡ Electrochem</button>
+            <button class="chip ${state.drillFilter === "soln" ? "active" : ""}" onclick="setDrillFilter('soln')">💧 Solutions</button>
+          </div>
+
+          ${!card ? `
+            <div class="card" style="text-align:center; padding:28px 18px;">
+              <div style="font-size:38px; margin-bottom:8px;">🏆</div>
+              <h3 style="margin:0 0 6px;">All Cards Mastered in This Set!</h3>
+              <p style="margin:0 0 14px; color:var(--muted); font-size:13.5px;">Switch to "All Cards" to do a full MP3 speed review.</p>
+              <button class="btn btn-primary" onclick="setDrillFilter('all')">Review All Cards</button>
+            </div>
+          ` : `
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:12.5px; color:var(--muted); font-weight:600;">
+              <span>Card ${drillIdx + 1} of ${drillQueue.length}</span>
+              <span class="pill ${getUnitInfo(card.unit).pillClass}">${card.psId} · ${card.title}</span>
+            </div>
+
+            <div class="flashcard-shell">
+              <div class="flashcard" onclick="toggleDrillReveal()">
+                <div>
+                  <span class="pill pill-hero" style="background:var(--primary-soft); color:var(--primary);">RECALL FROM MEMORY</span>
+                  <div class="flashcard-prompt">${card.prompt}</div>
+                  ${drillRevealed ? `
+                    <div class="flashcard-answer">
+                      <div class="kbh-body">${card.body}</div>
+                      ${card.tip ? `<div class="kbh-tip" style="margin-top:8px; margin-bottom:0;">💡 ${card.tip}</div>` : ""}
+                    </div>
+                  ` : `
+                    <div class="flashcard-hint">👆 Tap anywhere on card to reveal answer</div>
+                  `}
+                </div>
+                <div style="font-size:11.5px; color:var(--muted); text-align:right; margin-top:10px;">
+                  Current status: <strong>${state.kbhStatus[card.id] === "mastered" ? "Known By Heart ✓" : state.kbhStatus[card.id] === "review" ? "Needs Review" : "Not rated yet"}</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="drill-actions">
+              <button class="btn btn-warn" onclick="rateDrillCard('review')">🔁 Still Shaky</button>
+              <button class="btn btn-ok" onclick="rateDrillCard('mastered')">✅ Know By Heart!</button>
+            </div>
+            <div style="display:flex; justify-content:space-between; margin-top:10px;">
+              <button class="btn btn-soft btn-sm" onclick="stepDrill(-1)">← Prev</button>
+              <button class="btn btn-soft btn-sm" onclick="shuffleDrill()">🔀 Shuffle</button>
+              <button class="btn btn-soft btn-sm" onclick="stepDrill(1)">Next →</button>
+            </div>
+          `}
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="segmented">
+          <button type="button" class="${mode === "sheet" ? "active" : ""}" onclick="setKBHMode('sheet')">📋 Cheat Sheets</button>
+          <button type="button" class="${mode === "drill" ? "active" : ""}" onclick="setKBHMode('drill')">⚡ Flashcard Drill</button>
+        </div>
+        ${contentHtml}
+      `;
+    }
+
+    function renderSchedule() {
+      const container = document.getElementById("view-schedule");
+      const filter = state.schedFilter;
+
+      const items = SCHEDULE.filter(item => {
+        const dt = getItemDate(item);
+        if (filter === "assessments") return ["test", "quiz", "lab", "deadline"].includes(item.type);
+        if (filter === "upcoming") return daysUntil(dt) >= 0;
+        return true;
+      });
+
+      container.innerHTML = `
+        <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+          <div>
+            <strong style="font-size:14px;">📲 iPhone Calendar Sync (Block ${state.blockDay})</strong>
+            <div style="font-size:12px; color:var(--muted);">Import tests, quizzes & 3-day study alerts into Apple Calendar</div>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="downloadICS('all')">Export .ics</button>
+        </div>
+
+        <div class="chips">
+          <button class="chip ${filter === "all" ? "active" : ""}" onclick="setSchedFilter('all')">All MP3 Days</button>
+          <button class="chip ${filter === "assessments" ? "active" : ""}" onclick="setSchedFilter('assessments')">🎯 Tests, Quizzes & Labs</button>
+          <button class="chip ${filter === "upcoming" ? "active" : ""}" onclick="setSchedFilter('upcoming')">⏳ Upcoming Only</button>
+        </div>
+
+        ${items.map(item => {
+          const dt = getItemDate(item);
+          const d = daysUntil(dt);
+          const u = getUnitInfo(item.unit);
+          const isTest = item.type === "test";
+          const isPast = d < 0;
+          const countdownPill = d === 0
+            ? `<span class="pill pill-urgent">TODAY</span>`
+            : d > 0 && d <= 7
+              ? `<span class="pill pill-soon">In ${d}d</span>`
+              : d > 7
+                ? `<span class="pill pill-acid">In ${d}d</span>`
+                : `<span class="pill pill-acid">Done</span>`;
+
+          return `
+            <div class="sched-card ${isTest ? "is-test" : ""} ${isPast ? "is-past" : ""}">
+              <div class="sched-top">
+                <div>
+                  <span class="sched-date">${formatShortDate(dt)}</span>
+                  <span class="sched-pair">· ${item.dayLabel} (${item.pairLabel})</span>
+                </div>
+                <div style="display:flex; gap:5px; align-items:center;">
+                  ${item.badge ? `<span class="pill ${isTest ? "pill-urgent" : "pill-warn"}">${item.badge}</span>` : ""}
+                  <span class="pill ${u.pillClass}">${u.short}</span>
+                  ${countdownPill}
+                </div>
+              </div>
+
+              <div class="sched-activities">
+                ${item.activities.map(a => `• ${a}`).join("<br/>")}
+              </div>
+
+              ${item.tasks.map(t => {
+                const done = !!state.tasksDone[t.id];
+                return `
+                  <label class="task-row ${done ? "done" : ""}">
+                    <input type="checkbox" ${done ? "checked" : ""} onchange="toggleTask('${t.id}')" />
+                    <span style="font-size:13px;">${t.critical ? "<strong>⚠️ " + t.text + "</strong>" : t.text}</span>
+                  </label>
+                `;
+              }).join("")}
+
+              ${item.videos.length ? `
+                <div class="video-links">
+                  ${item.videos.map(v => `<a class="link-pill" href="${v.url}" target="_blank" rel="noopener">🎬 ${v.label}</a>`).join("")}
+                </div>
+              ` : ""}
+            </div>
+          `;
+        }).join("")}
+      `;
+    }
+
+    function renderProgress() {
+      const container = document.getElementById("view-progress");
+      const stats = getOverallStats();
+
+      // Find weakest PS standards to recommend
+      const rankedPS = TOPICS.map(t => ({ topic: t, m: getPSMastery(t.id) }))
+        .sort((a, b) => a.m.pct - b.m.pct);
+      const weakest = rankedPS.filter(x => x.m.pct < 100).slice(0, 3);
+
+      container.innerHTML = `
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-val">${stats.kbhPct}%</div>
+            <div class="stat-lbl">By Heart (${stats.kbhMastered}/${stats.kbhTotal})</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">${stats.vocabDone}/${stats.vocabTotal}</div>
+            <div class="stat-lbl">Vocab Checked</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">🔥 ${stats.streak}</div>
+            <div class="stat-lbl">Day Streak</div>
+          </div>
+        </div>
+
+        <!-- Focus Next -->
+        <div class="card">
+          <div class="card-title">🎯 Focus On Next</div>
+          ${weakest.length ? weakest.map((w, idx, arr) => `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:8px 0; ${idx < arr.length - 1 ? "border-bottom:1px solid var(--border);" : ""}">
+              <div>
+                <strong style="font-size:13.5px;">${w.topic.title}</strong>
+                <div style="font-size:12px; color:var(--muted);">${w.m.mastered}/${w.m.total} Know-By-Heart cards mastered (${w.m.pct}%)</div>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="startDrillFor('${w.topic.id}')">Drill →</button>
+            </div>
+          `).join("") : `
+            <div class="reminder-item reminder-ok" style="margin:0;">
+              <div class="reminder-icon">🎉</div>
+              <div class="reminder-body"><strong>100% Know-By-Heart Mastery!</strong><span>Every single PS19–PS26 pointer is mastered. Keep doing quick drills before each test!</span></div>
+            </div>
+          `}
+        </div>
+
+        <!-- Per-Standard Progress Breakdown -->
+        <div class="card">
+          <div class="card-title">📊 Priority Standard Breakdown</div>
+          ${TOPICS.map(t => {
+            const m = getPSMastery(t.id);
+            const u = getUnitInfo(t.unit);
+            return `
+              <div style="margin-bottom:11px; cursor:pointer;" onclick="openSinglePS('${t.id}')">
+                <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;">
+                  <span><strong>${t.id}</strong> · ${t.title.replace(/^PS\d+:\s*/, "")}</span>
+                  <span style="font-weight:700; color:${m.pct === 100 ? "var(--ok)" : "var(--ink-2)"};">${m.mastered}/${m.total} (${m.pct}%)</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width:${m.pct}%; background:${m.pct === 100 ? "var(--ok)" : u.color};"></div>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+
+        <!-- iPhone Calendar Reminders Export -->
+        <div class="card">
+          <div class="card-title">🔔 iPhone Reminders (.ics Calendar Export)</div>
+          <p style="margin:0 0 10px; font-size:13px; color:var(--ink-2);">
+            Because plain web apps can't push background alerts on iPhone, download this <strong>.ics</strong> file tailored to <strong>Block ${state.blockDay}</strong> so Apple Calendar sends real push notifications before every test, quiz, lab, and study checkpoint!
+          </p>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
+            <button class="btn btn-primary btn-sm" onclick="downloadICS('all')">📅 All Deadlines + Study Alerts</button>
+            <button class="btn btn-soft btn-sm" onclick="downloadICS('tests')">🎯 Tests & Quiz Only</button>
+          </div>
+          <div style="background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:10px;">
+            <strong style="font-size:12.5px;">📱 Quick iPhone Setup:</strong>
+            <ol class="steps-list">
+              <li>Select your block day (<strong>1st Day A</strong> or <strong>2nd Day B</strong>) at the top.</li>
+              <li>Tap <strong>Export .ics</strong> in Safari → tap <strong>Add All</strong> to import into Apple Calendar with automatic 3-day &amp; 1-day alerts.</li>
+              <li>Tap Safari's <strong>Share button (↑)</strong> → <strong>Add to Home Screen</strong> so this app lives on your iPhone like a native app!</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Teacher Links & Data -->
+        <div class="card">
+          <div class="card-title">🔗 Official Course Links</div>
+          <div class="video-links">
+            <a class="link-pill" href="${TEACHER_RESOURCES.notion}" target="_blank" rel="noopener">↗ Priority Standards Notion</a>
+            <a class="link-pill" href="${TEACHER_RESOURCES.allVideos}" target="_blank" rel="noopener">↗ Master Video List</a>
+            <a class="link-pill" href="${TEACHER_RESOURCES.apAlignment}" target="_blank" rel="noopener">↗ AP Classroom Alignment</a>
+          </div>
+          <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border); display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-soft btn-sm" onclick="exportProgressBackup()">💾 Copy Backup</button>
+            <button class="btn btn-soft btn-sm" onclick="importProgressBackup()">📥 Restore Backup</button>
+            <button class="btn btn-danger-soft btn-sm" onclick="resetProgress()">Reset Progress</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      updateHeader();
+      if (activeTab === "home") renderHome();
+      if (activeTab === "kbh") renderKBH();
+      if (activeTab === "schedule") renderSchedule();
+      if (activeTab === "progress") renderProgress();
+    }
+
+    // =========================================================================
+    // 6. INTERACTIONS
+    // =========================================================================
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById(`view-${tab}`).classList.add("active");
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      renderAll();
+      window.scrollTo(0, 0);
+    }
+
+    function setBlockDay(day) {
+      state.blockDay = day;
+      saveState();
+      renderAll();
+      showToast(`Switched to ${day === "A" ? "1st Day (Block A)" : "2nd Day (Block B)"} dates`);
+    }
+
+    function openUnitKBH(unitId) {
+      state.kbhMode = "sheet";
+      state.kbhFilter = unitId;
+      // Open the first PS in that unit
+      const first = TOPICS.find(t => t.unit === unitId);
+      if (first) state.openPS[first.id] = true;
+      saveState();
+      switchTab("kbh");
+    }
+
+    function openSinglePS(psId) {
+      const topic = TOPICS.find(t => t.id === psId);
+      state.kbhMode = "sheet";
+      state.kbhFilter = topic ? topic.unit : "all";
+      state.openPS[psId] = true;
+      saveState();
+      switchTab("kbh");
+    }
+
+    function setKBHMode(mode) {
+      state.kbhMode = mode;
+      if (mode === "drill") {
+        buildDrillQueue();
+      }
+      saveState();
+      renderKBH();
+    }
+
+    function setKBHFilter(f) {
+      state.kbhFilter = f;
+      saveState();
+      renderKBH();
+    }
+
+    function togglePS(psId) {
+      state.openPS[psId] = !state.openPS[psId];
+      saveState();
+      renderKBH();
+    }
+
+    function setPointerStatus(pointerId, status) {
+      if (state.kbhStatus[pointerId] === status) {
+        delete state.kbhStatus[pointerId];
+      } else {
+        state.kbhStatus[pointerId] = status;
+      }
+      recordStudyActivity();
+      renderKBH();
+      showToast(state.kbhStatus[pointerId] === "mastered" ? "Marked Know By Heart! ✅" : state.kbhStatus[pointerId] === "review" ? "Marked for Review 🔁" : "Status cleared");
+    }
+
+    function tapVocab(psId, idx) {
+      const topic = TOPICS.find(t => t.id === psId);
+      const item = topic.vocab[idx];
+      const key = `${psId}:${idx}`;
+      state.vocabChecked[key] = !state.vocabChecked[key];
+      recordStudyActivity();
+      renderKBH();
+      const box = document.getElementById(`vdef-${psId}`);
+      if (box) {
+        box.innerHTML = `<strong>${item.term}:</strong> ${item.def}`;
+        box.classList.add("show");
+      }
+    }
+
+    function toggleAnswer(key) {
+      const el = document.getElementById(`ans-${key}`);
+      if (el) el.classList.toggle("show");
+    }
+
+    function toggleTask(taskId) {
+      state.tasksDone[taskId] = !state.tasksDone[taskId];
+      recordStudyActivity();
+      renderSchedule();
+    }
+
+    function setSchedFilter(f) {
+      state.schedFilter = f;
+      saveState();
+      renderSchedule();
+    }
+
+    // Flashcard Drill Functions
+    function startDrillFor(filter) {
+      state.kbhMode = "drill";
+      state.drillFilter = filter;
+      buildDrillQueue();
+      saveState();
+      switchTab("kbh");
+    }
+
+    function setDrillFilter(f) {
+      state.drillFilter = f;
+      buildDrillQueue();
+      saveState();
+      renderKBH();
+    }
+
+    function buildDrillQueue() {
+      const all = getAllPointers();
+      const f = state.drillFilter;
+      if (f === "unmastered") {
+        drillQueue = all.filter(p => state.kbhStatus[p.id] !== "mastered");
+      } else if (f === "all") {
+        drillQueue = [...all];
+      } else if (f.startsWith("PS")) {
+        drillQueue = all.filter(p => p.psId === f);
+      } else {
+        drillQueue = all.filter(p => p.unit === f);
+      }
+      drillIdx = 0;
+      drillRevealed = false;
+    }
+
+    function toggleDrillReveal() {
+      drillRevealed = !drillRevealed;
+      renderKBH();
+    }
+
+    function rateDrillCard(status) {
+      const card = drillQueue[drillIdx];
+      if (!card) return;
+      state.kbhStatus[card.id] = status;
+      recordStudyActivity();
+      if (state.drillFilter === "unmastered" && status === "mastered") {
+        drillQueue.splice(drillIdx, 1);
+        if (drillIdx >= drillQueue.length) drillIdx = 0;
+      } else {
+        drillIdx = (drillIdx + 1) % drillQueue.length;
+      }
+      drillRevealed = false;
+      renderKBH();
+      showToast(status === "mastered" ? "Locked in! ✅" : "Added to review queue 🔁");
+    }
+
+    function stepDrill(delta) {
+      if (!drillQueue.length) return;
+      drillIdx = (drillIdx + delta + drillQueue.length) % drillQueue.length;
+      drillRevealed = false;
+      renderKBH();
+    }
+
+    function shuffleDrill() {
+      for (let i = drillQueue.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [drillQueue[i], drillQueue[j]] = [drillQueue[j], drillQueue[i]];
+      }
+      drillIdx = 0;
+      drillRevealed = false;
+      renderKBH();
+      showToast("Deck shuffled 🔀");
+    }
+
+    // =========================================================================
+    // 7. iPHONE CALENDAR (.ics) GENERATOR (RFC 5545 compliant)
+    // =========================================================================
+
+    function icsEscape(str) {
+      return String(str)
+        .replace(/\\/g, "\\\\")
+        .replace(/;/g, "\\;")
+        .replace(/,/g, "\\,")
+        .replace(/\n/g, "\\n");
+    }
+
+    function addDaysISO(iso, delta) {
+      const d = parseLocalISO(iso);
+      d.setDate(d.getDate() + delta);
+      return toISODate(d);
+    }
+
+    function fmtICSDate(iso) {
+      return iso.replace(/-/g, "");
+    }
+
+    function buildICSContent(scope) {
+      const B = state.blockDay;
+      const nowStamp = new Date().toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+
+      const events = [];
+
+      // 1. PS19 Quiz (timed deadline: 6:00 AM before Day 5)
+      const quizDate = B === "A" ? "2027-01-15" : "2027-01-19";
+      events.push({
+        uid: `apchem-mp3-ps19-quiz-${B}@learn.radhasakthi.com`,
+        summary: `AP Chem: PS19 Quiz 1st Attempt DUE 6:00 AM (Block ${B})`,
+        desc: "AP Classroom PS19 Quiz (10 questions, 25 min). Complete BEFORE 6:00 AM start of Day 5!",
+        start: `${fmtICSDate(quizDate)}T060000`,
+        end: `${fmtICSDate(quizDate)}T063000`,
+        allDay: false,
+        alarms: ["-PT14H", "-P1D"] // 4 PM night before & 1 day before
+      });
+
+      // 2. Heats of RXNs Lab (timed deadline: Jan 15, 11:59 PM)
+      if (scope === "all") {
+        events.push({
+          uid: `apchem-mp3-heats-lab@learn.radhasakthi.com`,
+          summary: "AP Chem: Heats of RXNs Lab DUE (11:59 PM)",
+          desc: "Finish and submit Heats of RXNs Lab by 11:59 PM on Friday, Jan 15.",
+          start: "20270115T230000",
+          end: "20270115T235900",
+          allDay: false,
+          alarms: ["-PT6H", "-P2D"]
+        });
+      }
+
+      // 3. Major Tests + 3-Day-Before Know-By-Heart Study Checkpoints
+      const majorTests = [
+        {
+          id: "thermo-test",
+          name: "AP Chem: THERMO TEST (PS19–21)",
+          date: B === "A" ? "2027-01-22" : "2027-01-25",
+          desc: "Major Test on PS19 Enthalpy/Calorimetry, PS20 Entropy, PS21 Gibbs Free Energy & K. Also watch MANDATORY 15-min Electrochem Video afterward!",
+          studyTitle: "AP Chem Study Alert: Master PS19–21 Know-By-Heart Cards",
+          studyDesc: "Thermo Test is in 3 days! Open your AP Chem MP3 app and get PS19–21 to 100% Know By Heart."
+        },
+        {
+          id: "electro-test",
+          name: "AP Chem: ELECTROCHEM TEST (PS22–23)",
+          date: B === "A" ? "2027-02-09" : "2027-02-10",
+          desc: "Major Test on PS22 Redox/Titrations/Faraday's Law & PS23 Galvanic/Electrolytic Cells, E°cell, ΔG° = -nFE°, and Nonstandard Q.",
+          studyTitle: "AP Chem Study Alert: Master PS22–23 Know-By-Heart Cards",
+          studyDesc: "Electrochem Test is in 3 days! Drill AN OX / RED CAT, Faraday's Law, and E°cell cards in the app."
+        },
+        {
+          id: "soln-test",
+          name: "AP Chem: SOLUTIONS TEST (PS24–26)",
+          date: B === "A" ? "2027-03-04" : "2027-03-05",
+          desc: "Major Test on PS24 IMFs/Separations, PS25 Molarity/Dilutions/Beer's Law, and PS26 Ksp/Common Ion/pH/Precipitation.",
+          studyTitle: "AP Chem Study Alert: Master PS24–26 Know-By-Heart Cards",
+          studyDesc: "Solutions Test is in 3 days! Review Beer's Law, Chromatography, and Ksp shortcuts in the app."
+        }
+      ];
+
+      for (const mt of majorTests) {
+        events.push({
+          uid: `apchem-mp3-${mt.id}-${B}@learn.radhasakthi.com`,
+          summary: `${mt.name} (Block ${B})`,
+          desc: mt.desc,
+          start: fmtICSDate(mt.date),
+          end: fmtICSDate(addDaysISO(mt.date, 1)),
+          allDay: true,
+          alarms: ["-P3D", "-P1D", "PT7H"]
+        });
+
+        if (scope === "all") {
+          const studyDate = addDaysISO(mt.date, -3);
+          events.push({
+            uid: `apchem-mp3-${mt.id}-study-${B}@learn.radhasakthi.com`,
+            summary: mt.studyTitle,
+            desc: mt.studyDesc,
+            start: `${fmtICSDate(studyDate)}T170000`,
+            end: `${fmtICSDate(studyDate)}T174500`,
+            allDay: false,
+            alarms: ["-PT15M"]
+          });
+        }
+      }
+
+      // 4. Mandatory Electrochem Video & Major Labs (if scope === 'all')
+      if (scope === "all") {
+        const vidDate = B === "A" ? "2027-01-22" : "2027-01-25";
+        events.push({
+          uid: `apchem-mp3-electro-vid-${B}@learn.radhasakthi.com`,
+          summary: "AP Chem: Watch MANDATORY Electrochem Video (15 min)",
+          desc: "Watch oxidation numbers & REDOX video assigned on Thermo Test day before Electrochem Day 1.",
+          start: `${fmtICSDate(vidDate)}T180000`,
+          end: `${fmtICSDate(vidDate)}T183000`,
+          allDay: false,
+          alarms: ["-PT15M"]
+        });
+
+        const redoxLabDate = B === "A" ? "2027-01-28" : "2027-01-29";
+        events.push({
+          uid: `apchem-mp3-redox-lab-${B}@learn.radhasakthi.com`,
+          summary: `AP Chem: REDOX Titration Lab (Block ${B})`,
+          desc: "In-class REDOX Titration Lab (PS22). Make sure Pre-Lab is finished beforehand!",
+          start: fmtICSDate(redoxLabDate),
+          end: fmtICSDate(addDaysISO(redoxLabDate, 1)),
+          allDay: true,
+          alarms: ["-P1D"]
+        });
+
+        const miniLabDate = B === "A" ? "2027-02-19" : "2027-02-22";
+        events.push({
+          uid: `apchem-mp3-soln-minilabs-${B}@learn.radhasakthi.com`,
+          summary: `AP Chem: Solutions Mini-Labs — Beer's Law & Separations (Block ${B})`,
+          desc: "PS24 & PS25 Mini-Labs in class.",
+          start: fmtICSDate(miniLabDate),
+          end: fmtICSDate(addDaysISO(miniLabDate, 1)),
+          allDay: true,
+          alarms: ["-P1D"]
+        });
+      }
+
+      const lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Radhasakthi Learn AP Chem MP3//EN",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        `X-WR-CALNAME:AP Chem MP3 (Block ${B})`
+      ];
+
+      for (const ev of events) {
+        lines.push("BEGIN:VEVENT");
+        lines.push(`UID:${ev.uid}`);
+        lines.push(`DTSTAMP:${nowStamp}`);
+        if (ev.allDay) {
+          lines.push(`DTSTART;VALUE=DATE:${ev.start}`);
+          lines.push(`DTEND;VALUE=DATE:${ev.end}`);
+        } else {
+          lines.push(`DTSTART:${ev.start}`);
+          lines.push(`DTEND:${ev.end}`);
+        }
+        lines.push(`SUMMARY:${icsEscape(ev.summary)}`);
+        lines.push(`DESCRIPTION:${icsEscape(ev.desc)}`);
+        for (const trig of ev.alarms) {
+          lines.push("BEGIN:VALARM");
+          lines.push("ACTION:DISPLAY");
+          lines.push(`DESCRIPTION:${icsEscape(ev.summary)}`);
+          lines.push(trig.startsWith("-") ? `TRIGGER:${trig}` : `TRIGGER;RELATED=START:${trig}`);
+          lines.push("END:VALARM");
+        }
+        lines.push("END:VEVENT");
+      }
+
+      lines.push("END:VCALENDAR");
+      return lines.join("\r\n") + "\r\n";
+    }
+
+    function downloadICS(scope) {
+      const ics = buildICSContent(scope);
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `ap-chem-mp3-block-${state.blockDay.toLowerCase()}-${scope}.ics`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      showToast(`Downloaded Block ${state.blockDay} calendar (.ics)! Open to add to iPhone Calendar 📲`);
+    }
+
+    // =========================================================================
+    // 8. BACKUP / RESET & UTILITIES
+    // =========================================================================
+
+    function exportProgressBackup() {
+      const text = JSON.stringify(state);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("Backup copied to clipboard! 💾")).catch(() => prompt("Copy your backup code:", text));
+      } else {
+        prompt("Copy your backup code:", text);
+      }
+    }
+
+    function importProgressBackup() {
+      const raw = prompt("Paste your backup code here:");
+      if (!raw) return;
+      try {
+        const parsed = JSON.parse(raw);
+        state = Object.assign(defaultState(), parsed);
+        saveState();
+        renderAll();
+        showToast("Progress restored! 🎉");
+      } catch (e) {
+        showToast("Invalid backup code — nothing changed.");
+      }
+    }
+
+    function resetProgress() {
+      if (!confirm("Reset all your Know-By-Heart progress, tasks, and streak?")) return;
+      const keepBlock = state.blockDay;
+      state = defaultState();
+      state.blockDay = keepBlock;
+      saveState();
+      renderAll();
+      showToast("Progress reset.");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    // Generate crisp iOS Home Screen touch icon via canvas (zero external files!)
+    function generateAppleTouchIcon() {
+      try {
+        const c = document.createElement("canvas");
+        c.width = 180; c.height = 180;
+        const ctx = c.getContext("2d");
+        const grad = ctx.createLinearGradient(0, 0, 180, 180);
+        grad.addColorStop(0, "#0f172a");
+        grad.addColorStop(1, "#2563eb");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 180, 180);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 56px -apple-system, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("AP", 90, 82);
+        ctx.fillStyle = "#93c5fd";
+        ctx.font = "bold 34px -apple-system, sans-serif";
+        ctx.fillText("CHEM", 90, 126);
+        ctx.fillStyle = "#f59e0b";
+        ctx.font = "bold 22px -apple-system, sans-serif";
+        ctx.fillText("MP3", 90, 156);
+        document.getElementById("apple-touch-icon").href = c.toDataURL("image/png");
+      } catch (e) {}
+    }
+
+    // Boot with Google Sign-In & Cloud Progress Sync
+    generateAppleTouchIcon();
+    LearnPlatform.init({
+      appId: "apchem-mp3",
+      appTitle: "AP Chem · MP3 Study Hub",
+      appIcon: "🧪",
+      compactBar: true,
+      onReady: ({ user, cloudState }) => {
+        signedInUser = user;
+        platformReady = true;
+        if (cloudState && typeof cloudState === "object") {
+          state = Object.assign(defaultState(), cloudState);
+        } else {
+          const legacy = loadLegacyLocalState();
+          if (legacy) {
+            state = legacy;
+            saveState();
+            showToast("Migrated existing study progress to your Google account! ☁️");
+          } else {
+            state = defaultState();
+          }
+        }
+        renderAll();
+      }
+    });
+  </script>
+</body>
+</html>

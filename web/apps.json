@@ -1,0 +1,35 @@
+{
+  "siteName": "Radhasakthi Learning Hub",
+  "apps": [
+    {
+      "id": "apchem-mp3",
+      "name": "AP Chemistry · MP3 Study Hub",
+      "subject": "Chemistry",
+      "subtitle": "PS19–PS26 Know-By-Heart cards, flashcards, MP3 schedule & test countdowns.",
+      "path": "/apchem/",
+      "icon": "🧪",
+      "accent": "#2563eb",
+      "status": "live"
+    },
+    {
+      "id": "physics",
+      "name": "AP Physics Study Hub",
+      "subject": "Physics",
+      "subtitle": "Kinematics, dynamics, energy, momentum & problem drills.",
+      "path": "/physics/",
+      "icon": "⚡",
+      "accent": "#7c3aed",
+      "status": "coming-soon"
+    },
+    {
+      "id": "math",
+      "name": "AP Calculus & Math Hub",
+      "subject": "Mathematics",
+      "subtitle": "Derivatives, integrals, theorems & timed practice sets.",
+      "path": "/math/",
+      "icon": "📐",
+      "accent": "#0d9488",
+      "status": "coming-soon"
+    }
+  ]
+}
