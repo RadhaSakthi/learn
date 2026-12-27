@@ -887,8 +887,8 @@
       max-width: 560px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
     }
 
     .tab-btn {
@@ -971,6 +971,280 @@
     .steps-list li {
       margin-bottom: 5px;
     }
+
+    /* 2x2 Quick Stats Grid (Home) */
+    .stats-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    /* Practice Studio Styles */
+    .practice-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .practice-tags {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .pill-type-mcq { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .pill-type-numeric { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+    .pill-type-frq { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
+
+    .pq-title {
+      margin: 4px 0 8px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .pq-prompt {
+      font-size: 14px;
+      color: var(--ink-2);
+      line-height: 1.52;
+      margin: 0 0 12px;
+    }
+
+    .mcq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .mcq-opt {
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      font-size: 13.5px;
+      line-height: 1.4;
+      color: var(--ink);
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      transition: all 0.14s ease;
+    }
+
+    .mcq-opt:hover {
+      border-color: #93c5fd;
+      background: #f8fafc;
+    }
+
+    .mcq-letter {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .mcq-opt.opt-correct {
+      border-color: var(--ok);
+      background: var(--ok-soft);
+      color: #14532d;
+    }
+
+    .mcq-opt.opt-correct .mcq-letter {
+      background: var(--ok);
+      color: #fff;
+    }
+
+    .mcq-opt.opt-wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: #7f1d1d;
+    }
+
+    .mcq-opt.opt-wrong .mcq-letter {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .num-form {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+      margin-bottom: 8px;
+    }
+
+    .num-input-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .num-input-wrap:focus-within {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .num-input {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 10px 11px;
+      color: var(--ink);
+      background: transparent;
+    }
+
+    .num-unit {
+      padding: 0 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      background: #f8fafc;
+      border-left: 1px solid var(--border);
+      height: 100%;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+
+    .num-help {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .feedback-box {
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-top: 10px;
+      font-size: 13.5px;
+      line-height: 1.48;
+    }
+
+    .feedback-ok {
+      background: var(--ok-soft);
+      border: 1px solid #86efac;
+      color: #14532d;
+    }
+
+    .feedback-bad {
+      background: var(--danger-soft);
+      border: 1px solid #fecaca;
+      color: #7f1d1d;
+    }
+
+    .feedback-info {
+      background: var(--primary-soft);
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+    }
+
+    .hint-box {
+      background: #fefce8;
+      border: 1px solid #fef08a;
+      color: #713f12;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .frq-part {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-bottom: 7px;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+
+    .frq-scratch {
+      width: 100%;
+      min-height: 76px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      background: #fff;
+      resize: vertical;
+      margin: 6px 0 10px;
+    }
+
+    .rubric-row {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      margin-top: 8px;
+      cursor: pointer;
+    }
+
+    .rubric-row.earned {
+      border-color: #86efac;
+      background: #f0fdf4;
+    }
+
+    .rubric-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--ok);
+      flex-shrink: 0;
+    }
+
+    .practice-list-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 4px solid #cbd5e1;
+      border-radius: 13px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .practice-list-item.st-correct { border-left-color: var(--ok); }
+    .practice-list-item.st-review { border-left-color: var(--warn); }
+
+    .practice-nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
   </style>
 </head>
 <body>
@@ -996,10 +1270,13 @@
       <!-- TAB 2: KNOW BY HEART -->
       <section id="view-kbh" class="view"></section>
 
-      <!-- TAB 3: SCHEDULE & DEADLINES -->
+      <!-- TAB 3: INTERACTIVE PRACTICE -->
+      <section id="view-practice" class="view"></section>
+
+      <!-- TAB 4: SCHEDULE & DEADLINES -->
       <section id="view-schedule" class="view"></section>
 
-      <!-- TAB 4: PROGRESS & REMINDERS -->
+      <!-- TAB 5: PROGRESS & REMINDERS -->
       <section id="view-progress" class="view"></section>
     </main>
 
@@ -1013,6 +1290,10 @@
         <button class="tab-btn" data-tab="kbh" onclick="switchTab('kbh')">
           <span class="ico">🧠</span>
           <span>By Heart</span>
+        </button>
+        <button class="tab-btn" data-tab="practice" onclick="switchTab('practice')">
+          <span class="ico">✏️</span>
+          <span>Practice</span>
         </button>
         <button class="tab-btn" data-tab="schedule" onclick="switchTab('schedule')">
           <span class="ico">📅</span>
@@ -1030,6 +1311,7 @@
 
   <script src="/shared/config.js"></script>
   <script src="/shared/platform.js"></script>
+  <script src="/apchem/practice-bank.js"></script>
   <script>
     // =========================================================================
     // 1. DATA MODEL — Directly from Mrs. Wieland's MP3 PDFs (2026-27)
@@ -2091,12 +2373,16 @@
         kbhStatus: {},           // { pointerId: 'review' | 'mastered' }
         vocabChecked: {},        // { "PS19:0": true }
         tasksDone: {},           // { taskId: true }
+        practiceStatus: {},      // { problemId: { status: 'correct' | 'review', attempts: n, rubricPts?, rubricMax?, updatedAt } }
         studyDays: [],           // ['2026-12-26', ...] for streak
         lastStudied: null,
         openPS: { PS19: true },  // expanded PS cards
         kbhMode: "sheet",        // 'sheet' | 'drill'
         kbhFilter: "all",        // 'all' | 'thermo' | 'electro' | 'soln'
         drillFilter: "unmastered", // 'unmastered' | 'all' | 'thermo' | 'electro' | 'soln'
+        practiceMode: "runner",  // 'runner' | 'list'
+        practiceUnit: "all",     // 'all' | 'thermo' | 'electro' | 'soln' | 'PS19'..'PS26'
+        practiceType: "all",     // 'all' | 'mcq' | 'numeric' | 'frq' | 'todo'
         schedFilter: "all"       // 'all' | 'assessments' | 'upcoming'
       };
     }
@@ -2108,6 +2394,18 @@
     let drillQueue = [];
     let drillIdx = 0;
     let drillRevealed = false;
+    let practiceQueue = [];
+    let practiceIdx = 0;
+    let practiceSession = {};
+
+    function getPracticeBank() {
+      return Array.isArray(window.APCHEM_PRACTICE_BANK) ? window.APCHEM_PRACTICE_BANK : [];
+    }
+
+    function getDiagramHtml(key) {
+      if (!key) return "";
+      return DIAGRAMS[key] || (window.APCHEM_PRACTICE_DIAGRAMS && window.APCHEM_PRACTICE_DIAGRAMS[key]) || "";
+    }
 
     function loadLegacyLocalState() {
       try {
@@ -2129,6 +2427,10 @@
         tasksTotal: s.tasksTotal,
         vocabDone: s.vocabDone,
         vocabTotal: s.vocabTotal,
+        practiceSolved: s.practiceSolved,
+        practiceAttempted: s.practiceAttempted,
+        practiceTotal: s.practiceTotal,
+        practiceAccuracyPct: s.practiceAccuracyPct,
         streakDays: s.streak,
         lastStudiedAt: state.lastStudied || ""
       };
@@ -2216,6 +2518,42 @@
       return { total, mastered, pct: total ? Math.round((mastered / total) * 100) : 0 };
     }
 
+    function getPracticeStats(filterFn) {
+      const bank = getPracticeBank();
+      const items = typeof filterFn === "function" ? bank.filter(filterFn) : bank;
+      const pMap = state.practiceStatus || {};
+      let solved = 0;
+      let review = 0;
+      let attempted = 0;
+      let frqPts = 0;
+      let frqMax = 0;
+      for (const q of items) {
+        const rec = pMap[q.id];
+        if (q.type === "frq") {
+          const maxP = (q.rubric || []).reduce((a, r) => a + (r.pts || 1), 0);
+          frqMax += maxP;
+          if (rec && typeof rec.rubricPts === "number") frqPts += rec.rubricPts;
+        }
+        if (rec) {
+          attempted++;
+          if (rec.status === "correct") solved++;
+          else if (rec.status === "review") review++;
+        }
+      }
+      const total = items.length;
+      const pct = total ? Math.round((solved / total) * 100) : 0;
+      const accuracyPct = attempted ? Math.round((solved / attempted) * 100) : 0;
+      return { total, solved, review, attempted, pct, accuracyPct, frqPts, frqMax };
+    }
+
+    function getPSPracticeStats(psId) {
+      return getPracticeStats(q => q.psId === psId);
+    }
+
+    function getUnitPracticeStats(unitId) {
+      return getPracticeStats(q => q.unit === unitId);
+    }
+
     function getOverallStats() {
       const pts = getAllPointers();
       const mastered = pts.filter(p => state.kbhStatus[p.id] === "mastered").length;
@@ -2224,6 +2562,7 @@
       const doneTasks = allTasks.filter(t => state.tasksDone[t.id]).length;
       const totalVocab = TOPICS.reduce((a, t) => a + t.vocab.length, 0);
       const checkedVocab = Object.values(state.vocabChecked).filter(Boolean).length;
+      const pStats = getPracticeStats();
       return {
         kbhTotal: pts.length,
         kbhMastered: mastered,
@@ -2234,6 +2573,12 @@
         tasksPct: Math.round((doneTasks / allTasks.length) * 100),
         vocabTotal: totalVocab,
         vocabDone: checkedVocab,
+        practiceTotal: pStats.total,
+        practiceSolved: pStats.solved,
+        practiceAttempted: pStats.attempted,
+        practiceReview: pStats.review,
+        practicePct: pStats.pct,
+        practiceAccuracyPct: pStats.accuracyPct,
         streak: getStudyStreak()
       };
     }
@@ -2436,21 +2781,26 @@
 
           <div class="hero-actions">
             <button class="btn btn-white" style="flex:1;" onclick="openUnitKBH('${nextTest.unit}')">🧠 Study ${uInfo.short}</button>
-            <button class="btn btn-ghost-light" onclick="startDrillFor('${nextTest.unit}')">⚡ Flashcards</button>
+            <button class="btn btn-ghost-light" onclick="openPracticeFor('${nextTest.unit}')">✏️ Practice</button>
+            <button class="btn btn-ghost-light" onclick="startDrillFor('${nextTest.unit}')">⚡ Drill</button>
           </div>
         </div>
 
         <!-- Quick Stats -->
-        <div class="stats-row">
-          <div class="stat-box" onclick="switchTab('kbh')">
+        <div class="stats-grid-2">
+          <div class="stat-box" onclick="switchTab('kbh')" style="cursor:pointer;">
             <div class="stat-val">${stats.kbhPct}%</div>
             <div class="stat-lbl">By Heart (${stats.kbhMastered}/${stats.kbhTotal})</div>
           </div>
-          <div class="stat-box" onclick="switchTab('schedule')">
+          <div class="stat-box" onclick="switchTab('practice')" style="cursor:pointer;">
+            <div class="stat-val">${stats.practiceSolved}/${stats.practiceTotal}</div>
+            <div class="stat-lbl">AP Practice${stats.practiceAttempted ? ` (${stats.practiceAccuracyPct}% acc)` : ""}</div>
+          </div>
+          <div class="stat-box" onclick="switchTab('schedule')" style="cursor:pointer;">
             <div class="stat-val">${stats.tasksDone}/${stats.tasksTotal}</div>
             <div class="stat-lbl">Tasks Done</div>
           </div>
-          <div class="stat-box" onclick="switchTab('progress')">
+          <div class="stat-box" onclick="switchTab('progress')" style="cursor:pointer;">
             <div class="stat-val">🔥 ${stats.streak}</div>
             <div class="stat-lbl">Day Streak</div>
           </div>
@@ -2501,6 +2851,7 @@
         <div class="unit-grid">
           ${UNITS.map(u => {
             const m = getUnitMastery(u.id);
+            const pm = getUnitPracticeStats(u.id);
             const tDate = u.testDates[state.blockDay];
             const dLeft = daysUntil(tDate);
             return `
@@ -2511,7 +2862,7 @@
                 </div>
                 <div class="unit-meta">
                   <span>Test: <strong>${formatShortDate(tDate)}</strong> (${dLeft >= 0 ? `in ${dLeft}d` : "passed"})</span>
-                  <span><strong>${m.mastered}/${m.total}</strong> memorized (${m.pct}%)</span>
+                  <span>By Heart: <strong>${m.mastered}/${m.total}</strong> · Practice: <strong>${pm.solved}/${pm.total}</strong></span>
                 </div>
                 <div class="progress-track">
                   <div class="progress-fill" style="width:${m.pct}%; background:${u.color};"></div>
@@ -2562,7 +2913,10 @@
                 <div class="ps-body">
                   <div class="sub-heading">
                     <span>🧠 Must Know By Heart</span>
-                    <button class="btn btn-soft btn-sm" onclick="startDrillFor('${topic.id}')">⚡ Drill ${topic.id}</button>
+                    <div style="display:flex; gap:5px;">
+                      <button class="btn btn-soft btn-sm" onclick="startDrillFor('${topic.id}')">⚡ Drill ${topic.id}</button>
+                      <button class="btn btn-primary btn-sm" onclick="openPracticeFor('${topic.id}')">✏️ Practice (${getPSPracticeStats(topic.id).solved}/${getPSPracticeStats(topic.id).total})</button>
+                    </div>
                   </div>
 
                   ${topic.pointers.map(p => {
@@ -2681,6 +3035,503 @@
       `;
     }
 
+    // =========================================================================
+    // 5B. INTERACTIVE PRACTICE STUDIO RENDERER & ENGINE
+    // =========================================================================
+
+    function escapeAttr(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function parseChemNumber(raw) {
+      if (raw == null) return NaN;
+      let s = String(raw).trim();
+      if (!s) return NaN;
+      s = s.replace(/,/g, "")
+           .replace(/[−–—]/g, "-")
+           .replace(/\s+/g, "");
+      // Convert scientific notation forms like 1.4x10^-5, 1.4×10^-5, 1.4*10^-5, 1.4*10**-5
+      s = s.replace(/[x×*]\s*10(?:\*\*|\^)?([+-]?\d+)/i, "e$1");
+      // Handle bare power of 10 like 10^-5
+      s = s.replace(/^([+-]?)10(?:\*\*|\^)([+-]?\d+)$/i, "$11e$2");
+      if (!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(s)) return NaN;
+      const val = Number(s);
+      return Number.isFinite(val) ? val : NaN;
+    }
+
+    function isNumericAnswerCorrect(userVal, problem) {
+      if (!Number.isFinite(userVal)) return false;
+      const expected = Number(problem.answer);
+      const relTol = Math.abs(expected) * ((problem.tolerancePct || 2.0) / 100);
+      const absTol = problem.absTolerance || 0;
+      const tol = Math.max(relTol, absTol);
+      return Math.abs(userVal - expected) <= tol;
+    }
+
+    function getFilteredPracticeProblems() {
+      const bank = getPracticeBank();
+      const pMap = state.practiceStatus || {};
+      return bank.filter(q => {
+        const u = state.practiceUnit || "all";
+        if (u !== "all") {
+          if (u.startsWith("PS")) {
+            if (q.psId !== u) return false;
+          } else if (q.unit !== u) {
+            return false;
+          }
+        }
+        const t = state.practiceType || "all";
+        if (t === "todo") {
+          return !(pMap[q.id] && pMap[q.id].status === "correct");
+        }
+        if (t !== "all" && q.type !== t) return false;
+        return true;
+      });
+    }
+
+    function buildPracticeQueue(preserveId) {
+      practiceQueue = getFilteredPracticeProblems();
+      if (preserveId) {
+        const found = practiceQueue.findIndex(q => q.id === preserveId);
+        practiceIdx = found >= 0 ? found : 0;
+      } else if (practiceIdx >= practiceQueue.length) {
+        practiceIdx = 0;
+      }
+    }
+
+    function getSessionObj(probId) {
+      if (!practiceSession[probId]) {
+        practiceSession[probId] = {
+          selectedIdx: null,
+          showHint: false,
+          numericInput: "",
+          numericResult: null, // null | 'correct' | 'wrong' | 'invalid'
+          revealedSolution: false,
+          frqChecked: {},
+          frqNotes: ""
+        };
+      }
+      return practiceSession[probId];
+    }
+
+    function typeBadgeInfo(type) {
+      if (type === "mcq") return { label: "MCQ", cls: "pill-type-mcq" };
+      if (type === "numeric") return { label: "CALC", cls: "pill-type-numeric" };
+      return { label: "AP FRQ", cls: "pill-type-frq" };
+    }
+
+    function renderPractice() {
+      const container = document.getElementById("view-practice");
+      const allStats = getPracticeStats();
+      const mode = state.practiceMode || "runner";
+      const uFilter = state.practiceUnit || "all";
+      const tFilter = state.practiceType || "all";
+      const pMap = state.practiceStatus || {};
+
+      // Initialize queue once when entering Practice or when switching to list view
+      if (!practiceQueue.length || mode === "list") {
+        const currentId = practiceQueue[practiceIdx] ? practiceQueue[practiceIdx].id : null;
+        buildPracticeQueue(currentId);
+      }
+
+      const unitChips = `
+        <div class="chips">
+          <button class="chip ${uFilter === "all" ? "active" : ""}" onclick="setPracticeUnit('all')">All (${allStats.total})</button>
+          <button class="chip ${uFilter === "thermo" ? "active" : ""}" onclick="setPracticeUnit('thermo')">🔥 Thermo</button>
+          <button class="chip ${uFilter === "electro" ? "active" : ""}" onclick="setPracticeUnit('electro')">⚡ Electrochem</button>
+          <button class="chip ${uFilter === "soln" ? "active" : ""}" onclick="setPracticeUnit('soln')">💧 Solutions</button>
+          ${TOPICS.map(t => `<button class="chip ${uFilter === t.id ? "active" : ""}" onclick="setPracticeUnit('${t.id}')">${t.id}</button>`).join("")}
+        </div>
+        <div class="chips" style="margin-top:-4px;">
+          <button class="chip ${tFilter === "all" ? "active" : ""}" onclick="setPracticeType('all')">All Types</button>
+          <button class="chip ${tFilter === "todo" ? "active" : ""}" onclick="setPracticeType('todo')">🎯 Unsolved / Retry</button>
+          <button class="chip ${tFilter === "mcq" ? "active" : ""}" onclick="setPracticeType('mcq')">MCQ</button>
+          <button class="chip ${tFilter === "numeric" ? "active" : ""}" onclick="setPracticeType('numeric')">Calc</button>
+          <button class="chip ${tFilter === "frq" ? "active" : ""}" onclick="setPracticeType('frq')">AP FRQ</button>
+        </div>
+      `;
+
+      let bodyHtml = "";
+      if (!practiceQueue.length) {
+        bodyHtml = `
+          <div class="card" style="text-align:center; padding:26px 16px;">
+            <div style="font-size:36px; margin-bottom:8px;">🏆</div>
+            <h3 style="margin:0 0 6px;">All Matching Problems Solved!</h3>
+            <p style="margin:0 0 14px; font-size:13.5px; color:var(--muted);">Switch back to "All Types" or pick another unit to keep practicing.</p>
+            <button class="btn btn-primary" onclick="resetPracticeFilters()">Show All Problems</button>
+          </div>
+        `;
+      } else if (mode === "list") {
+        bodyHtml = practiceQueue.map((q, idx) => {
+          const u = getUnitInfo(q.unit);
+          const tb = typeBadgeInfo(q.type);
+          const rec = pMap[q.id];
+          const stClass = rec ? (rec.status === "correct" ? "st-correct" : "st-review") : "";
+          const stPill = !rec
+            ? `<span class="pill pill-acid">New</span>`
+            : rec.status === "correct"
+              ? `<span class="pill pill-ok">✓ ${q.type === "frq" && rec.rubricMax ? `${rec.rubricPts}/${rec.rubricMax} pts` : "Solved"}</span>`
+              : `<span class="pill pill-warn">🔁 ${q.type === "frq" && rec.rubricMax ? `${rec.rubricPts}/${rec.rubricMax} pts` : "Retry"}</span>`;
+          return `
+            <div class="practice-list-item ${stClass}" onclick="jumpToPracticeProblem('${q.id}')">
+              <div style="min-width:0;">
+                <div class="practice-tags" style="margin-bottom:4px;">
+                  <span class="pill ${u.pillClass}">${q.psId}</span>
+                  <span class="pill ${tb.cls}">${tb.label}</span>
+                  <span style="font-size:11px; color:var(--muted); font-weight:600;">${q.difficulty}</span>
+                </div>
+                <div style="font-weight:700; font-size:13.5px; color:var(--ink);">${idx + 1}. ${q.title}</div>
+              </div>
+              <div style="flex-shrink:0;">${stPill}</div>
+            </div>
+          `;
+        }).join("");
+      } else {
+        // Runner mode
+        const q = practiceQueue[practiceIdx];
+        const u = getUnitInfo(q.unit);
+        const tb = typeBadgeInfo(q.type);
+        const sess = getSessionObj(q.id);
+        const rec = pMap[q.id];
+        const diagramHtml = getDiagramHtml(q.diagram);
+        const statusPill = !rec
+          ? ""
+          : rec.status === "correct"
+            ? `<span class="pill pill-ok">✓ ${q.type === "frq" && rec.rubricMax ? `${rec.rubricPts}/${rec.rubricMax} pts` : "Solved"}</span>`
+            : `<span class="pill pill-warn">🔁 ${q.type === "frq" && rec.rubricMax ? `${rec.rubricPts}/${rec.rubricMax} pts` : "Retry"}</span>`;
+
+        let interactiveHtml = "";
+        if (q.type === "mcq") {
+          const answered = sess.selectedIdx !== null;
+          const isRight = answered && sess.selectedIdx === q.correctIndex;
+          const letters = ["A", "B", "C", "D"];
+          interactiveHtml = `
+            <div class="mcq-list">
+              ${q.choices.map((ch, idx) => {
+                let cls = "";
+                if (answered) {
+                  if (idx === q.correctIndex) cls = "opt-correct";
+                  else if (idx === sess.selectedIdx) cls = "opt-wrong";
+                }
+                return `
+                  <button type="button" class="mcq-opt ${cls}" onclick="selectMcqOption('${q.id}', ${idx})">
+                    <span class="mcq-letter">${letters[idx]}</span>
+                    <span>${ch}</span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              ${!answered ? `<button type="button" class="btn btn-soft btn-sm" onclick="togglePracticeHint('${q.id}')">💡 ${sess.showHint ? "Hide Hint" : "Show Hint"}</button>` : `<button type="button" class="btn btn-soft btn-sm" onclick="retryPracticeProblem('${q.id}')">↺ Try Again</button>`}
+            </div>
+            ${sess.showHint && !answered ? `<div class="hint-box">💡 <strong>Hint:</strong> ${q.hint}</div>` : ""}
+            ${answered ? `
+              <div class="feedback-box ${isRight ? "feedback-ok" : "feedback-bad"}">
+                <strong>${isRight ? "✅ Correct!" : `❌ Not quite — Correct answer is ${letters[q.correctIndex]}.`}</strong>
+                <div style="margin-top:5px;">${q.explanation}</div>
+              </div>
+              ${q.trap ? `<div class="kbh-tip" style="margin-top:8px; margin-bottom:0;">⚠️ <strong>AP Trap:</strong> ${q.trap}</div>` : ""}
+            ` : ""}
+          `;
+        } else if (q.type === "numeric") {
+          const showSol = sess.numericResult === "correct" || sess.revealedSolution;
+          interactiveHtml = `
+            <form class="num-form" onsubmit="event.preventDefault(); checkNumericAnswer('${q.id}');">
+              <div class="num-input-wrap">
+                <input
+                  id="num-inp-${q.id}"
+                  class="num-input"
+                  type="text"
+                  inputmode="text"
+                  autocomplete="off"
+                  placeholder="Enter value (e.g. -56.8 or 1.8e-9)"
+                  value="${escapeAttr(sess.numericInput)}"
+                  oninput="updateNumericInput('${q.id}', this.value)"
+                />
+                <span class="num-unit">${q.unitLabel}</span>
+              </div>
+              <button type="submit" class="btn btn-primary">Check</button>
+            </form>
+            <p class="num-help">Tip: Supports decimals, negative signs, and scientific notation like <code>8.8e-9</code> or <code>8.8 x 10^-9</code>.</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-soft btn-sm" onclick="togglePracticeHint('${q.id}')">💡 ${sess.showHint ? "Hide Hint" : "Show Hint"}</button>
+              <button type="button" class="btn btn-soft btn-sm" onclick="revealNumericSolution('${q.id}')">${showSol ? "Solution Shown" : "👀 Reveal Worked Solution"}</button>
+            </div>
+            ${sess.showHint ? `<div class="hint-box">💡 <strong>Hint:</strong> ${q.hint}</div>` : ""}
+            ${sess.numericResult === "invalid" ? `<div class="feedback-box feedback-bad">Please enter a valid number (for example <code>-20.8</code> or <code>1.8e-9</code>).</div>` : ""}
+            ${sess.numericResult === "wrong" ? `<div class="feedback-box feedback-bad"><strong>❌ Not quite yet.</strong> Double-check your signs, unit conversions (J→kJ, °C→K, min→s), or tap <strong>Show Hint</strong> to try again!</div>` : ""}
+            ${sess.numericResult === "correct" ? `<div class="feedback-box feedback-ok"><strong>✅ Spot on!</strong> Accepted answer: <strong>${q.displayAnswer}</strong>.</div>` : ""}
+            ${showSol ? `
+              <div class="feedback-box feedback-info">
+                <strong>📝 Worked Solution (${q.displayAnswer}):</strong>
+                <ol class="steps-list" style="margin-top:6px; color:#1e3a8a;">
+                  ${q.steps.map(st => `<li>${st}</li>`).join("")}
+                </ol>
+              </div>
+              ${q.trap ? `<div class="kbh-tip" style="margin-top:8px; margin-bottom:0;">⚠️ <strong>AP Trap:</strong> ${q.trap}</div>` : ""}
+            ` : ""}
+          `;
+        } else {
+          // Multi-part AP FRQ with self-scoring rubric
+          const maxPts = q.rubric.reduce((a, r) => a + r.pts, 0);
+          const earnedPts = q.rubric.reduce((a, r, idx) => a + (sess.frqChecked[idx] ? r.pts : 0), 0);
+          interactiveHtml = `
+            <div style="margin-bottom:8px;">
+              ${q.parts.map(pt => `<div class="frq-part"><strong>${pt.label}</strong> ${pt.text}</div>`).join("")}
+            </div>
+            <textarea
+              class="frq-scratch"
+              placeholder="Optional scratchpad: jot down your equations, calculations, or justification before checking the AP rubric..."
+              oninput="updateFrqNotes('${q.id}', this.value)"
+            >${escapeAttr(sess.frqNotes)}</textarea>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-soft btn-sm" onclick="togglePracticeHint('${q.id}')">💡 ${sess.showHint ? "Hide Hint" : "Show Hint"}</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="toggleFrqRubric('${q.id}')">${sess.revealedSolution ? "Hide Scoring Rubric" : "📋 Reveal AP Rubric & Model Solution"}</button>
+            </div>
+            ${sess.showHint ? `<div class="hint-box">💡 <strong>Hint:</strong> ${q.hint}</div>` : ""}
+            ${sess.revealedSolution ? `
+              <div style="margin-top:12px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                  <strong style="font-size:13px;">AP Scoring Rubric — Check points you earned:</strong>
+                  <span class="pill ${earnedPts >= Math.ceil(maxPts * 0.75) ? "pill-ok" : "pill-warn"}">${earnedPts} / ${maxPts} pts</span>
+                </div>
+                ${q.rubric.map((r, idx) => {
+                  const ck = !!sess.frqChecked[idx];
+                  return `
+                    <label class="rubric-row ${ck ? "earned" : ""}">
+                      <input type="checkbox" ${ck ? "checked" : ""} onchange="toggleFrqPoint('${q.id}', ${idx})" />
+                      <div style="font-size:13px;">
+                        <div><strong>+${r.pts} pt:</strong> ${r.criteria}</div>
+                        <div style="margin-top:4px; color:#14532d; background:#f0fdf4; border-radius:7px; padding:5px 8px; font-size:12.5px;"><strong>Model Answer:</strong> ${r.modelAnswer}</div>
+                      </div>
+                    </label>
+                  `;
+                }).join("")}
+                <div style="margin-top:10px; display:flex; gap:8px;">
+                  <button type="button" class="btn btn-ok btn-sm" style="flex:1;" onclick="saveFrqScore('${q.id}')">💾 Save Score (${earnedPts}/${maxPts} pts)</button>
+                </div>
+                ${q.trap ? `<div class="kbh-tip" style="margin-top:8px; margin-bottom:0;">⚠️ <strong>AP Trap:</strong> ${q.trap}</div>` : ""}
+              </div>
+            ` : ""}
+          `;
+        }
+
+        bodyHtml = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:12.5px; color:var(--muted); font-weight:600;">
+            <span>Problem ${practiceIdx + 1} of ${practiceQueue.length}</span>
+            <span>${q.difficulty}</span>
+          </div>
+
+          <div class="card">
+            <div class="practice-meta-row">
+              <div class="practice-tags">
+                <span class="pill ${u.pillClass}">${q.psId} · ${u.short}</span>
+                <span class="pill ${tb.cls}">${tb.label}</span>
+              </div>
+              ${statusPill}
+            </div>
+            <h3 class="pq-title">${q.title}</h3>
+            ${diagramHtml}
+            <div class="pq-prompt">${q.prompt}</div>
+            ${interactiveHtml}
+          </div>
+
+          <div class="practice-nav-row">
+            <button class="btn btn-soft btn-sm" onclick="stepPractice(-1)">← Prev</button>
+            <button class="btn btn-soft btn-sm" onclick="shufflePractice()">🔀 Shuffle</button>
+            <button class="btn btn-primary btn-sm" onclick="stepPractice(1)">Next →</button>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-val">${allStats.solved}/${allStats.total}</div>
+            <div class="stat-lbl">Solved (${allStats.pct}%)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">${allStats.attempted ? allStats.accuracyPct + "%" : "—"}</div>
+            <div class="stat-lbl">Accuracy (${allStats.attempted} tried)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">${allStats.frqPts}/${allStats.frqMax}</div>
+            <div class="stat-lbl">FRQ Rubric Pts</div>
+          </div>
+        </div>
+
+        <div class="segmented">
+          <button type="button" class="${mode === "runner" ? "active" : ""}" onclick="setPracticeMode('runner')">🎯 Practice Set</button>
+          <button type="button" class="${mode === "list" ? "active" : ""}" onclick="setPracticeMode('list')">📚 All Problems</button>
+        </div>
+
+        ${unitChips}
+        ${bodyHtml}
+      `;
+    }
+
+    function openPracticeFor(unitOrPs, typeFilter) {
+      state.practiceMode = "runner";
+      state.practiceUnit = unitOrPs || "all";
+      state.practiceType = typeFilter || "all";
+      practiceIdx = 0;
+      buildPracticeQueue();
+      saveState();
+      switchTab("practice");
+    }
+
+    function setPracticeMode(mode) {
+      state.practiceMode = mode;
+      saveState();
+      renderPractice();
+    }
+
+    function setPracticeUnit(unitOrPs) {
+      state.practiceUnit = unitOrPs;
+      practiceIdx = 0;
+      buildPracticeQueue();
+      saveState();
+      renderPractice();
+    }
+
+    function setPracticeType(t) {
+      state.practiceType = t;
+      practiceIdx = 0;
+      buildPracticeQueue();
+      saveState();
+      renderPractice();
+    }
+
+    function resetPracticeFilters() {
+      state.practiceUnit = "all";
+      state.practiceType = "all";
+      practiceIdx = 0;
+      buildPracticeQueue();
+      saveState();
+      renderPractice();
+    }
+
+    function jumpToPracticeProblem(probId) {
+      state.practiceMode = "runner";
+      buildPracticeQueue(probId);
+      saveState();
+      renderPractice();
+      window.scrollTo(0, 0);
+    }
+
+    function stepPractice(delta) {
+      if (!practiceQueue.length) return;
+      practiceIdx = (practiceIdx + delta + practiceQueue.length) % practiceQueue.length;
+      renderPractice();
+      window.scrollTo(0, 0);
+    }
+
+    function shufflePractice() {
+      for (let i = practiceQueue.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [practiceQueue[i], practiceQueue[j]] = [practiceQueue[j], practiceQueue[i]];
+      }
+      practiceIdx = 0;
+      renderPractice();
+      showToast("Practice set shuffled 🔀");
+    }
+
+    function togglePracticeHint(probId) {
+      const sess = getSessionObj(probId);
+      sess.showHint = !sess.showHint;
+      renderPractice();
+    }
+
+    function recordPracticeOutcome(probId, isCorrect, extra) {
+      if (!state.practiceStatus) state.practiceStatus = {};
+      const prev = state.practiceStatus[probId] || { attempts: 0 };
+      state.practiceStatus[probId] = Object.assign({}, prev, extra || {}, {
+        status: isCorrect ? "correct" : "review",
+        attempts: (prev.attempts || 0) + 1,
+        updatedAt: new Date().toISOString()
+      });
+      recordStudyActivity();
+    }
+
+    function selectMcqOption(probId, choiceIdx) {
+      const q = getPracticeBank().find(item => item.id === probId);
+      if (!q) return;
+      const sess = getSessionObj(probId);
+      if (sess.selectedIdx !== null) return;
+      sess.selectedIdx = choiceIdx;
+      const isRight = choiceIdx === q.correctIndex;
+      recordPracticeOutcome(probId, isRight);
+      renderPractice();
+      showToast(isRight ? "Correct! ✅" : "Check the explanation & try another!");
+    }
+
+    function retryPracticeProblem(probId) {
+      const sess = getSessionObj(probId);
+      sess.selectedIdx = null;
+      sess.numericResult = null;
+      sess.revealedSolution = false;
+      renderPractice();
+    }
+
+    function updateNumericInput(probId, val) {
+      getSessionObj(probId).numericInput = val;
+    }
+
+    function checkNumericAnswer(probId) {
+      const q = getPracticeBank().find(item => item.id === probId);
+      if (!q) return;
+      const sess = getSessionObj(probId);
+      const val = parseChemNumber(sess.numericInput);
+      if (!Number.isFinite(val)) {
+        sess.numericResult = "invalid";
+        renderPractice();
+        return;
+      }
+      const ok = isNumericAnswerCorrect(val, q);
+      sess.numericResult = ok ? "correct" : "wrong";
+      if (ok) sess.revealedSolution = true;
+      recordPracticeOutcome(probId, ok);
+      renderPractice();
+      showToast(ok ? "Exact calculation! ✅" : "Off by a bit — check signs & units 🔁");
+    }
+
+    function revealNumericSolution(probId) {
+      const sess = getSessionObj(probId);
+      sess.revealedSolution = true;
+      if (!state.practiceStatus || !state.practiceStatus[probId]) {
+        recordPracticeOutcome(probId, false);
+      }
+      renderPractice();
+    }
+
+    function updateFrqNotes(probId, val) {
+      getSessionObj(probId).frqNotes = val;
+    }
+
+    function toggleFrqRubric(probId) {
+      const sess = getSessionObj(probId);
+      sess.revealedSolution = !sess.revealedSolution;
+      renderPractice();
+    }
+
+    function toggleFrqPoint(probId, idx) {
+      const sess = getSessionObj(probId);
+      sess.frqChecked[idx] = !sess.frqChecked[idx];
+      renderPractice();
+    }
+
+    function saveFrqScore(probId) {
+      const q = getPracticeBank().find(item => item.id === probId);
+      if (!q) return;
+      const sess = getSessionObj(probId);
+      const maxPts = q.rubric.reduce((a, r) => a + r.pts, 0);
+      const earnedPts = q.rubric.reduce((a, r, idx) => a + (sess.frqChecked[idx] ? r.pts : 0), 0);
+      const mastered = earnedPts >= Math.ceil(maxPts * 0.75);
+      recordPracticeOutcome(probId, mastered, { rubricPts: earnedPts, rubricMax: maxPts });
+      renderPractice();
+      showToast(mastered ? `FRQ Mastered (${earnedPts}/${maxPts} pts)! ✅` : `Saved ${earnedPts}/${maxPts} pts — marked for review 🔁`);
+    }
+
     function renderSchedule() {
       const container = document.getElementById("view-schedule");
       const filter = state.schedFilter;
@@ -2768,12 +3619,19 @@
       const rankedPS = TOPICS.map(t => ({ topic: t, m: getPSMastery(t.id) }))
         .sort((a, b) => a.m.pct - b.m.pct);
       const weakest = rankedPS.filter(x => x.m.pct < 100).slice(0, 3);
+      const mcqStats = getPracticeStats(q => q.type === "mcq");
+      const numStats = getPracticeStats(q => q.type === "numeric");
+      const frqStats = getPracticeStats(q => q.type === "frq");
 
       container.innerHTML = `
-        <div class="stats-row">
+        <div class="stats-grid-2">
           <div class="stat-box">
             <div class="stat-val">${stats.kbhPct}%</div>
             <div class="stat-lbl">By Heart (${stats.kbhMastered}/${stats.kbhTotal})</div>
+          </div>
+          <div class="stat-box" onclick="switchTab('practice')" style="cursor:pointer;">
+            <div class="stat-val">${stats.practiceSolved}/${stats.practiceTotal}</div>
+            <div class="stat-lbl">AP Practice (${stats.practicePct}%)</div>
           </div>
           <div class="stat-box">
             <div class="stat-val">${stats.vocabDone}/${stats.vocabTotal}</div>
@@ -2783,6 +3641,35 @@
             <div class="stat-val">🔥 ${stats.streak}</div>
             <div class="stat-lbl">Day Streak</div>
           </div>
+        </div>
+
+        <!-- Practice Mastery & Accuracy -->
+        <div class="card">
+          <div class="card-title">
+            <span>✏️ AP Practice Progress</span>
+            <button class="btn btn-primary btn-sm" onclick="openPracticeFor('all', 'todo')">Practice Now →</button>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
+            <span class="pill pill-type-mcq">MCQ: ${mcqStats.solved}/${mcqStats.total}</span>
+            <span class="pill pill-type-numeric">Calc: ${numStats.solved}/${numStats.total}</span>
+            <span class="pill pill-type-frq">FRQ: ${frqStats.solved}/${frqStats.total} (${frqStats.frqPts}/${frqStats.frqMax} pts)</span>
+            ${stats.practiceAttempted ? `<span class="pill pill-ok">Accuracy: ${stats.practiceAccuracyPct}%</span>` : ""}
+          </div>
+          ${TOPICS.map(t => {
+            const pm = getPSPracticeStats(t.id);
+            const u = getUnitInfo(t.unit);
+            return `
+              <div style="margin-bottom:9px; cursor:pointer;" onclick="openPracticeFor('${t.id}')">
+                <div style="display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:3px;">
+                  <span><strong>${t.id}</strong> · ${t.title.replace(/^PS\d+:\s*/, "")}</span>
+                  <span style="font-weight:700; color:${pm.pct === 100 ? "var(--ok)" : "var(--ink-2)"};">${pm.solved}/${pm.total} (${pm.pct}%)</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width:${pm.pct}%; background:${pm.pct === 100 ? "var(--ok)" : u.color};"></div>
+                </div>
+              </div>
+            `;
+          }).join("")}
         </div>
 
         <!-- Focus Next -->
@@ -2865,6 +3752,7 @@
       updateHeader();
       if (activeTab === "home") renderHome();
       if (activeTab === "kbh") renderKBH();
+      if (activeTab === "practice") renderPractice();
       if (activeTab === "schedule") renderSchedule();
       if (activeTab === "progress") renderProgress();
     }
@@ -3262,10 +4150,12 @@
     }
 
     function resetProgress() {
-      if (!confirm("Reset all your Know-By-Heart progress, tasks, and streak?")) return;
+      if (!confirm("Reset all your Know-By-Heart, AP Practice, tasks, and streak progress?")) return;
       const keepBlock = state.blockDay;
       state = defaultState();
       state.blockDay = keepBlock;
+      practiceSession = {};
+      practiceIdx = 0;
       saveState();
       renderAll();
       showToast("Progress reset.");

@@ -207,14 +207,27 @@ class LearnPlatformBackendTests(unittest.TestCase):
         self.assertEqual(login_data["user"]["loginCount"], 1)
         cookie = extract_cookie_pair(login_resp)
 
-        # Save AP Chem progress
+        # Save AP Chem progress (including practice metrics)
         put_resp = app.route_request(
             http_event(
                 "PUT",
                 "/api/apps/apchem-mp3/progress",
                 {
-                    "state": {"blockDay": "B", "kbhStatus": {"ps19-1": "mastered"}},
-                    "summary": {"completionPct": 25, "masteredCount": 10, "totalCount": 40, "streakDays": 3},
+                    "state": {
+                        "blockDay": "B",
+                        "kbhStatus": {"ps19-1": "mastered"},
+                        "practiceStatus": {"ps19-mcq-1": {"status": "correct", "attempts": 1}},
+                    },
+                    "summary": {
+                        "completionPct": 25,
+                        "masteredCount": 10,
+                        "totalCount": 40,
+                        "practiceSolved": 12,
+                        "practiceAttempted": 15,
+                        "practiceTotal": 48,
+                        "practiceAccuracyPct": 80,
+                        "streakDays": 3,
+                    },
                 },
                 cookies=[cookie],
             ),
@@ -248,9 +261,14 @@ class LearnPlatformBackendTests(unittest.TestCase):
         self.assertEqual(get_resp["statusCode"], 200)
         prog = json.loads(get_resp["body"])
         self.assertEqual(prog["state"]["blockDay"], "B")
+        self.assertEqual(prog["state"]["practiceStatus"]["ps19-mcq-1"]["status"], "correct")
         self.assertEqual(prog["summary"]["completionPct"], 25)
+        self.assertEqual(prog["summary"]["practiceSolved"], 12)
+        self.assertEqual(prog["summary"]["practiceAttempted"], 15)
+        self.assertEqual(prog["summary"]["practiceTotal"], 48)
+        self.assertEqual(prog["summary"]["practiceAccuracyPct"], 80)
 
-        # /api/me returns summaries for both apps
+        # /api/me returns summaries for both apps (with defaults for apps omitting practice)
         me_resp = app.route_request(
             http_event("GET", "/api/me", cookies=[cookie]),
             table=self.db,
@@ -259,6 +277,28 @@ class LearnPlatformBackendTests(unittest.TestCase):
         me_data = json.loads(me_resp["body"])
         self.assertIn("apchem-mp3", me_data["progressSummaries"])
         self.assertIn("physics-unit1", me_data["progressSummaries"])
+        self.assertEqual(me_data["progressSummaries"]["apchem-mp3"]["summary"]["practiceSolved"], 12)
+        self.assertEqual(me_data["progressSummaries"]["physics-unit1"]["summary"]["practiceTotal"], 0)
+
+    def test_practice_summary_normalization_clamping_and_defaults(self):
+        norm_empty = app._normalize_summary({})
+        self.assertEqual(norm_empty["practiceSolved"], 0)
+        self.assertEqual(norm_empty["practiceAttempted"], 0)
+        self.assertEqual(norm_empty["practiceTotal"], 0)
+        self.assertEqual(norm_empty["practiceAccuracyPct"], 0)
+
+        norm_clamped = app._normalize_summary(
+            {
+                "practiceSolved": -5,
+                "practiceAttempted": "14.6",
+                "practiceTotal": 48,
+                "practiceAccuracyPct": 145,
+            }
+        )
+        self.assertEqual(norm_clamped["practiceSolved"], 0)
+        self.assertEqual(norm_clamped["practiceAttempted"], 15)
+        self.assertEqual(norm_clamped["practiceTotal"], 48)
+        self.assertEqual(norm_clamped["practiceAccuracyPct"], 100)
 
     def test_tampered_and_expired_google_token_rejected(self):
         expired = self._google_token("stu-2", "expired@gmail.com", "Old User", exp_offset=-120)

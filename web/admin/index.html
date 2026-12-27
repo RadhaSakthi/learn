@@ -151,6 +151,7 @@
             <th>Student</th>
             <th>Apps</th>
             <th>Mastery</th>
+            <th>Practice</th>
             <th>Tasks</th>
             <th>Streak</th>
             <th>Logins</th>
@@ -230,7 +231,7 @@
           ${d.progress.length ? d.progress.map(p => `
             <div style="border:1px solid var(--border); border-radius:10px; padding:10px; margin-bottom:8px;">
               <strong>${esc(p.appId)}</strong> — ${p.summary.completionPct || 0}% mastery
-              (${p.summary.masteredCount || 0}/${p.summary.totalCount || 0} cards · ${p.summary.tasksDone || 0}/${p.summary.tasksTotal || 0} tasks · 🔥 ${p.summary.streakDays || 0}d streak)
+              (${p.summary.masteredCount || 0}/${p.summary.totalCount || 0} cards · ${p.summary.practiceTotal ? `Practice: ${p.summary.practiceSolved || 0}/${p.summary.practiceTotal} (${p.summary.practiceAccuracyPct || 0}% acc) · ` : ""}${p.summary.tasksDone || 0}/${p.summary.tasksTotal || 0} tasks · 🔥 ${p.summary.streakDays || 0}d streak)
               <div class="sub-txt">Updated: ${fmtTime(p.updatedAt)}</div>
             </div>
           `).join("") : `<p class="sub-txt">No saved app progress yet.</p>`}
@@ -265,6 +266,9 @@
         const primary = (u.progress && u.progress[0]) ? u.progress[0].summary : null;
         const pct = primary ? (primary.completionPct || 0) : 0;
         const mastered = primary ? `${primary.masteredCount || 0}/${primary.totalCount || 0}` : "—";
+        const practiceHtml = primary && primary.practiceTotal
+          ? `<strong>${primary.practiceSolved || 0}/${primary.practiceTotal}</strong>${primary.practiceAttempted ? ` <span class="sub-txt">(${primary.practiceAccuracyPct || 0}%)</span>` : ""}`
+          : `<span class="sub-txt">—</span>`;
         const tasks = primary ? `${primary.tasksDone || 0}/${primary.tasksTotal || 0}` : "—";
         const streak = primary ? (primary.streakDays || 0) : 0;
         const appsHtml = (u.appsUsed || []).map(a => `<span class="pill">${esc(a)}</span>`).join(" ") || `<span class="sub-txt">portal only</span>`;
@@ -284,13 +288,14 @@
               <span class="bar"><span class="bar-fill" style="width:${pct}%;"></span></span>
               <strong>${pct}%</strong> <span class="sub-txt">(${mastered})</span>
             </td>
+            <td>${practiceHtml}</td>
             <td>${tasks}</td>
             <td>${streak > 0 ? `🔥 ${streak}d` : "0"}</td>
             <td>${u.loginCount || 0}</td>
             <td>${fmtTime(u.lastLoginAt)}</td>
           </tr>
         `;
-      }).join("") : `<tr><td colspan="7" class="sub-txt">No students match this filter yet.</td></tr>`;
+      }).join("") : `<tr><td colspan="8" class="sub-txt">No students match this filter yet.</td></tr>`;
 
       document.getElementById("logins-tbody").innerHTML = (currentData.recentLogins || []).length
         ? currentData.recentLogins.map(l => `
@@ -307,7 +312,7 @@
 
     function exportCsv() {
       if (!currentData) return;
-      const rows = [["Name", "Email", "Apps", "Completion %", "Mastered", "Tasks Done", "Streak Days", "Logins", "First Login", "Last Active"]];
+      const rows = [["Name", "Email", "Apps", "Completion %", "Mastered", "Practice Solved", "Practice Accuracy %", "Tasks Done", "Streak Days", "Logins", "First Login", "Last Active"]];
       for (const u of currentData.users || []) {
         const s = (u.progress && u.progress[0] && u.progress[0].summary) || {};
         rows.push([
@@ -316,6 +321,8 @@
           (u.appsUsed || []).join("; "),
           s.completionPct ?? 0,
           `${s.masteredCount ?? 0}/${s.totalCount ?? 0}`,
+          `${s.practiceSolved ?? 0}/${s.practiceTotal ?? 0}`,
+          s.practiceAccuracyPct ?? 0,
           `${s.tasksDone ?? 0}/${s.tasksTotal ?? 0}`,
           s.streakDays ?? 0,
           u.loginCount ?? 0,

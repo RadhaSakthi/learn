@@ -239,6 +239,10 @@ def _normalize_summary(raw: Any) -> Dict[str, Any]:
         "tasksTotal": _num("tasksTotal", 0),
         "vocabDone": _num("vocabDone", 0),
         "vocabTotal": _num("vocabTotal", 0),
+        "practiceSolved": _num("practiceSolved", 0),
+        "practiceAttempted": _num("practiceAttempted", 0),
+        "practiceTotal": _num("practiceTotal", 0),
+        "practiceAccuracyPct": min(100, _num("practiceAccuracyPct", 0)),
         "streakDays": _num("streakDays", 0),
         "lastStudiedAt": str(raw.get("lastStudiedAt") or "")[:64],
     }

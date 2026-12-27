@@ -7,6 +7,11 @@ Serverless multi-app educational hub hosted on AWS (Route 53 + CloudFront + priv
 - **AP Chem MP3**: `https://learn.radhasakthi.com/apchem/`
 - **Admin Dashboard**: `https://learn.radhasakthi.com/admin/`
 
+## AP Chemistry MP3 App Highlights
+- **Know-By-Heart Cheat Sheets & Flashcards**: Priority Standards PS19–PS26 across Thermochemistry, Electrochemistry, and Solutions & Solubility, plus MP3 schedule & `.ics` Apple Calendar export.
+- **Interactive Practice Studio** (`web/apchem/practice-bank.js`): **48 AP-Exam-caliber practice problems** (6 per Priority Standard: 3 auto-graded MCQs, 2 numeric calculation drills supporting scientific notation and tolerance grading, and 1 multi-part rubric-scored AP FRQ) with hints, worked solutions, and AP trap callouts.
+- **Cloud Progress & Admin Tracking**: Practice mastery, accuracy, and FRQ rubric scores sync automatically to DynamoDB and appear on the Learning Portal and Admin Dashboard (including CSV export). To add or edit practice problems, update `web/apchem/practice-bank.js` and run `./scripts/deploy.sh`.
+
 ## Common Commands
 
 ### 1. Deploy / Update Platform

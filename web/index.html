@@ -191,6 +191,8 @@
           const sum = entry && entry.summary ? entry.summary : null;
           const pct = sum ? (sum.completionPct || 0) : 0;
           const streak = sum ? (sum.streakDays || 0) : 0;
+          const pTotal = sum ? (sum.practiceTotal || 0) : 0;
+          const pSolved = sum ? (sum.practiceSolved || 0) : 0;
 
           const cardInner = `
             <div>
@@ -204,7 +206,7 @@
             <div>
               ${isLive ? `
                 <div class="prog-row">
-                  <span>Mastery: ${pct}%</span>
+                  <span>Mastery: ${pct}%${pTotal > 0 ? ` · Practice: ${pSolved}/${pTotal}` : ""}</span>
                   <span>${streak > 0 ? `🔥 ${streak}d streak` : "Ready to start"}</span>
                 </div>
                 <div class="track"><div class="fill" style="width:${pct}%; background:${app.accent};"></div></div>
