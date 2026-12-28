@@ -29,6 +29,9 @@ class InMemoryDynamoTable:
         item = self.items.get((Key["PK"], Key["SK"]))
         return {"Item": dict(item)} if item else {}
 
+    def delete_item(self, Key):
+        self.items.pop((Key["PK"], Key["SK"]), None)
+
     def query(self, KeyConditionExpression, IndexName=None, ScanIndexForward=True, Limit=100):
         # Support both boto3 KeyCondition objects and tuple fallbacks
         results = []
@@ -420,12 +423,26 @@ class LearnPlatformBackendTests(unittest.TestCase):
             self.assertEqual(bad["statusCode"], 400)
             self.assertEqual(len(captured), 0)
 
-            # 3. Socratic mode (before student answers)
+            # 3. Initial GET returns empty chats + live quota
+            g0 = app.route_request(
+                http_event("GET", "/api/apps/apchem-mp3/tutor-chat", cookies=[cookie]),
+                table=self.db,
+                secret=self.secret,
+            )
+            self.assertEqual(g0["statusCode"], 200)
+            g0_data = json.loads(g0["body"])
+            self.assertEqual(g0_data["chats"], {})
+            self.assertEqual(g0_data["usedToday"], 0)
+            self.assertEqual(g0_data["remainingToday"], 2)
+            self.assertEqual(g0_data["dailyLimit"], 2)
+
+            # 4. Socratic mode (before student answers) + cloud save
             r1 = app.route_request(
                 http_event(
                     "POST",
                     "/api/apps/apchem-mp3/tutor-chat",
                     {
+                        "questionId": "ps19-num-1",
                         "questionContext": {
                             "psId": "PS19",
                             "unit": "Thermochemistry",
@@ -445,16 +462,33 @@ class LearnPlatformBackendTests(unittest.TestCase):
             )
             self.assertEqual(r1["statusCode"], 200)
             d1 = json.loads(r1["body"])
+            self.assertEqual(d1["usedToday"], 1)
             self.assertEqual(d1["remainingToday"], 1)
             self.assertEqual(d1["dailyLimit"], 2)
             self.assertIn("SOCRATIC COACHING", captured[0][0])
 
-            # 4. Deep-Dive mode (after student answers)
+            # Cross-device GET loads saved chat thread + updated live quota
+            g1 = app.route_request(
+                http_event("GET", "/api/apps/apchem-mp3/tutor-chat", cookies=[cookie]),
+                table=self.db,
+                secret=self.secret,
+            )
+            self.assertEqual(g1["statusCode"], 200)
+            g1_data = json.loads(g1["body"])
+            self.assertIn("ps19-num-1", g1_data["chats"])
+            self.assertEqual(len(g1_data["chats"]["ps19-num-1"]), 2)
+            self.assertEqual(g1_data["chats"]["ps19-num-1"][0]["role"], "user")
+            self.assertEqual(g1_data["chats"]["ps19-num-1"][1]["role"], "assistant")
+            self.assertEqual(g1_data["usedToday"], 1)
+            self.assertEqual(g1_data["remainingToday"], 1)
+
+            # 5. Deep-Dive mode (after student answers) on a second question
             r2 = app.route_request(
                 http_event(
                     "POST",
                     "/api/apps/apchem-mp3/tutor-chat",
                     {
+                        "questionId": "ps19-mcq-1",
                         "questionContext": {
                             "psId": "PS19",
                             "type": "numeric",
@@ -480,12 +514,29 @@ class LearnPlatformBackendTests(unittest.TestCase):
             self.assertIn("+56.8", captured[1][0])
             self.assertEqual(captured[1][1][0]["role"], "user")
 
-            # 5. Daily rate limit enforced -> 429 (AI not called a 3rd time)
+            # 6. DELETE clears one question thread while keeping others intact
+            del_resp = app.route_request(
+                http_event("DELETE", "/api/apps/apchem-mp3/tutor-chat/ps19-num-1", cookies=[cookie]),
+                table=self.db,
+                secret=self.secret,
+            )
+            self.assertEqual(del_resp["statusCode"], 200)
+            g2 = json.loads(
+                app.route_request(
+                    http_event("GET", "/api/apps/apchem-mp3/tutor-chat", cookies=[cookie]),
+                    table=self.db,
+                    secret=self.secret,
+                )["body"]
+            )
+            self.assertNotIn("ps19-num-1", g2["chats"])
+            self.assertIn("ps19-mcq-1", g2["chats"])
+
+            # 7. Daily rate limit enforced -> 429 (AI not called a 3rd time)
             r3 = app.route_request(
                 http_event(
                     "POST",
                     "/api/apps/apchem-mp3/tutor-chat",
-                    {"messages": [{"role": "user", "content": "One more?"}]},
+                    {"questionId": "ps19-mcq-1", "messages": [{"role": "user", "content": "One more?"}]},
                     cookies=[cookie],
                 ),
                 table=self.db,

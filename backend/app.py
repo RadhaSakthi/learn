@@ -30,9 +30,12 @@ SESSION_COOKIE_NAME = "rs_session"
 SESSION_TTL_SECONDS = 14 * 86400
 MAX_PROGRESS_BYTES = 100 * 1024
 MAX_CHAT_MESSAGES = 12
+MAX_STORED_CHAT_MESSAGES = 24
 MAX_CHAT_MSG_CHARS = 800
+MAX_STORED_ASSISTANT_CHARS = 2800
 DEFAULT_AI_DAILY_LIMIT = 40
 APP_ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,48}$")
+QUESTION_ID_RE = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$")
 
 _table_cache = None
 _session_secret_cache: Optional[str] = None
@@ -349,6 +352,88 @@ def _invoke_configured_ai(
     return _call_gemini_api(system_prompt, messages, model_id, api_key), model_id
 
 
+def _validate_question_id(question_id: str) -> str:
+    clean = str(question_id or "").strip()
+    if not QUESTION_ID_RE.match(clean):
+        raise ValueError("Invalid questionId")
+    return clean
+
+
+def _chat_pk(user_sub: str, app_id: str) -> str:
+    return f"CHAT#{user_sub}#{app_id}"
+
+
+def _save_tutor_chat_thread(
+    table: Any,
+    user_sub: str,
+    app_id: str,
+    question_id: str,
+    messages: List[Dict[str, str]],
+    now_iso: str,
+) -> None:
+    trimmed = messages[-MAX_STORED_CHAT_MESSAGES:]
+    table.put_item(
+        Item=to_dynamodb(
+            {
+                "PK": _chat_pk(user_sub, app_id),
+                "SK": f"Q#{question_id}",
+                "entityType": "CHAT",
+                "userId": user_sub,
+                "appId": app_id,
+                "questionId": question_id,
+                "messages": trimmed,
+                "updatedAt": now_iso,
+            }
+        )
+    )
+
+
+def handle_get_tutor_chats(
+    user: Dict[str, Any],
+    app_id: str,
+    table: Any,
+) -> Dict[str, Any]:
+    app_id = validate_app_id(app_id)
+    resp = table.query(
+        KeyConditionExpression=_pk_eq(_chat_pk(user["sub"], app_id)),
+        Limit=100,
+    )
+    chats: Dict[str, List[Dict[str, str]]] = {}
+    for raw_item in resp.get("Items", []):
+        item = from_dynamodb(raw_item)
+        qid = item.get("questionId") or str(item.get("SK", "")).replace("Q#", "", 1)
+        msgs = item.get("messages")
+        if qid and isinstance(msgs, list) and msgs:
+            chats[qid] = msgs
+
+    daily_limit = _get_ai_daily_limit()
+    today_str = iso_now()[:10]
+    used = _get_chat_quota_count(table, user["sub"], today_str)
+    remaining = max(0, daily_limit - used)
+    return json_response(
+        200,
+        {
+            "appId": app_id,
+            "chats": chats,
+            "usedToday": used,
+            "remainingToday": remaining,
+            "dailyLimit": daily_limit,
+        },
+    )
+
+
+def handle_delete_tutor_chat(
+    user: Dict[str, Any],
+    app_id: str,
+    question_id: str,
+    table: Any,
+) -> Dict[str, Any]:
+    app_id = validate_app_id(app_id)
+    qid = _validate_question_id(question_id)
+    table.delete_item(Key={"PK": _chat_pk(user["sub"], app_id), "SK": f"Q#{qid}"})
+    return json_response(200, {"ok": True, "appId": app_id, "questionId": qid})
+
+
 def handle_tutor_chat(
     user: Dict[str, Any],
     app_id: str,
@@ -362,32 +447,41 @@ def handle_tutor_chat(
     if not isinstance(raw_messages, list) or not raw_messages:
         return json_response(400, {"error": "messages must be a non-empty list"})
 
-    cleaned_messages: List[Dict[str, str]] = []
-    for item in raw_messages[-MAX_CHAT_MESSAGES:]:
+    raw_qid = str(body.get("questionId") or "").strip()
+    question_id = _validate_question_id(raw_qid) if raw_qid else ""
+
+    stored_messages: List[Dict[str, str]] = []
+    for item in raw_messages[-MAX_STORED_CHAT_MESSAGES:]:
         if not isinstance(item, dict):
             continue
         role = str(item.get("role") or "").strip().lower()
         if role not in ("user", "assistant"):
             continue
-        content = str(item.get("content") or "").strip()[:MAX_CHAT_MSG_CHARS]
+        max_len = MAX_STORED_ASSISTANT_CHARS if role == "assistant" else MAX_CHAT_MSG_CHARS
+        content = str(item.get("content") or "").strip()[:max_len]
         if not content:
             continue
         # Merge consecutive messages of the same role cleanly
-        if cleaned_messages and cleaned_messages[-1]["role"] == role:
-            cleaned_messages[-1]["content"] = (
-                cleaned_messages[-1]["content"] + "\n" + content
-            )[:MAX_CHAT_MSG_CHARS]
+        if stored_messages and stored_messages[-1]["role"] == role:
+            stored_messages[-1]["content"] = (
+                stored_messages[-1]["content"] + "\n" + content
+            )[:max_len]
         else:
-            cleaned_messages.append({"role": role, "content": content})
+            stored_messages.append({"role": role, "content": content})
 
-    if not cleaned_messages or cleaned_messages[-1]["role"] != "user":
+    if not stored_messages or stored_messages[-1]["role"] != "user":
         return json_response(400, {"error": "Last message must be a non-empty user message"})
 
     # Ensure conversation starts with a user message (required by Gemini & Bedrock)
-    while cleaned_messages and cleaned_messages[0]["role"] != "user":
-        cleaned_messages.pop(0)
-    if not cleaned_messages:
+    while stored_messages and stored_messages[0]["role"] != "user":
+        stored_messages.pop(0)
+    if not stored_messages:
         return json_response(400, {"error": "At least one user message is required"})
+
+    # Send at most MAX_CHAT_MESSAGES recent turns to the AI provider
+    cleaned_messages = stored_messages[-MAX_CHAT_MESSAGES:]
+    while cleaned_messages and cleaned_messages[0]["role"] != "user":
+        cleaned_messages = cleaned_messages[1:]
 
     qctx = body.get("questionContext")
     if not isinstance(qctx, dict):
@@ -401,7 +495,8 @@ def handle_tutor_chat(
         return json_response(
             429,
             {
-                "error": f"Daily AI tutor limit reached ({daily_limit} messages/day). Your quota resets tomorrow (UTC)!",
+                "error": f"Daily AI Tutor limit reached ({daily_limit} messages/day). Your quota resets tomorrow (UTC)!",
+                "usedToday": used,
                 "remainingToday": 0,
                 "dailyLimit": daily_limit,
             },
@@ -416,6 +511,10 @@ def handle_tutor_chat(
 
     new_count = used + 1
     _save_chat_quota_count(table, user["sub"], today_str, new_count, now_iso)
+    if question_id:
+        persisted = stored_messages + [{"role": "assistant", "content": reply[:MAX_STORED_ASSISTANT_CHARS]}]
+        _save_tutor_chat_thread(table, user["sub"], app_id, question_id, persisted, now_iso)
+
     remaining = max(0, daily_limit - new_count)
     return json_response(
         200,
@@ -1060,8 +1159,16 @@ def route_request(
             return handle_visit(user, m_visit.group(1), event, db)
 
         m_chat = re.match(r"^/api/apps/([^/]+)/tutor-chat$", path)
-        if m_chat and method == "POST":
-            return handle_tutor_chat(user, m_chat.group(1), event, db, ai_caller=ai_caller)
+        if m_chat:
+            app_id = m_chat.group(1)
+            if method == "GET":
+                return handle_get_tutor_chats(user, app_id, db)
+            if method == "POST":
+                return handle_tutor_chat(user, app_id, event, db, ai_caller=ai_caller)
+
+        m_chat_del = re.match(r"^/api/apps/([^/]+)/tutor-chat/([^/]+)$", path)
+        if m_chat_del and method == "DELETE":
+            return handle_delete_tutor_chat(user, m_chat_del.group(1), m_chat_del.group(2), db)
 
         if method == "GET" and path == "/api/admin/overview":
             return handle_admin_overview(user, event, db)

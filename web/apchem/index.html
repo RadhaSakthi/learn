@@ -1399,7 +1399,7 @@
       }
     }
 
-    /* AI Chem Tutor Chat (Per-Question Practice Support) */
+    /* AI Tutor Chat (Per-Question Practice Support) */
     .practice-split {
       display: grid;
       grid-template-columns: 1fr;
@@ -1483,6 +1483,26 @@
     .tutor-mode-pill.deep {
       background: rgba(34, 197, 94, 0.25);
       color: #dcfce7;
+    }
+
+    .tutor-quota-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #f1f5f9;
+      white-space: nowrap;
+    }
+
+    .tutor-quota-pill.warn {
+      background: rgba(245, 158, 11, 0.3);
+      color: #fef3c7;
+    }
+
+    .tutor-quota-pill.empty {
+      background: rgba(239, 68, 68, 0.35);
+      color: #fee2e2;
     }
 
     .tutor-head-btn {
@@ -3817,7 +3837,7 @@
                   <div class="tutor-launch-bar">
                     <span class="tutor-launch-hint">Stuck or want to go deeper on this ${q.psId} concept?</span>
                     <button type="button" class="btn btn-tutor btn-sm" onclick="toggleTutorPanel('${q.id}')">
-                      🤖 ${isTutorOpen ? "Hide AI Tutor" : `Ask AI Chem Tutor${tutorBadge}`}
+                      🤖 ${isTutorOpen ? "Hide AI Tutor" : `Ask AI Tutor${tutorBadge}`}
                     </button>
                   </div>
                 </div>
@@ -4024,29 +4044,62 @@
     }
 
     // =========================================================================
-    // 5C. PER-QUESTION AI CHEM TUTOR CHAT
+    // 5C. PER-QUESTION AI TUTOR CHAT (CLOUD-SYNCED ACROSS DEVICES)
     // =========================================================================
 
-    const TUTOR_STORAGE_KEY = "apchem_tutor_chats_v1";
     let tutorOpen = false;
-    let tutorChats = (() => {
+    let tutorChats = {};
+    let tutorLoading = {};
+    let tutorError = {};
+    let tutorDraft = {};
+    let tutorQuota = null; // { usedToday, remainingToday, dailyLimit }
+    let tutorCloudLoaded = false;
+
+    function tutorCacheKey() {
+      const sub = (signedInUser && signedInUser.sub) || "anon";
+      return `apchem_tutor_chats_v2_${sub}`;
+    }
+
+    function loadLocalTutorCache() {
       try {
-        const raw = sessionStorage.getItem(TUTOR_STORAGE_KEY);
+        const raw = localStorage.getItem(tutorCacheKey());
         const parsed = raw ? JSON.parse(raw) : {};
         return parsed && typeof parsed === "object" ? parsed : {};
       } catch (_) {
         return {};
       }
-    })();
-    let tutorLoading = {};
-    let tutorError = {};
-    let tutorDraft = {};
-    let tutorQuota = null;
+    }
 
     function persistTutorChats() {
       try {
-        sessionStorage.setItem(TUTOR_STORAGE_KEY, JSON.stringify(tutorChats));
+        localStorage.setItem(tutorCacheKey(), JSON.stringify(tutorChats));
       } catch (_) {}
+    }
+
+    async function loadTutorCloudData() {
+      // Load local cache first for instant UI, then hydrate authoritative cloud threads + live quota
+      const cached = loadLocalTutorCache();
+      if (Object.keys(cached).length) {
+        tutorChats = Object.assign({}, cached, tutorChats);
+      }
+      try {
+        const resp = await LearnPlatform.apiFetch("/apps/apchem-mp3/tutor-chat");
+        if (resp && resp.chats && typeof resp.chats === "object") {
+          tutorChats = Object.assign({}, resp.chats);
+          persistTutorChats();
+        }
+        if (typeof resp.remainingToday === "number" && typeof resp.dailyLimit === "number") {
+          tutorQuota = {
+            usedToday: typeof resp.usedToday === "number" ? resp.usedToday : Math.max(0, resp.dailyLimit - resp.remainingToday),
+            remainingToday: resp.remainingToday,
+            dailyLimit: resp.dailyLimit
+          };
+        }
+        tutorCloudLoaded = true;
+        if (activeTab === "practice") renderPractice();
+      } catch (_) {
+        // Fallback to local cache if temporarily offline
+      }
     }
 
     function getTutorChat(probId) {
@@ -4204,16 +4257,22 @@
       const err = tutorError[q.id] || "";
       const draft = tutorDraft[q.id] || "";
       const starters = getTutorStarterPrompts(q, answered);
-      const quotaText = tutorQuota
-        ? `${tutorQuota.remainingToday}/${tutorQuota.dailyLimit} left today`
-        : "40/day tutor quota";
+      const exhausted = tutorQuota && tutorQuota.remainingToday <= 0;
+      const quotaCls = !tutorQuota ? "" : tutorQuota.remainingToday <= 0 ? "empty" : tutorQuota.remainingToday <= 5 ? "warn" : "";
+      const quotaPillText = tutorQuota
+        ? `${tutorQuota.remainingToday}/${tutorQuota.dailyLimit} left`
+        : "Syncing quota...";
+      const quotaFootText = tutorQuota
+        ? `${tutorQuota.usedToday} used · ${tutorQuota.remainingToday}/${tutorQuota.dailyLimit} left today`
+        : "Loading today's usage...";
 
       return `
-        <aside class="tutor-panel" aria-label="AI Chemistry Tutor">
+        <aside class="tutor-panel" aria-label="AI Tutor">
           <div class="tutor-head">
             <div class="tutor-head-title">
-              <span>🤖 AI Chem Tutor</span>
+              <span>🤖 AI Tutor</span>
               <span class="tutor-mode-pill ${answered ? "deep" : ""}">${answered ? "Deep-Dive Mode" : "Socratic Mode"}</span>
+              <span class="tutor-quota-pill ${quotaCls}">${escapeHtmlSafe(quotaPillText)}</span>
             </div>
             <div class="tutor-head-actions">
               ${msgs.length ? `<button type="button" class="tutor-head-btn" onclick="clearTutorChat('${q.id}')">Clear</button>` : ""}
@@ -4223,7 +4282,7 @@
 
           <div class="tutor-starters">
             ${starters.map((st, idx) => `
-              <button type="button" class="tutor-chip" ${loading ? "disabled" : ""} onclick="sendStarterTutorPrompt('${q.id}', ${idx})">${escapeHtmlSafe(st)}</button>
+              <button type="button" class="tutor-chip" ${loading || exhausted ? "disabled" : ""} onclick="sendStarterTutorPrompt('${q.id}', ${idx})">${escapeHtmlSafe(st)}</button>
             `).join("")}
           </div>
 
@@ -4258,17 +4317,17 @@
               class="tutor-input"
               rows="1"
               maxlength="800"
-              placeholder="Ask about a step, formula, sign, or concept..."
+              placeholder="${exhausted ? "Daily AI Tutor limit reached — resets tomorrow (UTC)" : "Ask about a step, formula, sign, or concept..."}"
               oninput="updateTutorDraft('${q.id}', this.value)"
               onkeydown="handleTutorKeydown(event, '${q.id}')"
-              ${loading ? "disabled" : ""}
+              ${loading || exhausted ? "disabled" : ""}
             >${escapeAttr(draft)}</textarea>
-            <button type="submit" class="btn btn-primary btn-sm" style="height:40px; padding:0 14px;" ${loading ? "disabled" : ""}>Send</button>
+            <button type="submit" class="btn btn-primary btn-sm" style="height:40px; padding:0 14px;" ${loading || exhausted ? "disabled" : ""}>Send</button>
           </form>
 
           <div class="tutor-foot">
-            <span>Question thread saved for this session</span>
-            <span>${escapeHtmlSafe(quotaText)}</span>
+            <span>☁️ Synced across your devices</span>
+            <span>${escapeHtmlSafe(quotaFootText)}</span>
           </div>
         </aside>
       `;
@@ -4300,12 +4359,17 @@
       }
     }
 
-    function clearTutorChat(probId) {
-      tutorChats[probId] = [];
+    async function clearTutorChat(probId) {
+      delete tutorChats[probId];
       tutorError[probId] = "";
       persistTutorChats();
       renderPractice();
-      showToast("Cleared tutor chat for this question.");
+      showToast("Cleared AI Tutor chat for this question.");
+      try {
+        await LearnPlatform.apiFetch(`/apps/apchem-mp3/tutor-chat/${encodeURIComponent(probId)}`, {
+          method: "DELETE"
+        });
+      } catch (_) {}
     }
 
     function sendStarterTutorPrompt(probId, idx) {
@@ -4339,24 +4403,36 @@
         const payload = {
           questionId: q.id,
           questionContext: buildTutorQuestionContext(q, sess),
-          messages: msgs.slice(-12)
+          messages: msgs.slice(-24)
         };
         const resp = await LearnPlatform.apiFetch("/apps/apchem-mp3/tutor-chat", {
           method: "POST",
           body: JSON.stringify(payload)
         });
         msgs.push({ role: "assistant", content: resp.reply || "I couldn't generate a response. Please try again." });
+        if (msgs.length > 24) {
+          tutorChats[q.id] = msgs.slice(-24);
+        }
         if (typeof resp.remainingToday === "number" && typeof resp.dailyLimit === "number") {
-          tutorQuota = { remainingToday: resp.remainingToday, dailyLimit: resp.dailyLimit };
+          tutorQuota = {
+            usedToday: typeof resp.usedToday === "number" ? resp.usedToday : Math.max(0, resp.dailyLimit - resp.remainingToday),
+            remainingToday: resp.remainingToday,
+            dailyLimit: resp.dailyLimit
+          };
         }
         persistTutorChats();
       } catch (err) {
         // Remove the unsent user bubble if quota or network failed so student can retry cleanly
         msgs.pop();
         tutorDraft[probId] = text;
-        tutorError[probId] = (err && err.message) || "Could not reach the AI tutor. Please try again.";
+        tutorError[probId] = (err && err.message) || "Could not reach the AI Tutor. Please try again.";
         if (err && err.data && typeof err.data.remainingToday === "number") {
-          tutorQuota = { remainingToday: err.data.remainingToday, dailyLimit: err.data.dailyLimit || 40 };
+          const dl = err.data.dailyLimit || 40;
+          tutorQuota = {
+            usedToday: typeof err.data.usedToday === "number" ? err.data.usedToday : Math.max(0, dl - err.data.remainingToday),
+            remainingToday: err.data.remainingToday,
+            dailyLimit: dl
+          };
         }
         persistTutorChats();
       } finally {
@@ -5069,6 +5145,7 @@
           }
         }
         renderAll();
+        loadTutorCloudData();
       }
     });
   </script>

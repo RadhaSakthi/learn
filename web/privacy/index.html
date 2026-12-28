@@ -28,7 +28,7 @@
         <li><strong>Google Account Sign-In Information:</strong> When you sign in with Google, we receive your basic Google profile details: name, email address, Google user ID, and profile picture URL. We do <strong>not</strong> access your Google Drive, Gmail, Calendar, or any other Google data.</li>
         <li><strong>Study Progress Data:</strong> Flashcard mastery status, vocabulary checkmarks, unlocked daily modules, AP/SAT practice results, study task checklists, preferences, and study streaks that you create inside our learning apps.</li>
         <li><strong>Basic Login Activity:</strong> Timestamps of sign-ins and general device/browser type (e.g., iPhone Safari, Chromebook Chrome) to maintain security and track learning engagement.</li>
-        <li><strong>AI Tutor Daily Quota Counter:</strong> If you use the optional AI Study Tutor, we store only a daily count of messages sent (to enforce fair daily usage limits). We do <strong>not</strong> permanently store AI chat transcripts in our database.</li>
+        <li><strong>AI Tutor Conversations &amp; Daily Quota:</strong> If you use the optional AI Tutor, we save your per-question chat threads (up to the latest 24 messages per question) and a daily message count in AWS DynamoDB so you can continue conversations across devices and so fair daily usage limits are enforced.</li>
       </ul>
 
       <h2>2. How We Use Information</h2>
@@ -39,12 +39,12 @@
         <li>We <strong>never</strong> sell student data, display third-party advertisements, or share personal information with third-party marketers.</li>
       </ul>
 
-      <h2>3. AI Study Tutor &amp; Third-Party AI Processing</h2>
-      <p>When you ask a question inside the optional AI Study Tutor (such as the AP Chemistry Practice Tutor), your chat message and the current practice problem context are sent securely over HTTPS to our configured AI model provider (Google Gemini API or Amazon Bedrock) solely to generate an educational tutoring response.</p>
+      <h2>3. AI Tutor &amp; Third-Party AI Processing</h2>
+      <p>When you ask a question inside the optional AI Tutor, your chat message and the current practice problem context are sent securely over HTTPS to our configured AI model provider (Google Gemini API or Amazon Bedrock) solely to generate an educational tutoring response.</p>
       <ul>
         <li>We do <strong>not</strong> send your name, email address, or Google profile details to the AI model provider.</li>
-        <li>Active question chat threads are kept only in your browser's temporary session storage (<code>sessionStorage</code>) and clear when you close the tab or click <em>Clear</em>.</li>
-        <li>Please do <strong>not</strong> enter sensitive personal information (such as phone numbers, home addresses, or passwords) into the AI tutor chat.</li>
+        <li>Saved per-question AI Tutor threads are encrypted in AWS DynamoDB so you can resume studying across your phone, iPad, Chromebook, and laptop. You can delete any question's saved chat at any time by clicking <em>Clear</em> in the AI Tutor window.</li>
+        <li>Please do <strong>not</strong> enter sensitive personal information (such as phone numbers, home addresses, or passwords) into the AI Tutor chat.</li>
       </ul>
 
       <h2>4. Data Storage &amp; Security</h2>
