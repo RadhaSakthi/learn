@@ -1,0 +1,2778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SAT Phrasal Verbs" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>SAT Phrasal Verbs Mastery · Study Hub</title>
+  <link id="apple-touch-icon" rel="apple-touch-icon" href="" />
+  <link rel="stylesheet" href="/shared/platform.css" />
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --ink: #0f172a;
+      --ink-2: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #059669;
+      --primary-dark: #047857;
+      --primary-soft: #ecfdf5;
+      --basic: #059669;
+      --basic-soft: #ecfdf5;
+      --basic-border: #a7f3d0;
+      --interm: #2563eb;
+      --interm-soft: #eff6ff;
+      --interm-border: #bfdbfe;
+      --adv: #7c3aed;
+      --adv-soft: #f5f3ff;
+      --adv-border: #ddd6fe;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --ok: #16a34a;
+      --ok-soft: #f0fdf4;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+      --radius-sm: 11px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+      --app-max-width: 100%;
+      --app-gutter: 14px;
+      --rs-bar-max-width: var(--app-max-width);
+      --rs-bar-gutter: var(--app-gutter);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, a, .flashcard, .level-card, .story-tile, .stat-box, .day-pill, .pv-highlight {
+      touch-action: manipulation;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      width: 100%;
+      min-height: 100dvh;
+      padding-bottom: calc(84px + var(--safe-bottom));
+    }
+
+    /* Sticky Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #fff;
+      padding: calc(10px + var(--safe-top)) 0 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .topbar-row {
+      max-width: var(--app-max-width);
+      margin: 0 auto;
+      padding-left: max(var(--app-gutter), var(--safe-left));
+      padding-right: max(var(--app-gutter), var(--safe-right));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      color: #94a3b8;
+    }
+
+    /* 3-Level Toggle */
+    .level-toggle {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .level-toggle button {
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .level-toggle button.active {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    }
+
+    .level-toggle button.locked {
+      opacity: 0.6;
+    }
+
+    /* Main Content Area */
+    main {
+      max-width: var(--app-max-width);
+      margin: 0 auto;
+      padding: 14px max(var(--app-gutter), var(--safe-right)) 14px max(var(--app-gutter), var(--safe-left));
+    }
+
+    .view {
+      display: none;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Typography */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      margin: 0 0 10px;
+      font-size: 15.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .section-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 16px 2px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Hero Daily Lesson Card */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #065f46 100%);
+      color: #fff;
+      border: none;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero.level-intermediate {
+      background: linear-gradient(135deg, #0f172a 0%, #1e40af 100%);
+    }
+
+    .hero.level-advanced {
+      background: linear-gradient(135deg, #0f172a 0%, #5b21b6 100%);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      right: -35px;
+      top: -45px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .hero h2 {
+      margin: 8px 0 4px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+      margin: 0;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    .hero-badge-box {
+      text-align: right;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 6px 11px;
+      min-width: 78px;
+    }
+
+    .hero-badge-box .num {
+      display: block;
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.05;
+    }
+
+    .hero-badge-box .lbl {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #e2e8f0;
+    }
+
+    .checklist-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .check-step {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 11px;
+      padding: 8px 9px;
+      font-size: 11.5px;
+      color: #e2e8f0;
+    }
+
+    .check-step.done {
+      background: rgba(34, 197, 94, 0.24);
+      border-color: rgba(134, 239, 172, 0.45);
+      color: #ffffff;
+    }
+
+    .check-step strong {
+      display: block;
+      font-size: 12.5px;
+      margin-bottom: 2px;
+    }
+
+    /* Day Strip (1..10) */
+    .day-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 4px 0 8px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+
+    .day-strip::-webkit-scrollbar { display: none; }
+
+    .day-pill {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--ink-2);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.14s ease;
+    }
+
+    .day-pill.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .day-pill.completed {
+      background: var(--ok-soft);
+      border-color: #86efac;
+      color: #166534;
+    }
+
+    .day-pill.completed.active {
+      background: #15803d;
+      border-color: #15803d;
+      color: #fff;
+    }
+
+    .day-pill.locked {
+      background: #f1f5f9;
+      color: #94a3b8;
+      border-color: #e2e8f0;
+      cursor: not-allowed;
+    }
+
+    /* Pills */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .pill-hero { background: rgba(255, 255, 255, 0.16); color: #f8fafc; }
+    .pill-basic { background: var(--basic-soft); color: var(--basic); border: 1px solid var(--basic-border); }
+    .pill-intermediate { background: var(--interm-soft); color: var(--interm); border: 1px solid var(--interm-border); }
+    .pill-advanced { background: var(--adv-soft); color: var(--adv); border: 1px solid var(--adv-border); }
+    .pill-ok { background: var(--ok-soft); color: #166534; border: 1px solid #bbf7d0; }
+    .pill-warn { background: var(--warn-soft); color: #92400e; border: 1px solid #fde68a; }
+    .pill-muted { background: #f1f5f9; color: #475569; border: 1px solid var(--border); }
+    .pill-skill-words { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .pill-skill-comp { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .pill-skill-inf { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+    .pill-skill-rhet { background: #f3e8ff; color: #6b21a8; border: 1px solid #d8b4fe; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      padding: 9px 13px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.08s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-dark { background: var(--ink); color: #fff; }
+    .btn-white { background: #fff; color: #0f172a; }
+    .btn-ghost-light { background: rgba(255, 255, 255, 0.15); color: #fff; border-color: rgba(255, 255, 255, 0.22); }
+    .btn-soft { background: var(--surface-2); color: var(--ink); border-color: var(--border); }
+    .btn-ok { background: var(--ok); color: #fff; }
+    .btn-warn { background: var(--warn-soft); color: #92400e; border-color: #fde68a; }
+    .btn-danger-soft { background: var(--danger-soft); color: var(--danger); border-color: #fecaca; }
+    .btn-sm { font-size: 12px; padding: 6px 11px; border-radius: 9px; }
+
+    /* Progress Bars */
+    .progress-track {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .hero .progress-track {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Unlock Celebration Banner */
+    .unlock-banner {
+      background: linear-gradient(135deg, #ecfdf5 0%, #dcfce7 100%);
+      border: 1.5px solid #4ade80;
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      color: #14532d;
+    }
+
+    .unlock-banner strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 2px;
+    }
+
+    .unlock-banner span {
+      font-size: 13px;
+    }
+
+    .lock-notice {
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: var(--ink-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Verb Cards */
+    .verb-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 4px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .verb-card.status-mastered {
+      border-left-color: var(--ok);
+      background: #fbfffd;
+    }
+
+    .verb-card.status-review {
+      border-left-color: var(--warn);
+      background: #fffdf7;
+    }
+
+    .verb-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .verb-word {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .verb-meaning {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      margin: 0 0 8px;
+    }
+
+    .sat-eq-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .verb-example {
+      font-size: 13px;
+      color: var(--ink);
+      background: var(--surface-2);
+      border-radius: 9px;
+      padding: 8px 10px;
+      margin: 0 0 8px;
+      border: 1px solid var(--border);
+    }
+
+    .verb-tip {
+      font-size: 12.5px;
+      background: #fefce8;
+      border: 1px solid #fef08a;
+      color: #713f12;
+      border-radius: 8px;
+      padding: 6px 9px;
+      margin-bottom: 9px;
+    }
+
+    .verb-controls {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .status-btn {
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .status-btn.active-review {
+      background: var(--warn-soft);
+      color: #92400e;
+      border-color: #f59e0b;
+    }
+
+    .status-btn.active-mastered {
+      background: var(--ok-soft);
+      color: #166534;
+      border-color: #22c55e;
+    }
+
+    /* Interactive SAT Story Card */
+    .story-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .story-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .story-title {
+      margin: 4px 0 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+
+    .story-prose {
+      font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      font-size: 16px;
+      line-height: 1.72;
+      color: #1e293b;
+    }
+
+    .story-prose p {
+      margin: 0 0 13px;
+    }
+
+    .story-prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .pv-highlight {
+      display: inline;
+      font: inherit;
+      font-weight: 700;
+      color: #065f46;
+      background: #d1fae5;
+      border: none;
+      border-bottom: 2px solid #059669;
+      border-radius: 4px;
+      padding: 1px 4px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .pv-highlight:hover {
+      background: #a7f3d0;
+    }
+
+    .story-card.exam-mode .pv-highlight {
+      font-weight: inherit;
+      color: inherit;
+      background: transparent;
+      border-bottom: none;
+      padding: 0;
+      cursor: text;
+    }
+
+    .story-popover {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      color: #064e3b;
+      font-size: 13px;
+      display: none;
+    }
+
+    .story-popover.show {
+      display: block;
+    }
+
+    .story-footer {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* SAT Q&A Cards */
+    .qa-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .qa-prompt {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.5;
+      margin: 8px 0 12px;
+    }
+
+    .mcq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 11px;
+    }
+
+    .mcq-opt {
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      font-size: 13.5px;
+      line-height: 1.42;
+      color: var(--ink);
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      transition: all 0.14s ease;
+    }
+
+    .mcq-opt:hover {
+      border-color: #93c5fd;
+      background: #f8fafc;
+    }
+
+    .mcq-letter {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .mcq-opt.opt-correct {
+      border-color: var(--ok);
+      background: var(--ok-soft);
+      color: #14532d;
+    }
+
+    .mcq-opt.opt-correct .mcq-letter {
+      background: var(--ok);
+      color: #fff;
+    }
+
+    .mcq-opt.opt-wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: #7f1d1d;
+    }
+
+    .mcq-opt.opt-wrong .mcq-letter {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .feedback-box {
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 13px;
+      line-height: 1.48;
+    }
+
+    .feedback-ok {
+      background: var(--ok-soft);
+      border: 1px solid #86efac;
+      color: #14532d;
+    }
+
+    .feedback-bad {
+      background: var(--danger-soft);
+      border: 1px solid #fecaca;
+      color: #7f1d1d;
+    }
+
+    .hint-box {
+      background: #fefce8;
+      border: 1px solid #fef08a;
+      color: #713f12;
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    /* Stats & Level Grids */
+    .stats-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .stat-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 8px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
+    .level-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .level-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+    }
+
+    .level-card.is-locked {
+      opacity: 0.72;
+      background: #f8fafc;
+    }
+
+    .level-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .level-name {
+      font-weight: 800;
+      font-size: 15.5px;
+    }
+
+    .level-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Segmented Controls, Chips, Search */
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #e2e8f0;
+      border-radius: 12px;
+      padding: 3px;
+      margin-bottom: 12px;
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-2);
+      padding: 8px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .segmented button.active {
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+    }
+
+    .chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+
+    .chips::-webkit-scrollbar { display: none; }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink-2);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .search-input {
+      width: 100%;
+      max-width: 420px;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 13px;
+      font-family: inherit;
+      font-size: 16px;
+      color: var(--ink);
+      background: #fff;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.12);
+    }
+
+    /* Flashcards */
+    .flashcard {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 20px;
+      min-height: 270px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .flashcard-prompt {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.3;
+      margin: 14px 0;
+    }
+
+    .flashcard-answer {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-size: 14.5px;
+      color: var(--ink-2);
+    }
+
+    .flashcard-hint {
+      text-align: center;
+      font-size: 13px;
+      color: var(--primary);
+      font-weight: 700;
+      margin-top: 18px;
+    }
+
+    .drill-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    /* Story Gallery Tiles */
+    .story-tile {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 4px solid #cbd5e1;
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+    }
+
+    .story-tile.is-completed { border-left-color: var(--ok); }
+    .story-tile.is-unlocked { border-left-color: var(--primary); }
+    .story-tile.is-locked {
+      opacity: 0.68;
+      background: #f8fafc;
+      cursor: not-allowed;
+    }
+
+    .verb-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+    }
+
+    .verb-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--ink-2);
+      border-radius: 7px;
+      padding: 3px 8px;
+    }
+
+    /* Bottom Tab Bar */
+    .tabbar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding: 6px 0 calc(6px + var(--safe-bottom));
+    }
+
+    .tabbar-inner {
+      max-width: var(--app-max-width);
+      margin: 0 auto;
+      padding-left: max(var(--app-gutter), var(--safe-left));
+      padding-right: max(var(--app-gutter), var(--safe-right));
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 5px 4px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+
+    .tab-btn .ico {
+      font-size: 20px;
+      line-height: 1.1;
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(86px + var(--safe-bottom));
+      transform: translateX(-50%) translateY(14px);
+      background: #0f172a;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 90;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive layout grids */
+    .verb-grid,
+    .qa-grid,
+    .stories-grid,
+    .progress-grid,
+    .sat-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .drill-container {
+      width: 100%;
+    }
+
+    @media (min-width: 640px) {
+      :root {
+        --app-max-width: min(96vw, 720px);
+        --app-gutter: 18px;
+      }
+
+      .stats-grid-2 {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+      }
+    }
+
+    @media (min-width: 740px) {
+      :root {
+        --app-max-width: min(94vw, 900px);
+        --app-gutter: 22px;
+      }
+
+      main {
+        padding-top: 18px;
+        padding-bottom: 18px;
+      }
+
+      .brand h1 {
+        font-size: 19px;
+      }
+
+      .hero {
+        padding: 20px 22px;
+      }
+
+      .hero h2 {
+        font-size: 24px;
+      }
+
+      .segmented {
+        max-width: 480px;
+      }
+
+      .chips,
+      .day-strip {
+        flex-wrap: wrap;
+        overflow-x: visible;
+      }
+
+      .level-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+
+      .drill-container {
+        max-width: 680px;
+        margin: 0 auto;
+      }
+
+      .tab-btn {
+        flex-direction: row;
+        justify-content: center;
+        gap: 6px;
+        min-height: 44px;
+        padding: 9px 8px;
+        font-size: 13px;
+      }
+
+      .tab-btn .ico {
+        font-size: 17px;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .verb-grid,
+      .qa-grid,
+      .stories-grid,
+      .progress-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        align-items: start;
+      }
+
+      .verb-grid .verb-card,
+      .qa-grid .qa-card,
+      .stories-grid .story-tile,
+      .progress-grid .card {
+        margin-bottom: 0;
+      }
+
+      .progress-grid .progress-span-2 {
+        grid-column: 1 / -1;
+      }
+
+      /* Digital SAT Bluebook side-by-side passage + question view */
+      .sat-split {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+        gap: 16px;
+        align-items: start;
+      }
+
+      .sat-split .story-card {
+        position: sticky;
+        top: 84px;
+        margin-bottom: 0;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      :root {
+        --app-max-width: min(92vw, 1080px);
+        --app-gutter: 24px;
+      }
+    }
+
+    @media (min-width: 1280px) {
+      :root {
+        --app-max-width: min(90vw, 1200px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="brand">
+          <h1>📖 Phrasal Verbs · SAT Prep</h1>
+          <p id="header-sub">150 Verbs · 30 Daily Stories · 120 SAT Q&amp;A</p>
+        </div>
+        <div class="level-toggle" role="group" aria-label="Select Difficulty Level" id="level-toggle">
+          <button id="btn-lvl-basic" type="button" onclick="selectLevel('basic')">Basic</button>
+          <button id="btn-lvl-intermediate" type="button" onclick="selectLevel('intermediate')">Interm</button>
+          <button id="btn-lvl-advanced" type="button" onclick="selectLevel('advanced')">Advanced</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- TAB 1: TODAY'S DAILY MODULE -->
+      <section id="view-today" class="view active"></section>
+
+      <!-- TAB 2: VERB BANK & FLASHCARD DRILL -->
+      <section id="view-verbs" class="view"></section>
+
+      <!-- TAB 3: STORIES GALLERY -->
+      <section id="view-stories" class="view"></section>
+
+      <!-- TAB 4: SAT Q&A PRACTICE STUDIO -->
+      <section id="view-sat" class="view"></section>
+
+      <!-- TAB 5: PROGRESS DASHBOARD -->
+      <section id="view-progress" class="view"></section>
+    </main>
+
+    <nav class="tabbar" aria-label="Main Navigation">
+      <div class="tabbar-inner">
+        <button class="tab-btn active" data-tab="today" onclick="switchTab('today')">
+          <span class="ico">🏠</span>
+          <span>Today</span>
+        </button>
+        <button class="tab-btn" data-tab="verbs" onclick="switchTab('verbs')">
+          <span class="ico">🧠</span>
+          <span>Verbs</span>
+        </button>
+        <button class="tab-btn" data-tab="stories" onclick="switchTab('stories')">
+          <span class="ico">📖</span>
+          <span>Stories</span>
+        </button>
+        <button class="tab-btn" data-tab="sat" onclick="switchTab('sat')">
+          <span class="ico">✏️</span>
+          <span>SAT Q&amp;A</span>
+        </button>
+        <button class="tab-btn" data-tab="progress" onclick="switchTab('progress')">
+          <span class="ico">📈</span>
+          <span>Progress</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="/shared/config.js"></script>
+  <script src="/shared/platform.js"></script>
+  <script src="/phrasal-verbs/data-basic.js"></script>
+  <script src="/phrasal-verbs/data-intermediate.js"></script>
+  <script src="/phrasal-verbs/data-advanced.js"></script>
+  <script>
+    // =========================================================================
+    // 1. CURRICULUM INDEX & CONSTANTS
+    // =========================================================================
+
+    const LEVELS = [
+      window.PV_LEVEL_BASIC,
+      window.PV_LEVEL_INTERMEDIATE,
+      window.PV_LEVEL_ADVANCED
+    ].filter(Boolean);
+
+    const LEVEL_MAP = {};
+    const ALL_MODULES = []; // Flat ordered list of 30 modules (Basic 1-10 -> Interm 1-10 -> Adv 1-10)
+    const MODULE_MAP = {};
+    const ALL_VERBS = [];
+    const VERB_MAP = {};
+    const ALL_QUESTIONS = [];
+    const QUESTION_MAP = {};
+
+    LEVELS.forEach((lvl) => {
+      LEVEL_MAP[lvl.id] = lvl;
+      (lvl.days || []).forEach((day) => {
+        const modIndex = ALL_MODULES.length;
+        const enriched = Object.assign({}, day, {
+          levelId: lvl.id,
+          levelName: lvl.name,
+          levelShort: lvl.short,
+          levelColor: lvl.color,
+          pillClass: lvl.pillClass,
+          globalIndex: modIndex,
+          globalNumber: modIndex + 1
+        });
+        ALL_MODULES.push(enriched);
+        MODULE_MAP[enriched.id] = enriched;
+
+        (day.verbs || []).forEach((v) => {
+          const ev = Object.assign({}, v, {
+            levelId: lvl.id,
+            levelName: lvl.name,
+            pillClass: lvl.pillClass,
+            dayId: day.id,
+            dayNumber: day.dayNumber,
+            moduleIndex: modIndex
+          });
+          ALL_VERBS.push(ev);
+          VERB_MAP[ev.id] = ev;
+        });
+
+        (day.questions || []).forEach((q, qIdx) => {
+          const eq = Object.assign({}, q, {
+            qNumber: qIdx + 1,
+            levelId: lvl.id,
+            levelName: lvl.name,
+            pillClass: lvl.pillClass,
+            dayId: day.id,
+            dayNumber: day.dayNumber,
+            dayTitle: day.title,
+            story: day.story,
+            moduleIndex: modIndex
+          });
+          ALL_QUESTIONS.push(eq);
+          QUESTION_MAP[eq.id] = eq;
+        });
+      });
+    });
+
+    const SAT_SKILLS = {
+      "words-in-context": { label: "Words in Context", cls: "pill-skill-words" },
+      "comprehension": { label: "Comprehension", cls: "pill-skill-comp" },
+      "inference": { label: "Inference", cls: "pill-skill-inf" },
+      "rhetoric": { label: "Rhetoric & Style", cls: "pill-skill-rhet" }
+    };
+
+    const PASS_THRESHOLD = 3; // Need at least 3/4 correct on story SAT Q&A + 5 verbs rated to unlock next module
+
+    // =========================================================================
+    // 2. STATE & CLOUD PERSISTENCE
+    // =========================================================================
+
+    let activeTab = "today";
+    let platformReady = false;
+    let signedInUser = null;
+
+    let drillQueue = [];
+    let drillIdx = 0;
+    let drillRevealed = false;
+    let drillPromptType = "verb"; // "verb" | "context"
+
+    let satQueue = [];
+    let satIdx = 0;
+    let satHintShown = {};
+    let todayHintShown = {};
+    let activePopover = {}; // { [dayId]: verbId }
+
+    function defaultState() {
+      return {
+        activeLevel: "basic",
+        activeModuleId: ALL_MODULES[0] ? ALL_MODULES[0].id : "b-d1",
+        verbStatus: {},         // { b01: "mastered" | "review" }
+        storyRead: {},          // { "b-d1": true }
+        qaStatus: {},           // { "b-d1-q1": { status: "correct"|"review", selectedIdx: 0, attempts: 1 } }
+        completedModules: {},   // { "b-d1": true }
+        examMode: false,        // Hide highlights in story prose for raw SAT reading
+        verbsMode: "list",      // "list" | "drill"
+        verbsLevelFilter: "all",
+        verbsStatusFilter: "all",
+        verbsSearch: "",
+        drillFilter: "unmastered",
+        storiesFilter: "all",
+        satLevelFilter: "all",
+        satSkillFilter: "all",
+        studyDates: []          // ["YYYY-MM-DD"]
+      };
+    }
+
+    let state = defaultState();
+
+    function todayISO() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function computeStreak(dates) {
+      if (!dates || !dates.length) return 0;
+      const set = new Set(dates);
+      const cur = new Date();
+      cur.setHours(0, 0, 0, 0);
+      const toISO = (dt) => `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+      if (!set.has(toISO(cur))) {
+        cur.setDate(cur.getDate() - 1);
+        if (!set.has(toISO(cur))) return 0;
+      }
+      let streak = 0;
+      while (set.has(toISO(cur))) {
+        streak++;
+        cur.setDate(cur.getDate() - 1);
+      }
+      return streak;
+    }
+
+    // =========================================================================
+    // 3. SEQUENTIAL MODULE UNLOCKING ENGINE
+    // =========================================================================
+
+    function getModuleProgress(mod) {
+      const verbs = mod.verbs || [];
+      const questions = mod.questions || [];
+      const verbsRated = verbs.filter((v) => state.verbStatus[v.id] === "mastered" || state.verbStatus[v.id] === "review").length;
+      const verbsMastered = verbs.filter((v) => state.verbStatus[v.id] === "mastered").length;
+      const qaCorrect = questions.filter((q) => state.qaStatus[q.id] && state.qaStatus[q.id].status === "correct").length;
+      const qaAttempted = questions.filter((q) => !!state.qaStatus[q.id]).length;
+      const storyDone = !!state.storyRead[mod.id] || qaAttempted > 0;
+      const verbsDone = verbsRated >= verbs.length;
+      const qaPassed = qaCorrect >= Math.min(PASS_THRESHOLD, questions.length);
+      const meetsNow = verbsDone && storyDone && qaPassed;
+      const completed = !!state.completedModules[mod.id] || meetsNow;
+      return {
+        verbsRated,
+        verbsMastered,
+        verbsTotal: verbs.length,
+        verbsDone,
+        storyDone,
+        qaCorrect,
+        qaAttempted,
+        qaTotal: questions.length,
+        qaPassed,
+        completed
+      };
+    }
+
+    function isModuleCompleted(modId) {
+      const mod = MODULE_MAP[modId];
+      if (!mod) return false;
+      return getModuleProgress(mod).completed;
+    }
+
+    function isModuleUnlocked(modId) {
+      const mod = MODULE_MAP[modId];
+      if (!mod) return false;
+      if (mod.globalIndex === 0) return true;
+      const prev = ALL_MODULES[mod.globalIndex - 1];
+      return !!prev && isModuleCompleted(prev.id);
+    }
+
+    function isLevelUnlocked(levelId) {
+      const lvl = LEVEL_MAP[levelId];
+      if (!lvl || !lvl.days || !lvl.days.length) return false;
+      return isModuleUnlocked(lvl.days[0].id);
+    }
+
+    function getHighestUnlockedModule() {
+      let last = ALL_MODULES[0];
+      for (const m of ALL_MODULES) {
+        if (isModuleUnlocked(m.id)) last = m;
+        else break;
+      }
+      return last;
+    }
+
+    function getNextIncompleteUnlockedModule(levelId) {
+      const pool = levelId ? ALL_MODULES.filter((m) => m.levelId === levelId) : ALL_MODULES;
+      for (const m of pool) {
+        if (isModuleUnlocked(m.id) && !isModuleCompleted(m.id)) return m;
+      }
+      const unlocked = pool.filter((m) => isModuleUnlocked(m.id));
+      return unlocked.length ? unlocked[unlocked.length - 1] : ALL_MODULES[0];
+    }
+
+    function evaluateModuleUnlock(modId) {
+      const mod = MODULE_MAP[modId];
+      if (!mod) return;
+      const wasCompleted = !!state.completedModules[modId];
+      const prog = getModuleProgress(mod);
+      if (prog.completed && !wasCompleted) {
+        state.completedModules[modId] = true;
+        const nextMod = ALL_MODULES[mod.globalIndex + 1];
+        if (nextMod) {
+          if (nextMod.levelId !== mod.levelId) {
+            showToast(`🎉 ${mod.levelName} Complete! ${nextMod.levelName} Level Unlocked!`);
+          } else {
+            showToast(`🎉 Day ${mod.dayNumber} Complete! Day ${nextMod.dayNumber} Unlocked!`);
+          }
+        } else {
+          showToast("🏆 All 30 Modules Complete! SAT Phrasal Verbs Mastered!");
+        }
+      }
+    }
+
+    function getOverallStats() {
+      const totalVerbs = ALL_VERBS.length;
+      const masteredVerbs = ALL_VERBS.filter((v) => state.verbStatus[v.id] === "mastered").length;
+      const unlockedVerbs = ALL_VERBS.filter((v) => isModuleUnlocked(v.dayId)).length;
+      const totalModules = ALL_MODULES.length;
+      const completedModulesCount = ALL_MODULES.filter((m) => isModuleCompleted(m.id)).length;
+      const unlockedModulesCount = ALL_MODULES.filter((m) => isModuleUnlocked(m.id)).length;
+
+      const totalQ = ALL_QUESTIONS.length;
+      const solvedQ = ALL_QUESTIONS.filter((q) => state.qaStatus[q.id] && state.qaStatus[q.id].status === "correct").length;
+      const attemptedQ = ALL_QUESTIONS.filter((q) => !!state.qaStatus[q.id]).length;
+      const totalAttempts = ALL_QUESTIONS.reduce((acc, q) => acc + ((state.qaStatus[q.id] && state.qaStatus[q.id].attempts) || 0), 0);
+      const accuracyPct = attemptedQ ? Math.round((solvedQ / attemptedQ) * 100) : 0;
+      const pct = totalVerbs ? Math.round((masteredVerbs / totalVerbs) * 100) : 0;
+
+      return {
+        totalVerbs,
+        masteredVerbs,
+        unlockedVerbs,
+        pct,
+        totalModules,
+        completedModulesCount,
+        unlockedModulesCount,
+        totalQ,
+        solvedQ,
+        attemptedQ,
+        totalAttempts,
+        accuracyPct,
+        streak: computeStreak(state.studyDates)
+      };
+    }
+
+    function getLevelStats(levelId) {
+      const mods = ALL_MODULES.filter((m) => m.levelId === levelId);
+      const verbs = ALL_VERBS.filter((v) => v.levelId === levelId);
+      const qs = ALL_QUESTIONS.filter((q) => q.levelId === levelId);
+      const completedDays = mods.filter((m) => isModuleCompleted(m.id)).length;
+      const unlockedDays = mods.filter((m) => isModuleUnlocked(m.id)).length;
+      const mastered = verbs.filter((v) => state.verbStatus[v.id] === "mastered").length;
+      const solvedQ = qs.filter((q) => state.qaStatus[q.id] && state.qaStatus[q.id].status === "correct").length;
+      return {
+        completedDays,
+        unlockedDays,
+        totalDays: mods.length,
+        mastered,
+        totalVerbs: verbs.length,
+        pct: verbs.length ? Math.round((mastered / verbs.length) * 100) : 0,
+        solvedQ,
+        totalQ: qs.length
+      };
+    }
+
+    function buildPlatformSummary() {
+      const s = getOverallStats();
+      return {
+        completionPct: s.pct,
+        masteredCount: s.masteredVerbs,
+        totalCount: s.totalVerbs,
+        tasksDone: s.completedModulesCount,
+        tasksTotal: s.totalModules,
+        vocabDone: s.masteredVerbs,
+        vocabTotal: s.totalVerbs,
+        practiceSolved: s.solvedQ,
+        practiceAttempted: s.attemptedQ,
+        practiceTotal: s.totalQ,
+        practiceAccuracyPct: s.accuracyPct,
+        streakDays: s.streak,
+        lastStudiedAt: new Date().toISOString()
+      };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem("pv_sat_local_v1", JSON.stringify(state));
+      } catch (_) {}
+      if (platformReady && window.LearnPlatform) {
+        LearnPlatform.saveProgress(state, buildPlatformSummary());
+      }
+    }
+
+    function recordStudyActivity() {
+      const t = todayISO();
+      if (!state.studyDates) state.studyDates = [];
+      if (!state.studyDates.includes(t)) {
+        state.studyDates.push(t);
+        if (state.studyDates.length > 365) state.studyDates = state.studyDates.slice(-365);
+      }
+      saveState();
+    }
+
+    // =========================================================================
+    // 4. HTML HELPERS
+    // =========================================================================
+
+    function esc(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderStoryParagraphs(mod, containerPrefix) {
+      const paragraphs = (mod.story && mod.story.paragraphs) || [];
+      return paragraphs.map((p) => {
+        const escaped = esc(p);
+        const withHighlights = escaped.replace(/\{\{([a-z0-9]+)\|([^}]+)\}\}/gi, (_, verbId, surface) => {
+          return `<button type="button" class="pv-highlight" onclick="toggleStoryVerbPopover('${containerPrefix}', '${mod.id}', '${verbId}')">${surface}</button>`;
+        });
+        return `<p>${withHighlights}</p>`;
+      }).join("");
+    }
+
+    function renderStoryPopoverHtml(containerPrefix, modId) {
+      const key = `${containerPrefix}:${modId}`;
+      const verbId = activePopover[key];
+      const v = verbId ? VERB_MAP[verbId] : null;
+      if (!v) return `<div class="story-popover" id="pop-${containerPrefix}-${modId}"></div>`;
+      return `
+        <div class="story-popover show" id="pop-${containerPrefix}-${modId}">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
+            <strong style="font-size:14.5px;">${esc(v.verb)}</strong>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <span class="pill pill-skill-words">SAT: ${esc(v.satEquivalent)}</span>
+              <button type="button" class="btn btn-soft btn-sm" style="padding:2px 8px;" onclick="closeStoryPopover('${containerPrefix}', '${modId}')">✕</button>
+            </div>
+          </div>
+          <div>${esc(v.meaning)}</div>
+          <div style="margin-top:5px; font-size:12px; opacity:0.9;">💡 ${esc(v.tip)}</div>
+        </div>
+      `;
+    }
+
+    function renderVerbCardHtml(v, showDayBadge) {
+      const st = state.verbStatus[v.id] || "unseen";
+      return `
+        <div class="verb-card status-${st}">
+          <div class="verb-top">
+            <div>
+              <div class="verb-word">${esc(v.verb)}</div>
+              <div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:4px;">
+                ${showDayBadge ? `<span class="pill ${v.pillClass}">${esc(v.levelName)} · Day ${v.dayNumber}</span>` : ""}
+                <span class="pill pill-muted">${v.separable ? "Separable" : "Inseparable"}</span>
+              </div>
+            </div>
+            ${st === "mastered" ? `<span class="pill pill-ok">✓ Mastered</span>` : st === "review" ? `<span class="pill pill-warn">🔁 Review</span>` : ""}
+          </div>
+          <p class="verb-meaning">${esc(v.meaning)}</p>
+          <div class="sat-eq-row">🎯 SAT Equivalent: ${esc(v.satEquivalent)}</div>
+          <div class="verb-example">“${esc(v.example)}”</div>
+          ${v.tip ? `<div class="verb-tip">💡 ${esc(v.tip)}</div>` : ""}
+          <div class="verb-controls">
+            <button type="button" class="status-btn ${st === "review" ? "active-review" : ""}" onclick="setVerbStatus('${v.id}', 'review')">🔁 Need Review</button>
+            <button type="button" class="status-btn ${st === "mastered" ? "active-mastered" : ""}" onclick="setVerbStatus('${v.id}', 'mastered')">✅ Mastered</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQuestionCardHtml(q, contextKey, hintMap) {
+      const rec = state.qaStatus[q.id];
+      const answered = rec && rec.selectedIdx !== null && rec.selectedIdx !== undefined;
+      const isRight = answered && rec.selectedIdx === q.correctIndex;
+      const skillMeta = SAT_SKILLS[q.skill] || { label: q.skill, cls: "pill-muted" };
+      const letters = ["A", "B", "C", "D"];
+      const showHint = !!hintMap[q.id];
+
+      return `
+        <div class="qa-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+              <span class="pill ${skillMeta.cls}">SAT · ${skillMeta.label}</span>
+              <span style="font-size:12px; font-weight:700; color:var(--muted);">Question ${q.qNumber}</span>
+            </div>
+            ${answered ? `<span class="pill ${isRight ? "pill-ok" : "pill-warn"}">${isRight ? "✓ Correct" : "🔁 Retry"}</span>` : ""}
+          </div>
+          <div class="qa-prompt">${esc(q.prompt)}</div>
+          <div class="mcq-list">
+            ${q.choices.map((ch, idx) => {
+              let cls = "";
+              if (answered) {
+                if (idx === q.correctIndex) cls = "opt-correct";
+                else if (idx === rec.selectedIdx) cls = "opt-wrong";
+              }
+              return `
+                <button type="button" class="mcq-opt ${cls}" onclick="answerQuestion('${q.id}', ${idx}, '${contextKey}')">
+                  <span class="mcq-letter">${letters[idx]}</span>
+                  <span>${esc(ch)}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            ${!answered
+              ? `<button type="button" class="btn btn-soft btn-sm" onclick="toggleQuestionHint('${q.id}', '${contextKey}')">💡 ${showHint ? "Hide Hint" : "Show Hint"}</button>`
+              : `<button type="button" class="btn btn-soft btn-sm" onclick="retryQuestion('${q.id}', '${contextKey}')">↺ Try Again</button>`}
+          </div>
+          ${showHint && !answered ? `<div class="hint-box">💡 <strong>Hint:</strong> ${esc(q.hint)}</div>` : ""}
+          ${answered ? `
+            <div class="feedback-box ${isRight ? "feedback-ok" : "feedback-bad"}">
+              <strong>${isRight ? "✅ Correct!" : `❌ Not quite — Correct answer is ${letters[q.correctIndex]}.`}</strong>
+              <div style="margin-top:5px;">${esc(q.explanation)}</div>
+            </div>
+            ${q.trap ? `<div class="verb-tip" style="margin-top:8px; margin-bottom:0;">⚠️ <strong>SAT Trap:</strong> ${esc(q.trap)}</div>` : ""}
+          ` : ""}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 5. HEADER & 5 VIEW RENDERERS
+    // =========================================================================
+
+    function updateHeader() {
+      const s = getOverallStats();
+      document.getElementById("header-sub").textContent =
+        `${s.completedModulesCount}/${s.totalModules} Modules Complete · ${s.masteredVerbs}/${s.totalVerbs} Verbs Mastered`;
+
+      LEVELS.forEach((lvl) => {
+        const btn = document.getElementById(`btn-lvl-${lvl.id}`);
+        if (!btn) return;
+        const unlocked = isLevelUnlocked(lvl.id);
+        btn.classList.toggle("active", state.activeLevel === lvl.id);
+        btn.classList.toggle("locked", !unlocked);
+        btn.innerHTML = unlocked ? esc(lvl.short) : `🔒 ${esc(lvl.short)}`;
+      });
+    }
+
+    function renderToday() {
+      const container = document.getElementById("view-today");
+      // Ensure activeModuleId is valid and unlocked
+      let mod = MODULE_MAP[state.activeModuleId];
+      if (!mod || !isModuleUnlocked(mod.id)) {
+        mod = getNextIncompleteUnlockedModule(state.activeLevel);
+        state.activeModuleId = mod.id;
+        state.activeLevel = mod.levelId;
+      }
+
+      const lvl = LEVEL_MAP[mod.levelId];
+      const lvlMods = ALL_MODULES.filter((m) => m.levelId === mod.levelId);
+      const prog = getModuleProgress(mod);
+      const stats = getOverallStats();
+      const nextMod = ALL_MODULES[mod.globalIndex + 1];
+      const nextUnlocked = nextMod && isModuleUnlocked(nextMod.id);
+      const hasMissedQA = mod.questions.some((q) => state.qaStatus[q.id] && state.qaStatus[q.id].status !== "correct");
+
+      const stepCount = (prog.verbsDone ? 1 : 0) + (prog.storyDone ? 1 : 0) + (prog.qaPassed ? 1 : 0);
+      const modPct = Math.round((stepCount / 3) * 100);
+
+      container.innerHTML = `
+        <!-- Level Day Stepper (1..10) -->
+        <div class="day-strip" aria-label="${esc(lvl.name)} daily modules">
+          ${lvlMods.map((m) => {
+            const unl = isModuleUnlocked(m.id);
+            const comp = isModuleCompleted(m.id);
+            const isAct = m.id === mod.id;
+            const icon = comp ? "✓" : unl ? "" : "🔒";
+            return `
+              <button
+                type="button"
+                class="day-pill ${isAct ? "active" : ""} ${comp ? "completed" : ""} ${!unl ? "locked" : ""}"
+                onclick="selectModule('${m.id}')"
+              >${icon ? icon + " " : ""}Day ${m.dayNumber}</button>
+            `;
+          }).join("")}
+        </div>
+
+        ${prog.completed && nextMod ? `
+          <div class="unlock-banner">
+            <div>
+              <strong>🎉 ${esc(mod.levelName)} · Day ${mod.dayNumber} Completed!</strong>
+              <span>${nextMod.levelId !== mod.levelId
+                ? `${esc(nextMod.levelName)} Level is now unlocked! Ready for ${esc(nextMod.levelName)} · Day 1?`
+                : `Module ${nextMod.globalNumber} (${esc(nextMod.title)}) is now unlocked!`}</span>
+            </div>
+            <button type="button" class="btn btn-ok btn-sm" onclick="selectModule('${nextMod.id}')">Start ${nextMod.levelId !== mod.levelId ? esc(nextMod.levelName) + " Day 1" : "Day " + nextMod.dayNumber} →</button>
+          </div>
+        ` : ""}
+
+        <!-- Hero Active Module Card -->
+        <div class="card hero level-${mod.levelId}">
+          <div class="hero-top">
+            <div>
+              <span class="pill pill-hero">MODULE ${mod.globalNumber} OF ${ALL_MODULES.length} · ${esc(mod.levelName.toUpperCase())} · DAY ${mod.dayNumber}</span>
+              <h2>${esc(mod.title)}</h2>
+              <p class="hero-sub">${esc(mod.story.genre)} · Complete all 3 steps to unlock ${nextMod ? (nextMod.levelId !== mod.levelId ? esc(nextMod.levelName) + " Level" : "Day " + nextMod.dayNumber) : "Full SAT Mastery"}</p>
+            </div>
+            <div class="hero-badge-box">
+              <span class="num">${modPct}%</span>
+              <span class="lbl">${prog.completed ? "Unlocked ✓" : "Today"}</span>
+            </div>
+          </div>
+
+          <div class="checklist-strip">
+            <div class="check-step ${prog.verbsDone ? "done" : ""}">
+              <strong>${prog.verbsDone ? "✓" : "1."} 5 Verbs</strong>
+              <span>${prog.verbsRated}/${prog.verbsTotal} rated</span>
+            </div>
+            <div class="check-step ${prog.storyDone ? "done" : ""}">
+              <strong>${prog.storyDone ? "✓" : "2."} Story</strong>
+              <span>${prog.storyDone ? "Read ✓" : "Read passage"}</span>
+            </div>
+            <div class="check-step ${prog.qaPassed ? "done" : ""}">
+              <strong>${prog.qaPassed ? "✓" : "3."} SAT Q&amp;A</strong>
+              <span>${prog.qaCorrect}/${prog.qaTotal} (need ${PASS_THRESHOLD}+)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="stats-grid-2">
+          <div class="stat-box" onclick="switchTab('verbs')" style="cursor:pointer;">
+            <div class="stat-val">${stats.masteredVerbs}/${stats.totalVerbs}</div>
+            <div class="stat-lbl">Verbs Mastered</div>
+          </div>
+          <div class="stat-box" onclick="switchTab('stories')" style="cursor:pointer;">
+            <div class="stat-val">${stats.completedModulesCount}/${stats.totalModules}</div>
+            <div class="stat-lbl">Modules Done</div>
+          </div>
+          <div class="stat-box" onclick="switchTab('sat')" style="cursor:pointer;">
+            <div class="stat-val">${stats.solvedQ}/${stats.totalQ}</div>
+            <div class="stat-lbl">SAT Q&amp;A${stats.attemptedQ ? ` (${stats.accuracyPct}%)` : ""}</div>
+          </div>
+          <div class="stat-box" onclick="switchTab('progress')" style="cursor:pointer;">
+            <div class="stat-val">🔥 ${stats.streak}</div>
+            <div class="stat-lbl">Day Streak</div>
+          </div>
+        </div>
+
+        <!-- STEP 1: TODAY'S 5 PHRASAL VERBS -->
+        <div class="section-label">
+          <span>Step 1 · Today's 5 Phrasal Verbs (${prog.verbsRated}/5 rated)</span>
+          <button type="button" class="btn btn-soft btn-sm" onclick="markAllModuleVerbsMastered('${mod.id}')">✅ Mark All 5 Mastered</button>
+        </div>
+        <div class="verb-grid">
+          ${mod.verbs.map((v) => renderVerbCardHtml(VERB_MAP[v.id], false)).join("")}
+        </div>
+
+        <!-- STEP 2: TODAY'S SAT STORY -->
+        <div class="section-label">
+          <span>Step 2 · Today's SAT Reading Story</span>
+          <span style="font-size:11px; text-transform:none; letter-spacing:0;">Tap any green verb for instant definition</span>
+        </div>
+        <div class="story-card ${state.examMode ? "exam-mode" : ""}">
+          <div class="story-header">
+            <div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                <span class="pill ${mod.pillClass}">${esc(mod.levelName)} · Day ${mod.dayNumber}</span>
+                <span class="pill pill-muted">${esc(mod.story.genre)}</span>
+              </div>
+              <h3 class="story-title">${esc(mod.story.title)}</h3>
+            </div>
+            <button type="button" class="btn btn-soft btn-sm" onclick="toggleExamMode()">
+              ${state.examMode ? "👁 Show Verb Highlights" : "🎓 SAT Exam View"}
+            </button>
+          </div>
+          <div class="story-prose">
+            ${renderStoryParagraphs(mod, "today")}
+          </div>
+          ${renderStoryPopoverHtml("today", mod.id)}
+          <div class="story-footer">
+            <span style="font-size:12.5px; color:var(--muted);">Covers: ${mod.verbs.map((v) => `<strong>${esc(v.verb)}</strong>`).join(" · ")}</span>
+            <button type="button" class="btn ${prog.storyDone ? "btn-ok" : "btn-primary"} btn-sm" onclick="markStoryRead('${mod.id}')">
+              ${prog.storyDone ? "✓ Story Completed" : "✓ Mark Story Read"}
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 3: SAT STORY Q&A -->
+        <div class="section-label">
+          <span>Step 3 · SAT Prep Q&amp;A (${prog.qaCorrect}/${prog.qaTotal} correct · ${PASS_THRESHOLD}/${prog.qaTotal} to unlock next)</span>
+          ${hasMissedQA ? `<button type="button" class="btn btn-warn btn-sm" onclick="retryMissedModuleQA('${mod.id}')">↺ Retry Missed</button>` : ""}
+        </div>
+        <div class="qa-grid">
+          ${mod.questions.map((q) => renderQuestionCardHtml(QUESTION_MAP[q.id], "today", todayHintShown)).join("")}
+        </div>
+
+        ${prog.completed && nextUnlocked ? `
+          <div class="card" style="text-align:center; background:var(--ok-soft); border-color:#86efac;">
+            <strong style="font-size:15px; color:#14532d;">Ready for the next module?</strong>
+            <div style="margin-top:10px;">
+              <button type="button" class="btn btn-ok" onclick="selectModule('${nextMod.id}')">Continue to ${esc(nextMod.levelName)} · Day ${nextMod.dayNumber} →</button>
+            </div>
+          </div>
+        ` : ""}
+
+        <!-- 3 Levels Roadmap -->
+        <div class="section-label"><span>3-Level Mastery Path</span></div>
+        <div class="level-grid">
+          ${LEVELS.map((l) => {
+            const ls = getLevelStats(l.id);
+            const unl = isLevelUnlocked(l.id);
+            return `
+              <div class="level-card ${unl ? "" : "is-locked"}" onclick="selectLevel('${l.id}')">
+                <div class="level-head">
+                  <span class="level-name">${unl ? "" : "🔒 "}${esc(l.name)} Level</span>
+                  <span class="pill ${l.pillClass}">${ls.completedDays}/${ls.totalDays} Days</span>
+                </div>
+                <div class="level-meta">
+                  <span>Verbs: <strong>${ls.mastered}/${ls.totalVerbs}</strong></span>
+                  <span>SAT Q&amp;A: <strong>${ls.solvedQ}/${ls.totalQ}</strong></span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width:${ls.pct}%; background:${l.color};"></div>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function renderVerbResultsHtml() {
+      const unlockedVerbs = ALL_VERBS.filter((v) => isModuleUnlocked(v.dayId));
+      const lf = state.verbsLevelFilter || "all";
+      const sf = state.verbsStatusFilter || "all";
+      const q = (state.verbsSearch || "").trim().toLowerCase();
+
+      const filtered = unlockedVerbs.filter((v) => {
+        if (lf !== "all" && v.levelId !== lf) return false;
+        const st = state.verbStatus[v.id] || "unseen";
+        if (sf === "unmastered" && st === "mastered") return false;
+        if (sf === "review" && st !== "review") return false;
+        if (sf === "mastered" && st !== "mastered") return false;
+        if (q && !(
+          v.verb.toLowerCase().includes(q) ||
+          v.meaning.toLowerCase().includes(q) ||
+          v.satEquivalent.toLowerCase().includes(q)
+        )) return false;
+        return true;
+      });
+
+      return filtered.length ? `
+        <div class="verb-grid">
+          ${filtered.map((v) => renderVerbCardHtml(v, true)).join("")}
+        </div>
+      ` : `
+        <div class="card" style="text-align:center; padding:24px;">
+          <p style="margin:0; color:var(--muted);">No unlocked phrasal verbs match this filter.</p>
+        </div>
+      `;
+    }
+
+    function renderVerbs() {
+      const container = document.getElementById("view-verbs");
+      const mode = state.verbsMode || "list";
+      const unlockedVerbs = ALL_VERBS.filter((v) => isModuleUnlocked(v.dayId));
+      const lockedCount = ALL_VERBS.length - unlockedVerbs.length;
+      const activeMod = getNextIncompleteUnlockedModule();
+
+      let bodyHtml = "";
+      if (mode === "list") {
+        const lf = state.verbsLevelFilter || "all";
+        const sf = state.verbsStatusFilter || "all";
+
+        bodyHtml = `
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search unlocked phrasal verbs, meanings, or SAT synonyms..."
+            value="${esc(state.verbsSearch || "")}"
+            oninput="setVerbsSearch(this.value)"
+          />
+          <div class="chips">
+            <button class="chip ${lf === "all" ? "active" : ""}" onclick="setVerbsLevelFilter('all')">All Unlocked (${unlockedVerbs.length})</button>
+            <button class="chip ${lf === "basic" ? "active" : ""}" onclick="setVerbsLevelFilter('basic')">Basic</button>
+            <button class="chip ${lf === "intermediate" ? "active" : ""}" onclick="setVerbsLevelFilter('intermediate')">Intermediate</button>
+            <button class="chip ${lf === "advanced" ? "active" : ""}" onclick="setVerbsLevelFilter('advanced')">Advanced</button>
+          </div>
+          <div class="chips" style="margin-top:-4px;">
+            <button class="chip ${sf === "all" ? "active" : ""}" onclick="setVerbsStatusFilter('all')">All Statuses</button>
+            <button class="chip ${sf === "unmastered" ? "active" : ""}" onclick="setVerbsStatusFilter('unmastered')">🎯 Unmastered</button>
+            <button class="chip ${sf === "review" ? "active" : ""}" onclick="setVerbsStatusFilter('review')">🔁 Review</button>
+            <button class="chip ${sf === "mastered" ? "active" : ""}" onclick="setVerbsStatusFilter('mastered')">✅ Mastered</button>
+          </div>
+
+          <div id="verbs-list-results">
+            ${renderVerbResultsHtml()}
+          </div>
+        `;
+      } else {
+        if (!drillQueue.length) buildDrillQueue();
+        const card = drillQueue[drillIdx];
+        const df = state.drillFilter || "unmastered";
+
+        bodyHtml = `
+          <div class="chips">
+            <button class="chip ${df === "unmastered" ? "active" : ""}" onclick="setDrillFilter('unmastered')">🎯 Unmastered</button>
+            <button class="chip ${df === "all" ? "active" : ""}" onclick="setDrillFilter('all')">All Unlocked</button>
+            <button class="chip ${df === "basic" ? "active" : ""}" onclick="setDrillFilter('basic')">Basic</button>
+            <button class="chip ${df === "intermediate" ? "active" : ""}" onclick="setDrillFilter('intermediate')">Intermediate</button>
+            <button class="chip ${df === "advanced" ? "active" : ""}" onclick="setDrillFilter('advanced')">Advanced</button>
+          </div>
+
+          <div class="drill-container">
+            ${!card ? `
+              <div class="card" style="text-align:center; padding:28px 18px;">
+                <div style="font-size:38px; margin-bottom:8px;">🏆</div>
+                <h3 style="margin:0 0 6px;">All Unlocked Cards Mastered!</h3>
+                <p style="margin:0 0 14px; color:var(--muted); font-size:13.5px;">Complete your next daily module to unlock 5 new phrasal verbs, or review all unlocked cards.</p>
+                <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+                  <button class="btn btn-primary" onclick="setDrillFilter('all')">Review All Unlocked</button>
+                  <button class="btn btn-soft" onclick="openModuleInToday('${activeMod.id}')">Go to Next Module →</button>
+                </div>
+              </div>
+            ` : `
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:12.5px; color:var(--muted); font-weight:600; flex-wrap:wrap; gap:6px;">
+                <span>Card ${drillIdx + 1} of ${drillQueue.length}</span>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <span class="pill ${card.pillClass}">${esc(card.levelName)} · Day ${card.dayNumber}</span>
+                  <button type="button" class="btn btn-soft btn-sm" onclick="toggleDrillPromptType()">
+                    ${drillPromptType === "verb" ? "Mode: Verb → Meaning" : "Mode: SAT Synonym → Verb"}
+                  </button>
+                </div>
+              </div>
+
+              <div class="flashcard" onclick="toggleDrillReveal()">
+                <div>
+                  <span class="pill pill-skill-words">${drillPromptType === "verb" ? "RECALL MEANING & SAT SYNONYM" : "RECALL PHRASAL VERB"}</span>
+                  <div class="flashcard-prompt">
+                    ${drillPromptType === "verb"
+                      ? esc(card.verb)
+                      : `SAT Equivalent: “${esc(card.satEquivalent)}”`}
+                  </div>
+                  ${drillPromptType === "context" ? `<p style="margin:0; font-size:13.5px; color:var(--muted);">${esc(card.meaning)}</p>` : ""}
+                  ${drillRevealed ? `
+                    <div class="flashcard-answer">
+                      ${drillPromptType === "context" ? `<div style="font-size:18px; font-weight:800; color:var(--primary); margin-bottom:6px;">${esc(card.verb)}</div>` : ""}
+                      <div><strong>Meaning:</strong> ${esc(card.meaning)}</div>
+                      <div style="margin-top:6px;"><strong>SAT Equivalent:</strong> <span class="pill pill-skill-words">${esc(card.satEquivalent)}</span></div>
+                      <div class="verb-example" style="margin-top:8px;">“${esc(card.example)}”</div>
+                      ${card.tip ? `<div class="verb-tip" style="margin-bottom:0;">💡 ${esc(card.tip)}</div>` : ""}
+                    </div>
+                  ` : `
+                    <div class="flashcard-hint">👆 Tap anywhere on card to reveal answer</div>
+                  `}
+                </div>
+                <div style="font-size:11.5px; color:var(--muted); text-align:right; margin-top:10px;">
+                  Status: <strong>${state.verbStatus[card.id] === "mastered" ? "Mastered ✓" : state.verbStatus[card.id] === "review" ? "Needs Review" : "Unrated"}</strong>
+                </div>
+              </div>
+
+              <div class="drill-actions">
+                <button class="btn btn-warn" onclick="rateDrillCard('review')">🔁 Need Review</button>
+                <button class="btn btn-ok" onclick="rateDrillCard('mastered')">✅ Mastered!</button>
+              </div>
+              <div style="display:flex; justify-content:space-between; margin-top:10px;">
+                <button class="btn btn-soft btn-sm" onclick="stepDrill(-1)">← Prev</button>
+                <button class="btn btn-soft btn-sm" onclick="shuffleDrill()">🔀 Shuffle</button>
+                <button class="btn btn-soft btn-sm" onclick="stepDrill(1)">Next →</button>
+              </div>
+            `}
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="segmented">
+          <button type="button" class="${mode === "list" ? "active" : ""}" onclick="setVerbsMode('list')">📋 Verb Bank (${unlockedVerbs.length})</button>
+          <button type="button" class="${mode === "drill" ? "active" : ""}" onclick="setVerbsMode('drill')">⚡ Flashcard Drill</button>
+        </div>
+        ${lockedCount > 0 ? `
+          <div class="lock-notice">
+            <span>🔒 <strong>${unlockedVerbs.length}</strong> of ${ALL_VERBS.length} phrasal verbs unlocked. Complete <strong>${esc(activeMod.levelName)} · Day ${activeMod.dayNumber}</strong> to unlock 5 more!</span>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openModuleInToday('${activeMod.id}')">Continue Module →</button>
+          </div>
+        ` : ""}
+        ${bodyHtml}
+      `;
+    }
+
+    function renderStories() {
+      const container = document.getElementById("view-stories");
+      const filter = state.storiesFilter || "all";
+      const list = filter === "all" ? ALL_MODULES : ALL_MODULES.filter((m) => m.levelId === filter);
+
+      container.innerHTML = `
+        <div class="chips">
+          <button class="chip ${filter === "all" ? "active" : ""}" onclick="setStoriesFilter('all')">All 30 Stories</button>
+          <button class="chip ${filter === "basic" ? "active" : ""}" onclick="setStoriesFilter('basic')">Basic (10)</button>
+          <button class="chip ${filter === "intermediate" ? "active" : ""}" onclick="setStoriesFilter('intermediate')">Intermediate (10)</button>
+          <button class="chip ${filter === "advanced" ? "active" : ""}" onclick="setStoriesFilter('advanced')">Advanced (10)</button>
+        </div>
+
+        <div class="stories-grid">
+          ${list.map((m) => {
+            const unl = isModuleUnlocked(m.id);
+            const prog = getModuleProgress(m);
+            const prevMod = m.globalIndex > 0 ? ALL_MODULES[m.globalIndex - 1] : null;
+            const statusPill = prog.completed
+              ? `<span class="pill pill-ok">✓ Completed · ${prog.qaCorrect}/${prog.qaTotal} Q&amp;A</span>`
+              : unl
+                ? `<span class="pill pill-warn">Unlocked · ${prog.qaCorrect}/${prog.qaTotal} Q&amp;A</span>`
+                : `<span class="pill pill-muted">🔒 Locked</span>`;
+
+            return `
+              <div class="story-tile ${prog.completed ? "is-completed" : unl ? "is-unlocked" : "is-locked"}" onclick="openModuleInToday('${m.id}')">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+                  <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                    <span class="pill ${m.pillClass}">${esc(m.levelName)} · Day ${m.dayNumber}</span>
+                    <span style="font-size:11.5px; color:var(--muted); font-weight:600;">${esc(m.story.genre)}</span>
+                  </div>
+                  ${statusPill}
+                </div>
+                <div style="font-weight:800; font-size:15.5px; color:var(--ink);">${esc(m.story.title)}</div>
+                ${unl ? `
+                  <div class="verb-tag-row">
+                    ${m.verbs.map((v) => `<span class="verb-tag">${esc(v.verb)}</span>`).join("")}
+                  </div>
+                ` : `
+                  <p style="margin:6px 0 0; font-size:12.5px; color:var(--muted);">
+                    Complete <strong>${prevMod ? esc(prevMod.levelName) + " · Day " + prevMod.dayNumber : "the previous module"}</strong> to unlock this story, 5 phrasal verbs, and 4 SAT questions.
+                  </p>
+                `}
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function buildSatQueue(preserveId) {
+      const lf = state.satLevelFilter || "all";
+      const sf = state.satSkillFilter || "all";
+      satQueue = ALL_QUESTIONS.filter((q) => {
+        if (!isModuleUnlocked(q.dayId)) return false;
+        if (lf !== "all" && q.levelId !== lf) return false;
+        if (sf === "todo") {
+          return !(state.qaStatus[q.id] && state.qaStatus[q.id].status === "correct");
+        }
+        if (sf !== "all" && q.skill !== sf) return false;
+        return true;
+      });
+      if (preserveId) {
+        const idx = satQueue.findIndex((q) => q.id === preserveId);
+        satIdx = idx >= 0 ? idx : 0;
+      } else if (satIdx >= satQueue.length) {
+        satIdx = 0;
+      }
+    }
+
+    function renderSatStudio() {
+      const container = document.getElementById("view-sat");
+      const stats = getOverallStats();
+      const lf = state.satLevelFilter || "all";
+      const sf = state.satSkillFilter || "all";
+      const unlockedQs = ALL_QUESTIONS.filter((q) => isModuleUnlocked(q.dayId));
+      const lockedQs = ALL_QUESTIONS.length - unlockedQs.length;
+      const activeMod = getNextIncompleteUnlockedModule();
+
+      const curId = satQueue[satIdx] ? satQueue[satIdx].id : null;
+      buildSatQueue(curId);
+      const q = satQueue[satIdx];
+      const mod = q ? MODULE_MAP[q.dayId] : null;
+
+      container.innerHTML = `
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-val">${stats.solvedQ}/${unlockedQs.length}</div>
+            <div class="stat-lbl">Unlocked Solved</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">${stats.attemptedQ ? stats.accuracyPct + "%" : "—"}</div>
+            <div class="stat-lbl">SAT Accuracy</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">${stats.solvedQ}/${stats.totalQ}</div>
+            <div class="stat-lbl">Total Bank (120)</div>
+          </div>
+        </div>
+
+        <div class="chips">
+          <button class="chip ${lf === "all" ? "active" : ""}" onclick="setSatLevelFilter('all')">All Unlocked (${unlockedQs.length})</button>
+          <button class="chip ${lf === "basic" ? "active" : ""}" onclick="setSatLevelFilter('basic')">Basic</button>
+          <button class="chip ${lf === "intermediate" ? "active" : ""}" onclick="setSatLevelFilter('intermediate')">Intermediate</button>
+          <button class="chip ${lf === "advanced" ? "active" : ""}" onclick="setSatLevelFilter('advanced')">Advanced</button>
+        </div>
+        <div class="chips" style="margin-top:-4px;">
+          <button class="chip ${sf === "all" ? "active" : ""}" onclick="setSatSkillFilter('all')">All SAT Skills</button>
+          <button class="chip ${sf === "todo" ? "active" : ""}" onclick="setSatSkillFilter('todo')">🎯 Unsolved / Retry</button>
+          <button class="chip ${sf === "words-in-context" ? "active" : ""}" onclick="setSatSkillFilter('words-in-context')">Words in Context</button>
+          <button class="chip ${sf === "comprehension" ? "active" : ""}" onclick="setSatSkillFilter('comprehension')">Comprehension</button>
+          <button class="chip ${sf === "inference" ? "active" : ""}" onclick="setSatSkillFilter('inference')">Inference</button>
+          <button class="chip ${sf === "rhetoric" ? "active" : ""}" onclick="setSatSkillFilter('rhetoric')">Rhetoric &amp; Style</button>
+        </div>
+
+        ${lockedQs > 0 ? `
+          <div class="lock-notice">
+            <span>🔒 <strong>${unlockedQs.length}</strong> of ${ALL_QUESTIONS.length} SAT questions unlocked. Complete <strong>${esc(activeMod.levelName)} · Day ${activeMod.dayNumber}</strong> to unlock 4 more!</span>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openModuleInToday('${activeMod.id}')">Go to Lesson →</button>
+          </div>
+        ` : ""}
+
+        ${!q ? `
+          <div class="card" style="text-align:center; padding:28px 18px;">
+            <div style="font-size:36px; margin-bottom:8px;">🏆</div>
+            <h3 style="margin:0 0 6px;">All Matching Unlocked Questions Solved!</h3>
+            <p style="margin:0 0 14px; font-size:13.5px; color:var(--muted);">Reset filters to review solved SAT passages, or complete your next daily module to unlock 4 fresh questions.</p>
+            <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+              <button class="btn btn-primary" onclick="resetSatFilters()">Show All Unlocked</button>
+              <button class="btn btn-soft" onclick="openModuleInToday('${activeMod.id}')">Next Module →</button>
+            </div>
+          </div>
+        ` : `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:12.5px; color:var(--muted); font-weight:700;">
+            <span>Question ${satIdx + 1} of ${satQueue.length}</span>
+            <span>${esc(mod.levelName)} · Day ${mod.dayNumber} · ${esc(mod.story.title)}</span>
+          </div>
+
+          <div class="sat-split">
+            <div class="story-card ${state.examMode ? "exam-mode" : ""}">
+              <div class="story-header">
+                <div>
+                  <span class="pill ${mod.pillClass}">${esc(mod.levelName)} · Day ${mod.dayNumber}</span>
+                  <h3 class="story-title" style="font-size:16.5px;">${esc(mod.story.title)}</h3>
+                </div>
+                <button type="button" class="btn btn-soft btn-sm" onclick="toggleExamMode()">
+                  ${state.examMode ? "👁 Highlights" : "🎓 Exam View"}
+                </button>
+              </div>
+              <div class="story-prose" style="font-size:15px;">
+                ${renderStoryParagraphs(mod, "sat")}
+              </div>
+              ${renderStoryPopoverHtml("sat", mod.id)}
+            </div>
+
+            <div>
+              ${renderQuestionCardHtml(q, "sat", satHintShown)}
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:4px;">
+                <button class="btn btn-soft btn-sm" onclick="stepSat(-1)">← Prev</button>
+                <button class="btn btn-soft btn-sm" onclick="shuffleSat()">🔀 Shuffle</button>
+                <button class="btn btn-primary btn-sm" onclick="stepSat(1)">Next →</button>
+              </div>
+            </div>
+          </div>
+        `}
+      `;
+    }
+
+    function renderProgress() {
+      const container = document.getElementById("view-progress");
+      const stats = getOverallStats();
+      const activeMod = getNextIncompleteUnlockedModule();
+
+      const skillStats = Object.keys(SAT_SKILLS).map((key) => {
+        const qs = ALL_QUESTIONS.filter((q) => q.skill === key);
+        const solved = qs.filter((q) => state.qaStatus[q.id] && state.qaStatus[q.id].status === "correct").length;
+        const attempted = qs.filter((q) => !!state.qaStatus[q.id]).length;
+        const pct = qs.length ? Math.round((solved / qs.length) * 100) : 0;
+        const acc = attempted ? Math.round((solved / attempted) * 100) : null;
+        return { key, meta: SAT_SKILLS[key], solved, total: qs.length, attempted, pct, acc };
+      });
+
+      const reviewVerbs = ALL_VERBS.filter((v) => isModuleUnlocked(v.dayId) && state.verbStatus[v.id] === "review");
+
+      container.innerHTML = `
+        <div class="stats-grid-2">
+          <div class="stat-box">
+            <div class="stat-val">${stats.pct}%</div>
+            <div class="stat-lbl">Verbs (${stats.masteredVerbs}/${stats.totalVerbs})</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">${stats.completedModulesCount}/${stats.totalModules}</div>
+            <div class="stat-lbl">Modules Unlocked</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">${stats.solvedQ}/${stats.totalQ}</div>
+            <div class="stat-lbl">SAT Q&amp;A Solved</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val">🔥 ${stats.streak}</div>
+            <div class="stat-lbl">Day Streak</div>
+          </div>
+        </div>
+
+        <div class="progress-grid">
+          <div class="card">
+            <div class="card-title">
+              <span>📊 Level Mastery Breakdown</span>
+              <button class="btn btn-primary btn-sm" onclick="openModuleInToday('${activeMod.id}')">Next Lesson →</button>
+            </div>
+            ${LEVELS.map((l) => {
+              const ls = getLevelStats(l.id);
+              const unl = isLevelUnlocked(l.id);
+              return `
+                <div style="margin-bottom:13px;">
+                  <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px; gap:8px;">
+                    <span><strong>${unl ? "" : "🔒 "}${esc(l.name)}</strong> · ${ls.completedDays}/${ls.totalDays} days · ${ls.solvedQ}/${ls.totalQ} Q&amp;A</span>
+                    <span style="font-weight:700;">${ls.mastered}/${ls.totalVerbs} (${ls.pct}%)</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill" style="width:${ls.pct}%; background:${l.color};"></div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+
+          <div class="card">
+            <div class="card-title">🎯 SAT Reading &amp; Writing Skills</div>
+            ${skillStats.map((sk) => `
+              <div style="margin-bottom:13px; cursor:pointer;" onclick="openSatSkill('${sk.key}')">
+                <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px; gap:8px;">
+                  <span><strong>${sk.meta.label}</strong>${sk.acc !== null ? ` · ${sk.acc}% acc` : ""}</span>
+                  <span style="font-weight:700;">${sk.solved}/${sk.total}</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width:${sk.pct}%; background:var(--primary);"></div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="card">
+            <div class="card-title">🔁 Verbs Flagged for Review (${reviewVerbs.length})</div>
+            ${reviewVerbs.length ? `
+              <div class="verb-tag-row" style="margin-top:0; margin-bottom:10px;">
+                ${reviewVerbs.slice(0, 14).map((v) => `<span class="verb-tag">${esc(v.verb)} (${esc(v.satEquivalent)})</span>`).join("")}
+              </div>
+              <button class="btn btn-warn btn-sm" onclick="startReviewVerbs()">Drill Flagged Verbs →</button>
+            ` : `
+              <p style="margin:0; font-size:13px; color:var(--muted);">No verbs currently flagged for review. Keep unlocking new daily modules!</p>
+            `}
+          </div>
+
+          <div class="card">
+            <div class="card-title">🔓 How Module Unlocking Works</div>
+            <p style="margin:0 0 8px; font-size:13px; color:var(--ink-2);">
+              To unlock the next daily module (and advance from <strong>Basic → Intermediate → Advanced</strong>):
+            </p>
+            <ol style="margin:0; padding-left:18px; font-size:13px; color:var(--ink-2);">
+              <li style="margin-bottom:4px;">Study &amp; rate all <strong>5 phrasal verbs</strong> in the module.</li>
+              <li style="margin-bottom:4px;">Read the day's <strong>SAT story</strong>.</li>
+              <li>Score at least <strong>${PASS_THRESHOLD}/4 (75%)</strong> on the story's SAT Q&amp;A (you can retry missed questions anytime).</li>
+            </ol>
+          </div>
+
+          <div class="card progress-span-2">
+            <div class="card-title">💾 Data &amp; Cloud Sync</div>
+            <p style="margin:0 0 10px; font-size:13px; color:var(--muted);">
+              Your progress syncs automatically to your Google account across iPhone, iPad, Chromebook, and desktop.
+            </p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-soft btn-sm" onclick="exportBackup()">💾 Copy Backup</button>
+              <button class="btn btn-soft btn-sm" onclick="importBackup()">📥 Restore Backup</button>
+              <button class="btn btn-danger-soft btn-sm" onclick="resetProgress()">Reset Progress</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      updateHeader();
+      if (activeTab === "today") renderToday();
+      if (activeTab === "verbs") renderVerbs();
+      if (activeTab === "stories") renderStories();
+      if (activeTab === "sat") renderSatStudio();
+      if (activeTab === "progress") renderProgress();
+    }
+
+    // =========================================================================
+    // 6. USER INTERACTIONS
+    // =========================================================================
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+      document.getElementById(`view-${tab}`).classList.add("active");
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+      renderAll();
+      window.scrollTo(0, 0);
+    }
+
+    function selectLevel(levelId) {
+      if (!isLevelUnlocked(levelId)) {
+        const reqLevel = levelId === "intermediate" ? "Basic (Day 10)" : "Intermediate (Day 10)";
+        showToast(`🔒 Complete ${reqLevel} to unlock ${LEVEL_MAP[levelId].name}!`);
+        return;
+      }
+      state.activeLevel = levelId;
+      const target = getNextIncompleteUnlockedModule(levelId);
+      state.activeModuleId = target.id;
+      saveState();
+      if (activeTab !== "today") switchTab("today");
+      else renderAll();
+    }
+
+    function selectModule(modId) {
+      const mod = MODULE_MAP[modId];
+      if (!mod) return;
+      if (!isModuleUnlocked(modId)) {
+        const prev = ALL_MODULES[mod.globalIndex - 1];
+        showToast(`🔒 Complete ${prev ? prev.levelName + " · Day " + prev.dayNumber : "previous module"} first to unlock!`);
+        return;
+      }
+      state.activeLevel = mod.levelId;
+      state.activeModuleId = mod.id;
+      saveState();
+      renderToday();
+      window.scrollTo(0, 0);
+    }
+
+    function openModuleInToday(modId) {
+      const mod = MODULE_MAP[modId];
+      if (!mod) return;
+      if (!isModuleUnlocked(modId)) {
+        const prev = ALL_MODULES[mod.globalIndex - 1];
+        showToast(`🔒 Complete ${prev ? prev.levelName + " · Day " + prev.dayNumber : "the previous module"} to unlock!`);
+        return;
+      }
+      state.activeLevel = mod.levelId;
+      state.activeModuleId = mod.id;
+      saveState();
+      switchTab("today");
+    }
+
+    function setVerbStatus(verbId, status) {
+      const v = VERB_MAP[verbId];
+      if (!v) return;
+      if (state.verbStatus[verbId] === status) {
+        delete state.verbStatus[verbId];
+      } else {
+        state.verbStatus[verbId] = status;
+      }
+      evaluateModuleUnlock(v.dayId);
+      recordStudyActivity();
+      renderAll();
+    }
+
+    function markAllModuleVerbsMastered(modId) {
+      const mod = MODULE_MAP[modId];
+      if (!mod) return;
+      mod.verbs.forEach((v) => { state.verbStatus[v.id] = "mastered"; });
+      evaluateModuleUnlock(modId);
+      recordStudyActivity();
+      renderAll();
+      showToast("All 5 phrasal verbs marked Mastered! ✅");
+    }
+
+    function toggleExamMode() {
+      state.examMode = !state.examMode;
+      saveState();
+      renderAll();
+    }
+
+    function toggleStoryVerbPopover(prefix, modId, verbId) {
+      if (state.examMode) return;
+      const key = `${prefix}:${modId}`;
+      activePopover[key] = activePopover[key] === verbId ? null : verbId;
+      renderAll();
+    }
+
+    function closeStoryPopover(prefix, modId) {
+      delete activePopover[`${prefix}:${modId}`];
+      renderAll();
+    }
+
+    function markStoryRead(modId) {
+      state.storyRead[modId] = true;
+      evaluateModuleUnlock(modId);
+      recordStudyActivity();
+      renderAll();
+      showToast("Story marked read! Now complete the SAT Q&A below ✏️");
+    }
+
+    function answerQuestion(qId, choiceIdx, contextKey) {
+      const q = QUESTION_MAP[qId];
+      if (!q) return;
+      const prev = state.qaStatus[qId];
+      if (prev && prev.selectedIdx !== null && prev.selectedIdx !== undefined) return;
+      const isRight = choiceIdx === q.correctIndex;
+      state.qaStatus[qId] = {
+        status: isRight ? "correct" : "review",
+        selectedIdx: choiceIdx,
+        attempts: ((prev && prev.attempts) || 0) + 1,
+        updatedAt: new Date().toISOString()
+      };
+      state.storyRead[q.dayId] = true;
+      evaluateModuleUnlock(q.dayId);
+      recordStudyActivity();
+      renderAll();
+      if (!isRight) showToast("Check the explanation and tap Try Again 🔁");
+    }
+
+    function retryQuestion(qId) {
+      const prev = state.qaStatus[qId];
+      if (prev) {
+        state.qaStatus[qId] = {
+          status: prev.status,
+          selectedIdx: null,
+          attempts: prev.attempts || 1,
+          updatedAt: prev.updatedAt
+        };
+      }
+      renderAll();
+    }
+
+    function retryMissedModuleQA(modId) {
+      const mod = MODULE_MAP[modId];
+      if (!mod) return;
+      mod.questions.forEach((q) => {
+        const rec = state.qaStatus[q.id];
+        if (rec && rec.status !== "correct") {
+          state.qaStatus[q.id] = { status: "review", selectedIdx: null, attempts: rec.attempts || 1 };
+        }
+      });
+      renderToday();
+      showToast("Missed questions reset — aim for 3/4 or 4/4! 🎯");
+    }
+
+    function toggleQuestionHint(qId, contextKey) {
+      const map = contextKey === "sat" ? satHintShown : todayHintShown;
+      map[qId] = !map[qId];
+      renderAll();
+    }
+
+    // Verb Bank & Flashcard Drill actions
+    function setVerbsMode(mode) {
+      state.verbsMode = mode;
+      if (mode === "drill") buildDrillQueue();
+      saveState();
+      renderVerbs();
+    }
+
+    function setVerbsLevelFilter(f) { state.verbsLevelFilter = f; saveState(); renderVerbs(); }
+    function setVerbsStatusFilter(f) { state.verbsStatusFilter = f; saveState(); renderVerbs(); }
+    function setVerbsSearch(val) {
+      state.verbsSearch = val;
+      const el = document.getElementById("verbs-list-results");
+      if (el) el.innerHTML = renderVerbResultsHtml();
+      else renderVerbs();
+    }
+
+    function buildDrillQueue() {
+      const unlocked = ALL_VERBS.filter((v) => isModuleUnlocked(v.dayId));
+      const f = state.drillFilter || "unmastered";
+      if (f === "unmastered") {
+        drillQueue = unlocked.filter((v) => state.verbStatus[v.id] !== "mastered");
+      } else if (f === "all") {
+        drillQueue = [...unlocked];
+      } else {
+        drillQueue = unlocked.filter((v) => v.levelId === f);
+      }
+      drillIdx = 0;
+      drillRevealed = false;
+    }
+
+    function setDrillFilter(f) { state.drillFilter = f; buildDrillQueue(); saveState(); renderVerbs(); }
+    function toggleDrillReveal() { drillRevealed = !drillRevealed; renderVerbs(); }
+    function toggleDrillPromptType() { drillPromptType = drillPromptType === "verb" ? "context" : "verb"; drillRevealed = false; renderVerbs(); }
+
+    function rateDrillCard(status) {
+      const card = drillQueue[drillIdx];
+      if (!card) return;
+      state.verbStatus[card.id] = status;
+      evaluateModuleUnlock(card.dayId);
+      recordStudyActivity();
+      if (state.drillFilter === "unmastered" && status === "mastered") {
+        drillQueue.splice(drillIdx, 1);
+        if (drillIdx >= drillQueue.length) drillIdx = 0;
+      } else {
+        drillIdx = (drillIdx + 1) % drillQueue.length;
+      }
+      drillRevealed = false;
+      renderAll();
+      showToast(status === "mastered" ? "Mastered! ✅" : "Kept for review 🔁");
+    }
+
+    function stepDrill(delta) {
+      if (!drillQueue.length) return;
+      drillIdx = (drillIdx + delta + drillQueue.length) % drillQueue.length;
+      drillRevealed = false;
+      renderVerbs();
+    }
+
+    function shuffleDrill() {
+      for (let i = drillQueue.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [drillQueue[i], drillQueue[j]] = [drillQueue[j], drillQueue[i]];
+      }
+      drillIdx = 0;
+      drillRevealed = false;
+      renderVerbs();
+      showToast("Deck shuffled 🔀");
+    }
+
+    function startReviewVerbs() {
+      state.verbsMode = "list";
+      state.verbsLevelFilter = "all";
+      state.verbsStatusFilter = "review";
+      saveState();
+      switchTab("verbs");
+    }
+
+    // Stories & SAT Studio filters
+    function setStoriesFilter(f) { state.storiesFilter = f; saveState(); renderStories(); }
+    function setSatLevelFilter(f) { state.satLevelFilter = f; satIdx = 0; saveState(); renderSatStudio(); }
+    function setSatSkillFilter(f) { state.satSkillFilter = f; satIdx = 0; saveState(); renderSatStudio(); }
+    function resetSatFilters() { state.satLevelFilter = "all"; state.satSkillFilter = "all"; satIdx = 0; saveState(); renderSatStudio(); }
+
+    function openSatSkill(skill) {
+      state.satLevelFilter = "all";
+      state.satSkillFilter = skill;
+      satIdx = 0;
+      saveState();
+      switchTab("sat");
+    }
+
+    function stepSat(delta) {
+      if (!satQueue.length) return;
+      satIdx = (satIdx + delta + satQueue.length) % satQueue.length;
+      renderSatStudio();
+      window.scrollTo(0, 0);
+    }
+
+    function shuffleSat() {
+      for (let i = satQueue.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [satQueue[i], satQueue[j]] = [satQueue[j], satQueue[i]];
+      }
+      satIdx = 0;
+      renderSatStudio();
+      showToast("SAT questions shuffled 🔀");
+    }
+
+    // Backup / Restore / Reset
+    function exportBackup() {
+      const text = JSON.stringify(state);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("Backup copied to clipboard! 💾")).catch(() => prompt("Copy your backup code:", text));
+      } else {
+        prompt("Copy your backup code:", text);
+      }
+    }
+
+    function importBackup() {
+      const raw = prompt("Paste your backup code here:");
+      if (!raw) return;
+      try {
+        state = Object.assign(defaultState(), JSON.parse(raw));
+        saveState();
+        renderAll();
+        showToast("Progress restored! 🎉");
+      } catch (_) {
+        showToast("Invalid backup code — nothing changed.");
+      }
+    }
+
+    function resetProgress() {
+      if (!confirm("Reset all your phrasal verb mastery, unlocked modules, SAT Q&A scores, and streak?")) return;
+      state = defaultState();
+      satHintShown = {};
+      todayHintShown = {};
+      activePopover = {};
+      saveState();
+      renderAll();
+      showToast("Progress reset to Basic · Day 1.");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
+    }
+
+    function generateAppleTouchIcon() {
+      try {
+        const c = document.createElement("canvas");
+        c.width = 180; c.height = 180;
+        const ctx = c.getContext("2d");
+        const grad = ctx.createLinearGradient(0, 0, 180, 180);
+        grad.addColorStop(0, "#0f172a");
+        grad.addColorStop(1, "#059669");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 180, 180);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 54px -apple-system, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("SAT", 90, 78);
+        ctx.fillStyle = "#a7f3d0";
+        ctx.font = "bold 28px -apple-system, sans-serif";
+        ctx.fillText("PHRASAL", 90, 118);
+        ctx.fillStyle = "#fde68a";
+        ctx.font = "bold 26px -apple-system, sans-serif";
+        ctx.fillText("VERBS", 90, 152);
+        document.getElementById("apple-touch-icon").href = c.toDataURL("image/png");
+      } catch (_) {}
+    }
+
+    // Detect live device/viewport width for iPhone, iPad, Chromebook & Desktop
+    function syncDeviceWidth() {
+      const w = window.innerWidth || document.documentElement.clientWidth || 390;
+      const root = document.documentElement;
+      const device = w >= 1024 ? "desktop" : w >= 740 ? "tablet" : "mobile";
+      root.dataset.device = device;
+      root.style.setProperty("--viewport-width", `${w}px`);
+    }
+
+    syncDeviceWidth();
+    window.addEventListener("resize", syncDeviceWidth, { passive: true });
+    window.addEventListener("orientationchange", syncDeviceWidth, { passive: true });
+
+    generateAppleTouchIcon();
+    LearnPlatform.init({
+      appId: "phrasal-verbs",
+      appTitle: "SAT Phrasal Verbs Mastery",
+      appIcon: "📖",
+      compactBar: false,
+      onReady: ({ user, cloudState }) => {
+        signedInUser = user;
+        platformReady = true;
+        if (cloudState && typeof cloudState === "object") {
+          state = Object.assign(defaultState(), cloudState);
+        } else {
+          try {
+            const local = JSON.parse(localStorage.getItem("pv_sat_local_v1") || "null");
+            if (local && typeof local === "object") {
+              state = Object.assign(defaultState(), local);
+            }
+          } catch (_) {}
+        }
+        // Automatically focus the user's current unlocked incomplete module on load
+        const currentMod = getNextIncompleteUnlockedModule();
+        if (currentMod && (!MODULE_MAP[state.activeModuleId] || !isModuleUnlocked(state.activeModuleId))) {
+          state.activeModuleId = currentMod.id;
+          state.activeLevel = currentMod.levelId;
+        }
+        renderAll();
+      }
+    });
+  </script>
+</body>
+</html>

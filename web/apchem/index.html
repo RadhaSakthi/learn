@@ -43,11 +43,21 @@
       --radius-sm: 11px;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+      --app-max-width: 100%;
+      --app-gutter: 14px;
+      --rs-bar-max-width: var(--app-max-width);
+      --rs-bar-gutter: var(--app-gutter);
     }
 
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
+    }
+
+    button, a, .flashcard, .unit-card, .practice-list-item, .stat-box {
+      touch-action: manipulation;
     }
 
     html, body {
@@ -62,8 +72,7 @@
     }
 
     .app-shell {
-      max-width: 560px;
-      margin: 0 auto;
+      width: 100%;
       min-height: 100dvh;
       padding-bottom: calc(82px + var(--safe-bottom));
     }
@@ -77,11 +86,15 @@
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       color: #fff;
-      padding: calc(10px + var(--safe-top)) 14px 12px;
+      padding: calc(10px + var(--safe-top)) 0 12px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .topbar-row {
+      max-width: var(--app-max-width);
+      margin: 0 auto;
+      padding-left: max(var(--app-gutter), var(--safe-left));
+      padding-right: max(var(--app-gutter), var(--safe-right));
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -134,7 +147,9 @@
 
     /* Main Content Area */
     main {
-      padding: 14px;
+      max-width: var(--app-max-width);
+      margin: 0 auto;
+      padding: 14px max(var(--app-gutter), var(--safe-right)) 14px max(var(--app-gutter), var(--safe-left));
     }
 
     .view {
@@ -376,6 +391,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
       margin-bottom: 6px;
     }
 
@@ -691,7 +708,7 @@
     }
 
     .diagram-wrap svg {
-      max-width: 100%;
+      max-width: min(100%, 440px);
       height: auto;
       display: block;
       margin: 0 auto;
@@ -880,15 +897,17 @@
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
-      padding: 6px 8px calc(6px + var(--safe-bottom));
+      padding: 6px 0 calc(6px + var(--safe-bottom));
     }
 
     .tabbar-inner {
-      max-width: 560px;
+      max-width: var(--app-max-width);
       margin: 0 auto;
+      padding-left: max(var(--app-gutter), var(--safe-left));
+      padding-right: max(var(--app-gutter), var(--safe-right));
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 2px;
+      gap: 4px;
     }
 
     .tab-btn {
@@ -1109,7 +1128,7 @@
       border: none;
       outline: none;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 700;
       padding: 10px 11px;
       color: var(--ink);
@@ -1188,7 +1207,7 @@
       border-radius: 10px;
       padding: 9px 11px;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 16px;
       color: var(--ink);
       background: #fff;
       resize: vertical;
@@ -1244,6 +1263,140 @@
       align-items: center;
       gap: 8px;
       margin-top: 12px;
+    }
+
+    /* Responsive layout containers */
+    .home-two-col,
+    .kbh-grid,
+    .pdf-practice-grid,
+    .practice-list-grid,
+    .sched-grid,
+    .progress-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .drill-container,
+    .practice-runner-wrap {
+      width: 100%;
+    }
+
+    /* Responsive Breakpoints — auto-adjust width & layout for phones, tablets, Chromebooks, and desktops */
+    @media (min-width: 640px) {
+      :root {
+        --app-max-width: min(96vw, 720px);
+        --app-gutter: 18px;
+      }
+
+      .stats-grid-2 {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+      }
+    }
+
+    @media (min-width: 740px) {
+      :root {
+        --app-max-width: min(94vw, 900px);
+        --app-gutter: 22px;
+      }
+
+      main {
+        padding-top: 18px;
+        padding-bottom: 18px;
+      }
+
+      .brand h1 {
+        font-size: 19px;
+      }
+
+      .hero {
+        padding: 20px 22px;
+      }
+
+      .hero h2 {
+        font-size: 24px;
+      }
+
+      .segmented {
+        max-width: 480px;
+      }
+
+      .chips {
+        flex-wrap: wrap;
+        overflow-x: visible;
+      }
+
+      .unit-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+
+      .drill-container {
+        max-width: 680px;
+        margin: 0 auto;
+      }
+
+      .practice-runner-wrap {
+        max-width: 780px;
+        margin: 0 auto;
+      }
+
+      .tab-btn {
+        flex-direction: row;
+        justify-content: center;
+        gap: 6px;
+        min-height: 44px;
+        padding: 9px 8px;
+        font-size: 13px;
+      }
+
+      .tab-btn .ico {
+        font-size: 17px;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .home-two-col {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        align-items: start;
+      }
+
+      .kbh-grid,
+      .pdf-practice-grid,
+      .practice-list-grid,
+      .sched-grid,
+      .progress-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        align-items: start;
+      }
+
+      .kbh-grid .kbh-item,
+      .pdf-practice-grid .practice-card,
+      .practice-list-grid .practice-list-item,
+      .sched-grid .sched-card,
+      .progress-grid .card {
+        margin-bottom: 0;
+      }
+
+      .progress-grid .progress-span-2 {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      :root {
+        --app-max-width: min(92vw, 1080px);
+        --app-gutter: 24px;
+      }
+    }
+
+    @media (min-width: 1280px) {
+      :root {
+        --app-max-width: min(90vw, 1200px);
+      }
     }
   </style>
 </head>
@@ -2806,43 +2959,48 @@
           </div>
         </div>
 
-        <!-- Smart Progress Reminders -->
-        <div class="section-label">Progress Reminders</div>
-        <div class="card">
-          ${reminders.map(r => `
-            <div class="reminder-item reminder-${r.level}">
-              <div class="reminder-icon">${r.icon}</div>
-              <div class="reminder-body" style="flex:1;">
-                <strong>${r.title}</strong>
-                <span>${r.text}</span>
-                ${r.action ? `<div style="margin-top:6px;"><button class="btn btn-soft btn-sm" onclick="${r.action}">${r.actionLabel} →</button></div>` : ""}
+        <!-- Smart Progress Reminders & Upcoming Assessments -->
+        <div class="home-two-col">
+          <div>
+            <div class="section-label">Progress Reminders</div>
+            <div class="card">
+              ${reminders.map(r => `
+                <div class="reminder-item reminder-${r.level}">
+                  <div class="reminder-icon">${r.icon}</div>
+                  <div class="reminder-body" style="flex:1;">
+                    <strong>${r.title}</strong>
+                    <span>${r.text}</span>
+                    ${r.action ? `<div style="margin-top:6px;"><button class="btn btn-soft btn-sm" onclick="${r.action}">${r.actionLabel} →</button></div>` : ""}
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <div>
+            <div class="section-label">Upcoming Quizzes, Labs & Tests (Block ${state.blockDay})</div>
+            <div class="card">
+              ${upcomingList.length ? upcomingList.map((a, idx, arr) => {
+                const d = daysUntil(a.date);
+                const u = getUnitInfo(a.unit);
+                const badge = d === 0 ? "pill-urgent" : d <= 4 ? "pill-soon" : u.pillClass;
+                const dText = d === 0 ? "TODAY" : d === 1 ? "Tomorrow" : `In ${d}d`;
+                const border = idx < arr.length - 1 ? "border-bottom:1px solid var(--border);" : "";
+                return `
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:9px 0; ${border}">
+                    <div>
+                      <div style="font-weight:700; font-size:13.5px;">${a.title}</div>
+                      <div style="font-size:12px; color:var(--muted);">${formatShortDate(a.date)} · ${a.kind}</div>
+                    </div>
+                    <span class="pill ${badge}">${dText}</span>
+                  </div>
+                `;
+              }).join("") : `<p style="margin:0; color:var(--muted); font-size:13.5px;">All MP3 assessments completed! 🎉</p>`}
+              <div style="margin-top:11px; display:flex; gap:8px;">
+                <button class="btn btn-soft btn-sm" style="flex:1;" onclick="switchTab('schedule')">Full MP3 Schedule →</button>
+                <button class="btn btn-primary btn-sm" onclick="downloadICS('all')">📲 Add to iPhone Cal</button>
               </div>
             </div>
-          `).join("")}
-        </div>
-
-        <!-- Upcoming Assessments & Deadlines -->
-        <div class="section-label">Upcoming Quizzes, Labs & Tests (Block ${state.blockDay})</div>
-        <div class="card">
-          ${upcomingList.length ? upcomingList.map((a, idx, arr) => {
-            const d = daysUntil(a.date);
-            const u = getUnitInfo(a.unit);
-            const badge = d === 0 ? "pill-urgent" : d <= 4 ? "pill-soon" : u.pillClass;
-            const dText = d === 0 ? "TODAY" : d === 1 ? "Tomorrow" : `In ${d}d`;
-            const border = idx < arr.length - 1 ? "border-bottom:1px solid var(--border);" : "";
-            return `
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:9px 0; ${border}">
-                <div>
-                  <div style="font-weight:700; font-size:13.5px;">${a.title}</div>
-                  <div style="font-size:12px; color:var(--muted);">${formatShortDate(a.date)} · ${a.kind}</div>
-                </div>
-                <span class="pill ${badge}">${dText}</span>
-              </div>
-            `;
-          }).join("") : `<p style="margin:0; color:var(--muted); font-size:13.5px;">All MP3 assessments completed! 🎉</p>`}
-          <div style="margin-top:11px; display:flex; gap:8px;">
-            <button class="btn btn-soft btn-sm" style="flex:1;" onclick="switchTab('schedule')">Full MP3 Schedule →</button>
-            <button class="btn btn-primary btn-sm" onclick="downloadICS('all')">📲 Add to iPhone Cal</button>
           </div>
         </div>
 
@@ -2919,23 +3077,25 @@
                     </div>
                   </div>
 
-                  ${topic.pointers.map(p => {
-                    const st = state.kbhStatus[p.id] || "unseen";
-                    return `
-                      <div class="kbh-item status-${st}">
-                        <div class="kbh-title">
-                          <span>${p.title}</span>
-                          ${st === "mastered" ? `<span class="pill pill-ok">✓ By Heart</span>` : st === "review" ? `<span class="pill pill-warn">Review</span>` : ""}
+                  <div class="kbh-grid">
+                    ${topic.pointers.map(p => {
+                      const st = state.kbhStatus[p.id] || "unseen";
+                      return `
+                        <div class="kbh-item status-${st}">
+                          <div class="kbh-title">
+                            <span>${p.title}</span>
+                            ${st === "mastered" ? `<span class="pill pill-ok">✓ By Heart</span>` : st === "review" ? `<span class="pill pill-warn">Review</span>` : ""}
+                          </div>
+                          <div class="kbh-body">${p.body}</div>
+                          ${p.tip ? `<div class="kbh-tip">💡 ${p.tip}</div>` : ""}
+                          <div class="kbh-controls">
+                            <button type="button" class="status-btn ${st === "review" ? "active-review" : ""}" onclick="setPointerStatus('${p.id}', 'review')">🔁 Need Review</button>
+                            <button type="button" class="status-btn ${st === "mastered" ? "active-mastered" : ""}" onclick="setPointerStatus('${p.id}', 'mastered')">✅ Know By Heart</button>
+                          </div>
                         </div>
-                        <div class="kbh-body">${p.body}</div>
-                        ${p.tip ? `<div class="kbh-tip">💡 ${p.tip}</div>` : ""}
-                        <div class="kbh-controls">
-                          <button type="button" class="status-btn ${st === "review" ? "active-review" : ""}" onclick="setPointerStatus('${p.id}', 'review')">🔁 Need Review</button>
-                          <button type="button" class="status-btn ${st === "mastered" ? "active-mastered" : ""}" onclick="setPointerStatus('${p.id}', 'mastered')">✅ Know By Heart</button>
-                        </div>
-                      </div>
-                    `;
-                  }).join("")}
+                      `;
+                    }).join("")}
+                  </div>
 
                   <div class="sub-heading"><span>📖 Key Vocabulary (Tap for definition)</span></div>
                   <div class="vocab-grid">
@@ -2948,14 +3108,16 @@
                   <div class="vocab-def-box" id="vdef-${topic.id}"></div>
 
                   <div class="sub-heading"><span>✏️ Official PDF Practice Check</span></div>
-                  ${topic.practice.map((pr, idx) => `
-                    <div class="practice-card">
-                      ${pr.diagram ? DIAGRAMS[pr.diagram] : ""}
-                      <p class="practice-q">${pr.q}</p>
-                      <button type="button" class="btn btn-soft btn-sm" onclick="toggleAnswer('${topic.id}-${idx}')">Show / Hide Answer</button>
-                      <div class="practice-ans" id="ans-${topic.id}-${idx}">${pr.a}</div>
-                    </div>
-                  `).join("")}
+                  <div class="pdf-practice-grid">
+                    ${topic.practice.map((pr, idx) => `
+                      <div class="practice-card">
+                        ${pr.diagram ? DIAGRAMS[pr.diagram] : ""}
+                        <p class="practice-q">${pr.q}</p>
+                        <button type="button" class="btn btn-soft btn-sm" onclick="toggleAnswer('${topic.id}-${idx}')">Show / Hide Answer</button>
+                        <div class="practice-ans" id="ans-${topic.id}-${idx}">${pr.a}</div>
+                      </div>
+                    `).join("")}
+                  </div>
 
                   <div class="sub-heading"><span>🔗 Teacher Videos & Extra Practice</span></div>
                   <div class="video-links">
@@ -2981,46 +3143,50 @@
           </div>
 
           ${!card ? `
-            <div class="card" style="text-align:center; padding:28px 18px;">
-              <div style="font-size:38px; margin-bottom:8px;">🏆</div>
-              <h3 style="margin:0 0 6px;">All Cards Mastered in This Set!</h3>
-              <p style="margin:0 0 14px; color:var(--muted); font-size:13.5px;">Switch to "All Cards" to do a full MP3 speed review.</p>
-              <button class="btn btn-primary" onclick="setDrillFilter('all')">Review All Cards</button>
-            </div>
-          ` : `
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:12.5px; color:var(--muted); font-weight:600;">
-              <span>Card ${drillIdx + 1} of ${drillQueue.length}</span>
-              <span class="pill ${getUnitInfo(card.unit).pillClass}">${card.psId} · ${card.title}</span>
-            </div>
-
-            <div class="flashcard-shell">
-              <div class="flashcard" onclick="toggleDrillReveal()">
-                <div>
-                  <span class="pill pill-hero" style="background:var(--primary-soft); color:var(--primary);">RECALL FROM MEMORY</span>
-                  <div class="flashcard-prompt">${card.prompt}</div>
-                  ${drillRevealed ? `
-                    <div class="flashcard-answer">
-                      <div class="kbh-body">${card.body}</div>
-                      ${card.tip ? `<div class="kbh-tip" style="margin-top:8px; margin-bottom:0;">💡 ${card.tip}</div>` : ""}
-                    </div>
-                  ` : `
-                    <div class="flashcard-hint">👆 Tap anywhere on card to reveal answer</div>
-                  `}
-                </div>
-                <div style="font-size:11.5px; color:var(--muted); text-align:right; margin-top:10px;">
-                  Current status: <strong>${state.kbhStatus[card.id] === "mastered" ? "Known By Heart ✓" : state.kbhStatus[card.id] === "review" ? "Needs Review" : "Not rated yet"}</strong>
-                </div>
+            <div class="drill-container">
+              <div class="card" style="text-align:center; padding:28px 18px;">
+                <div style="font-size:38px; margin-bottom:8px;">🏆</div>
+                <h3 style="margin:0 0 6px;">All Cards Mastered in This Set!</h3>
+                <p style="margin:0 0 14px; color:var(--muted); font-size:13.5px;">Switch to "All Cards" to do a full MP3 speed review.</p>
+                <button class="btn btn-primary" onclick="setDrillFilter('all')">Review All Cards</button>
               </div>
             </div>
+          ` : `
+            <div class="drill-container">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:12.5px; color:var(--muted); font-weight:600;">
+                <span>Card ${drillIdx + 1} of ${drillQueue.length}</span>
+                <span class="pill ${getUnitInfo(card.unit).pillClass}">${card.psId} · ${card.title}</span>
+              </div>
 
-            <div class="drill-actions">
-              <button class="btn btn-warn" onclick="rateDrillCard('review')">🔁 Still Shaky</button>
-              <button class="btn btn-ok" onclick="rateDrillCard('mastered')">✅ Know By Heart!</button>
-            </div>
-            <div style="display:flex; justify-content:space-between; margin-top:10px;">
-              <button class="btn btn-soft btn-sm" onclick="stepDrill(-1)">← Prev</button>
-              <button class="btn btn-soft btn-sm" onclick="shuffleDrill()">🔀 Shuffle</button>
-              <button class="btn btn-soft btn-sm" onclick="stepDrill(1)">Next →</button>
+              <div class="flashcard-shell">
+                <div class="flashcard" onclick="toggleDrillReveal()">
+                  <div>
+                    <span class="pill pill-hero" style="background:var(--primary-soft); color:var(--primary);">RECALL FROM MEMORY</span>
+                    <div class="flashcard-prompt">${card.prompt}</div>
+                    ${drillRevealed ? `
+                      <div class="flashcard-answer">
+                        <div class="kbh-body">${card.body}</div>
+                        ${card.tip ? `<div class="kbh-tip" style="margin-top:8px; margin-bottom:0;">💡 ${card.tip}</div>` : ""}
+                      </div>
+                    ` : `
+                      <div class="flashcard-hint">👆 Tap anywhere on card to reveal answer</div>
+                    `}
+                  </div>
+                  <div style="font-size:11.5px; color:var(--muted); text-align:right; margin-top:10px;">
+                    Current status: <strong>${state.kbhStatus[card.id] === "mastered" ? "Known By Heart ✓" : state.kbhStatus[card.id] === "review" ? "Needs Review" : "Not rated yet"}</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="drill-actions">
+                <button class="btn btn-warn" onclick="rateDrillCard('review')">🔁 Still Shaky</button>
+                <button class="btn btn-ok" onclick="rateDrillCard('mastered')">✅ Know By Heart!</button>
+              </div>
+              <div style="display:flex; justify-content:space-between; margin-top:10px;">
+                <button class="btn btn-soft btn-sm" onclick="stepDrill(-1)">← Prev</button>
+                <button class="btn btn-soft btn-sm" onclick="shuffleDrill()">🔀 Shuffle</button>
+                <button class="btn btn-soft btn-sm" onclick="stepDrill(1)">Next →</button>
+              </div>
             </div>
           `}
         `;
@@ -3162,7 +3328,7 @@
           </div>
         `;
       } else if (mode === "list") {
-        bodyHtml = practiceQueue.map((q, idx) => {
+        bodyHtml = `<div class="practice-list-grid">` + practiceQueue.map((q, idx) => {
           const u = getUnitInfo(q.unit);
           const tb = typeBadgeInfo(q.type);
           const rec = pMap[q.id];
@@ -3185,7 +3351,7 @@
               <div style="flex-shrink:0;">${stPill}</div>
             </div>
           `;
-        }).join("");
+        }).join("") + `</div>`;
       } else {
         // Runner mode
         const q = practiceQueue[practiceIdx];
@@ -3317,29 +3483,31 @@
         }
 
         bodyHtml = `
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:12.5px; color:var(--muted); font-weight:600;">
-            <span>Problem ${practiceIdx + 1} of ${practiceQueue.length}</span>
-            <span>${q.difficulty}</span>
-          </div>
-
-          <div class="card">
-            <div class="practice-meta-row">
-              <div class="practice-tags">
-                <span class="pill ${u.pillClass}">${q.psId} · ${u.short}</span>
-                <span class="pill ${tb.cls}">${tb.label}</span>
-              </div>
-              ${statusPill}
+          <div class="practice-runner-wrap">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:12.5px; color:var(--muted); font-weight:600;">
+              <span>Problem ${practiceIdx + 1} of ${practiceQueue.length}</span>
+              <span>${q.difficulty}</span>
             </div>
-            <h3 class="pq-title">${q.title}</h3>
-            ${diagramHtml}
-            <div class="pq-prompt">${q.prompt}</div>
-            ${interactiveHtml}
-          </div>
 
-          <div class="practice-nav-row">
-            <button class="btn btn-soft btn-sm" onclick="stepPractice(-1)">← Prev</button>
-            <button class="btn btn-soft btn-sm" onclick="shufflePractice()">🔀 Shuffle</button>
-            <button class="btn btn-primary btn-sm" onclick="stepPractice(1)">Next →</button>
+            <div class="card">
+              <div class="practice-meta-row">
+                <div class="practice-tags">
+                  <span class="pill ${u.pillClass}">${q.psId} · ${u.short}</span>
+                  <span class="pill ${tb.cls}">${tb.label}</span>
+                </div>
+                ${statusPill}
+              </div>
+              <h3 class="pq-title">${q.title}</h3>
+              ${diagramHtml}
+              <div class="pq-prompt">${q.prompt}</div>
+              ${interactiveHtml}
+            </div>
+
+            <div class="practice-nav-row">
+              <button class="btn btn-soft btn-sm" onclick="stepPractice(-1)">← Prev</button>
+              <button class="btn btn-soft btn-sm" onclick="shufflePractice()">🔀 Shuffle</button>
+              <button class="btn btn-primary btn-sm" onclick="stepPractice(1)">Next →</button>
+            </div>
           </div>
         `;
       }
@@ -3558,6 +3726,7 @@
           <button class="chip ${filter === "upcoming" ? "active" : ""}" onclick="setSchedFilter('upcoming')">⏳ Upcoming Only</button>
         </div>
 
+        <div class="sched-grid">
         ${items.map(item => {
           const dt = getItemDate(item);
           const d = daysUntil(dt);
@@ -3608,6 +3777,7 @@
             </div>
           `;
         }).join("")}
+        </div>
       `;
     }
 
@@ -3643,6 +3813,7 @@
           </div>
         </div>
 
+        <div class="progress-grid">
         <!-- Practice Mastery & Accuracy -->
         <div class="card">
           <div class="card-title">
@@ -3672,25 +3843,6 @@
           }).join("")}
         </div>
 
-        <!-- Focus Next -->
-        <div class="card">
-          <div class="card-title">🎯 Focus On Next</div>
-          ${weakest.length ? weakest.map((w, idx, arr) => `
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:8px 0; ${idx < arr.length - 1 ? "border-bottom:1px solid var(--border);" : ""}">
-              <div>
-                <strong style="font-size:13.5px;">${w.topic.title}</strong>
-                <div style="font-size:12px; color:var(--muted);">${w.m.mastered}/${w.m.total} Know-By-Heart cards mastered (${w.m.pct}%)</div>
-              </div>
-              <button class="btn btn-primary btn-sm" onclick="startDrillFor('${w.topic.id}')">Drill →</button>
-            </div>
-          `).join("") : `
-            <div class="reminder-item reminder-ok" style="margin:0;">
-              <div class="reminder-icon">🎉</div>
-              <div class="reminder-body"><strong>100% Know-By-Heart Mastery!</strong><span>Every single PS19–PS26 pointer is mastered. Keep doing quick drills before each test!</span></div>
-            </div>
-          `}
-        </div>
-
         <!-- Per-Standard Progress Breakdown -->
         <div class="card">
           <div class="card-title">📊 Priority Standard Breakdown</div>
@@ -3709,6 +3861,25 @@
               </div>
             `;
           }).join("")}
+        </div>
+
+        <!-- Focus Next -->
+        <div class="card">
+          <div class="card-title">🎯 Focus On Next</div>
+          ${weakest.length ? weakest.map((w, idx, arr) => `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; padding:8px 0; ${idx < arr.length - 1 ? "border-bottom:1px solid var(--border);" : ""}">
+              <div>
+                <strong style="font-size:13.5px;">${w.topic.title}</strong>
+                <div style="font-size:12px; color:var(--muted);">${w.m.mastered}/${w.m.total} Know-By-Heart cards mastered (${w.m.pct}%)</div>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="startDrillFor('${w.topic.id}')">Drill →</button>
+            </div>
+          `).join("") : `
+            <div class="reminder-item reminder-ok" style="margin:0;">
+              <div class="reminder-icon">🎉</div>
+              <div class="reminder-body"><strong>100% Know-By-Heart Mastery!</strong><span>Every single PS19–PS26 pointer is mastered. Keep doing quick drills before each test!</span></div>
+            </div>
+          `}
         </div>
 
         <!-- iPhone Calendar Reminders Export -->
@@ -3732,7 +3903,7 @@
         </div>
 
         <!-- Teacher Links & Data -->
-        <div class="card">
+        <div class="card progress-span-2">
           <div class="card-title">🔗 Official Course Links</div>
           <div class="video-links">
             <a class="link-pill" href="${TEACHER_RESOURCES.notion}" target="_blank" rel="noopener">↗ Priority Standards Notion</a>
@@ -3744,6 +3915,7 @@
             <button class="btn btn-soft btn-sm" onclick="importProgressBackup()">📥 Restore Backup</button>
             <button class="btn btn-danger-soft btn-sm" onclick="resetProgress()">Reset Progress</button>
           </div>
+        </div>
         </div>
       `;
     }
@@ -4195,13 +4367,26 @@
       } catch (e) {}
     }
 
+    // Detect live device/viewport width and keep layout class in sync on resize/rotation
+    function syncDeviceWidth() {
+      const w = window.innerWidth || document.documentElement.clientWidth || 390;
+      const root = document.documentElement;
+      const device = w >= 1024 ? "desktop" : w >= 740 ? "tablet" : "mobile";
+      root.dataset.device = device;
+      root.style.setProperty("--viewport-width", `${w}px`);
+    }
+
+    syncDeviceWidth();
+    window.addEventListener("resize", syncDeviceWidth, { passive: true });
+    window.addEventListener("orientationchange", syncDeviceWidth, { passive: true });
+
     // Boot with Google Sign-In & Cloud Progress Sync
     generateAppleTouchIcon();
     LearnPlatform.init({
       appId: "apchem-mp3",
       appTitle: "AP Chem · MP3 Study Hub",
       appIcon: "🧪",
-      compactBar: true,
+      compactBar: false,
       onReady: ({ user, cloudState }) => {
         signedInUser = user;
         platformReady = true;

@@ -9,9 +9,9 @@
 }
 
 .rs-bar-inner {
-  max-width: 960px;
+  max-width: var(--rs-bar-max-width, 960px);
   margin: 0 auto;
-  padding: 7px 14px;
+  padding: 7px var(--rs-bar-gutter, 14px);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -20,7 +20,7 @@
 }
 
 .rs-bar-compact .rs-bar-inner {
-  max-width: 560px;
+  max-width: var(--rs-bar-max-width, 560px);
 }
 
 .rs-bar-left,

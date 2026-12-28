@@ -349,7 +349,7 @@
 
       // Populate app filter options dynamically
       const prev = sel.value;
-      const known = new Set(["apchem-mp3", ...(data.apps || [])]);
+      const known = new Set(["apchem-mp3", "phrasal-verbs", "idioms", ...(data.apps || [])]);
       sel.innerHTML = `<option value="all">All Apps</option>` +
         Array.from(known).sort().map(a => `<option value="${esc(a)}">${esc(a)}</option>`).join("");
       sel.value = prev;

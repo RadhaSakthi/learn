@@ -12,6 +12,26 @@
       "status": "live"
     },
     {
+      "id": "phrasal-verbs",
+      "name": "SAT Phrasal Verbs Mastery",
+      "subject": "SAT English",
+      "subtitle": "150 Basic, Intermediate & Advanced phrasal verbs · 30 daily stories & 120 SAT Q&A problems.",
+      "path": "/phrasal-verbs/",
+      "icon": "📖",
+      "accent": "#059669",
+      "status": "live"
+    },
+    {
+      "id": "idioms",
+      "name": "SAT Idioms Mastery",
+      "subject": "SAT English",
+      "subtitle": "150 Basic, Intermediate & Advanced idioms · 30 daily stories, origin hooks & 120 SAT Q&A.",
+      "path": "/idioms/",
+      "icon": "💬",
+      "accent": "#d97706",
+      "status": "live"
+    },
+    {
       "id": "physics",
       "name": "AP Physics Study Hub",
       "subject": "Physics",
