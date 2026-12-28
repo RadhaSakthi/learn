@@ -383,6 +383,120 @@ class LearnPlatformBackendTests(unittest.TestCase):
         self.assertEqual(len(detail_data["progress"]), 1)
         self.assertEqual(len(detail_data["logins"]), 1)
 
+    def test_tutor_chat_auth_socratic_deep_dive_and_quota(self):
+        # 1. Unauthenticated request rejected -> 401
+        unauth = app.route_request(
+            http_event("POST", "/api/apps/apchem-mp3/tutor-chat", {"messages": [{"role": "user", "content": "Help"}]}),
+            table=self.db,
+            secret=self.secret,
+        )
+        self.assertEqual(unauth["statusCode"], 401)
+
+        # Log in student
+        token = self._google_token("stu-chat", "chem.student@gmail.com", "Priya Nair")
+        login = app.route_request(
+            http_event("POST", "/api/auth/google", {"credential": token, "appId": "apchem-mp3"}),
+            table=self.db,
+            secret=self.secret,
+            jwks_provider=self._jwks,
+        )
+        cookie = extract_cookie_pair(login)
+
+        captured = []
+
+        def fake_ai(sys_prompt, msgs):
+            captured.append((sys_prompt, list(msgs)))
+            return ("Think about q = mcΔT: what is the total mass when 50 mL + 50 mL are mixed?", "gemini-2.5-flash")
+
+        os.environ["AI_DAILY_LIMIT"] = "2"
+        try:
+            # 2. Invalid empty messages -> 400
+            bad = app.route_request(
+                http_event("POST", "/api/apps/apchem-mp3/tutor-chat", {"messages": []}, cookies=[cookie]),
+                table=self.db,
+                secret=self.secret,
+                ai_caller=fake_ai,
+            )
+            self.assertEqual(bad["statusCode"], 400)
+            self.assertEqual(len(captured), 0)
+
+            # 3. Socratic mode (before student answers)
+            r1 = app.route_request(
+                http_event(
+                    "POST",
+                    "/api/apps/apchem-mp3/tutor-chat",
+                    {
+                        "questionContext": {
+                            "psId": "PS19",
+                            "unit": "Thermochemistry",
+                            "type": "numeric",
+                            "title": "Coffee-Cup Calorimetry",
+                            "prompt": "50.0 mL HCl + 50.0 mL NaOH...",
+                            "displayAnswer": "-56.8 kJ/mol",
+                            "studentAnswered": False,
+                        },
+                        "messages": [{"role": "user", "content": "How do I find mass?"}],
+                    },
+                    cookies=[cookie],
+                ),
+                table=self.db,
+                secret=self.secret,
+                ai_caller=fake_ai,
+            )
+            self.assertEqual(r1["statusCode"], 200)
+            d1 = json.loads(r1["body"])
+            self.assertEqual(d1["remainingToday"], 1)
+            self.assertEqual(d1["dailyLimit"], 2)
+            self.assertIn("SOCRATIC COACHING", captured[0][0])
+
+            # 4. Deep-Dive mode (after student answers)
+            r2 = app.route_request(
+                http_event(
+                    "POST",
+                    "/api/apps/apchem-mp3/tutor-chat",
+                    {
+                        "questionContext": {
+                            "psId": "PS19",
+                            "type": "numeric",
+                            "title": "Coffee-Cup Calorimetry",
+                            "studentAnswered": True,
+                            "studentAttempt": "+56.8",
+                        },
+                        "messages": [
+                            {"role": "assistant", "content": "ignored leading assistant"},
+                            {"role": "user", "content": "Why is it negative?"},
+                        ],
+                    },
+                    cookies=[cookie],
+                ),
+                table=self.db,
+                secret=self.secret,
+                ai_caller=fake_ai,
+            )
+            self.assertEqual(r2["statusCode"], 200)
+            d2 = json.loads(r2["body"])
+            self.assertEqual(d2["remainingToday"], 0)
+            self.assertIn("DEEP-DIVE EXPLANATION", captured[1][0])
+            self.assertIn("+56.8", captured[1][0])
+            self.assertEqual(captured[1][1][0]["role"], "user")
+
+            # 5. Daily rate limit enforced -> 429 (AI not called a 3rd time)
+            r3 = app.route_request(
+                http_event(
+                    "POST",
+                    "/api/apps/apchem-mp3/tutor-chat",
+                    {"messages": [{"role": "user", "content": "One more?"}]},
+                    cookies=[cookie],
+                ),
+                table=self.db,
+                secret=self.secret,
+                ai_caller=fake_ai,
+            )
+            self.assertEqual(r3["statusCode"], 429)
+            self.assertEqual(len(captured), 2)
+        finally:
+            os.environ.pop("AI_DAILY_LIMIT", None)
+
 
 if __name__ == "__main__":
     unittest.main()

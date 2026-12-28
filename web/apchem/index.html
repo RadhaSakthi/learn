@@ -1398,6 +1398,313 @@
         --app-max-width: min(90vw, 1200px);
       }
     }
+
+    /* AI Chem Tutor Chat (Per-Question Practice Support) */
+    .practice-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .tutor-launch-bar {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tutor-launch-hint {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .btn-tutor {
+      background: linear-gradient(135deg, #1d4ed8 0%, #6d28d9 100%);
+      color: #fff;
+      border: none;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.22);
+    }
+
+    .btn-tutor:hover {
+      opacity: 0.94;
+    }
+
+    .tutor-panel {
+      background: #fff;
+      border: 1.5px solid #c7d2fe;
+      border-radius: var(--radius);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.08);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tutor-head {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tutor-head-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .tutor-head-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tutor-mode-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #e0f2fe;
+      white-space: nowrap;
+    }
+
+    .tutor-mode-pill.deep {
+      background: rgba(34, 197, 94, 0.25);
+      color: #dcfce7;
+    }
+
+    .tutor-head-btn {
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.1);
+      color: #e2e8f0;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .tutor-head-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
+    .tutor-starters {
+      padding: 10px 12px 6px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tutor-chip {
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: #1e40af;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.14s ease;
+    }
+
+    .tutor-chip:hover {
+      background: #dbeafe;
+    }
+
+    .tutor-chip:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .tutor-messages {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 390px;
+      overflow-y: auto;
+      background: #fcfdff;
+    }
+
+    .tutor-empty {
+      text-align: center;
+      padding: 18px 10px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .tutor-empty strong {
+      display: block;
+      color: var(--ink);
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+
+    .tutor-msg {
+      max-width: 90%;
+      padding: 10px 12px;
+      border-radius: 13px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      word-wrap: break-word;
+    }
+
+    .tutor-msg.user {
+      align-self: flex-end;
+      background: var(--primary);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .tutor-msg.assistant {
+      align-self: flex-start;
+      background: #f1f5f9;
+      color: var(--ink);
+      border: 1px solid #e2e8f0;
+      border-bottom-left-radius: 4px;
+    }
+
+    .tutor-msg.assistant p {
+      margin: 0 0 7px;
+    }
+
+    .tutor-msg.assistant p:last-child {
+      margin-bottom: 0;
+    }
+
+    .tutor-msg.assistant ul,
+    .tutor-msg.assistant ol {
+      margin: 5px 0 7px;
+      padding-left: 18px;
+    }
+
+    .tutor-msg.assistant li {
+      margin-bottom: 3px;
+    }
+
+    .tutor-msg.assistant code {
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .tutor-thinking {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .tutor-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--primary);
+      animation: tutorPulse 1.1s infinite ease-in-out;
+    }
+
+    .tutor-dot:nth-child(2) { animation-delay: 0.18s; }
+    .tutor-dot:nth-child(3) { animation-delay: 0.36s; }
+
+    @keyframes tutorPulse {
+      0%, 80%, 100% { opacity: 0.25; transform: scale(0.85); }
+      40% { opacity: 1; transform: scale(1.1); }
+    }
+
+    .tutor-error {
+      margin: 0 12px 8px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--danger-soft);
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      font-size: 12.5px;
+    }
+
+    .tutor-composer {
+      display: flex;
+      gap: 8px;
+      align-items: flex-end;
+      padding: 10px 12px;
+      background: #fff;
+      border-top: 1px solid var(--border);
+    }
+
+    .tutor-input {
+      flex: 1;
+      min-height: 40px;
+      max-height: 110px;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 11px;
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 1.35;
+      color: var(--ink);
+      background: #fff;
+      resize: none;
+      outline: none;
+    }
+
+    .tutor-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .tutor-foot {
+      padding: 0 12px 9px;
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    @media (min-width: 960px) {
+      .practice-runner-wrap.with-tutor {
+        max-width: 100%;
+      }
+
+      .practice-runner-wrap.with-tutor .practice-split {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: 16px;
+      }
+
+      .practice-runner-wrap.with-tutor .tutor-panel {
+        position: sticky;
+        top: 82px;
+      }
+
+      .tutor-messages {
+        max-height: 460px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -3482,31 +3789,47 @@
           `;
         }
 
+        const chatList = getTutorChat(q.id);
+        const isTutorOpen = !!tutorOpen;
+        const tutorBadge = chatList.length ? ` (${Math.ceil(chatList.length / 2)})` : "";
+
         bodyHtml = `
-          <div class="practice-runner-wrap">
+          <div class="practice-runner-wrap ${isTutorOpen ? "with-tutor" : ""}">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:12.5px; color:var(--muted); font-weight:600;">
               <span>Problem ${practiceIdx + 1} of ${practiceQueue.length}</span>
               <span>${q.difficulty}</span>
             </div>
 
-            <div class="card">
-              <div class="practice-meta-row">
-                <div class="practice-tags">
-                  <span class="pill ${u.pillClass}">${q.psId} · ${u.short}</span>
-                  <span class="pill ${tb.cls}">${tb.label}</span>
+            <div class="practice-split">
+              <div>
+                <div class="card" style="margin-bottom:0;">
+                  <div class="practice-meta-row">
+                    <div class="practice-tags">
+                      <span class="pill ${u.pillClass}">${q.psId} · ${u.short}</span>
+                      <span class="pill ${tb.cls}">${tb.label}</span>
+                    </div>
+                    ${statusPill}
+                  </div>
+                  <h3 class="pq-title">${q.title}</h3>
+                  ${diagramHtml}
+                  <div class="pq-prompt">${q.prompt}</div>
+                  ${interactiveHtml}
+                  <div class="tutor-launch-bar">
+                    <span class="tutor-launch-hint">Stuck or want to go deeper on this ${q.psId} concept?</span>
+                    <button type="button" class="btn btn-tutor btn-sm" onclick="toggleTutorPanel('${q.id}')">
+                      🤖 ${isTutorOpen ? "Hide AI Tutor" : `Ask AI Chem Tutor${tutorBadge}`}
+                    </button>
+                  </div>
                 </div>
-                ${statusPill}
-              </div>
-              <h3 class="pq-title">${q.title}</h3>
-              ${diagramHtml}
-              <div class="pq-prompt">${q.prompt}</div>
-              ${interactiveHtml}
-            </div>
 
-            <div class="practice-nav-row">
-              <button class="btn btn-soft btn-sm" onclick="stepPractice(-1)">← Prev</button>
-              <button class="btn btn-soft btn-sm" onclick="shufflePractice()">🔀 Shuffle</button>
-              <button class="btn btn-primary btn-sm" onclick="stepPractice(1)">Next →</button>
+                <div class="practice-nav-row">
+                  <button class="btn btn-soft btn-sm" onclick="stepPractice(-1)">← Prev</button>
+                  <button class="btn btn-soft btn-sm" onclick="shufflePractice()">🔀 Shuffle</button>
+                  <button class="btn btn-primary btn-sm" onclick="stepPractice(1)">Next →</button>
+                </div>
+              </div>
+
+              ${isTutorOpen ? renderTutorPanelHtml(q, sess) : ""}
             </div>
           </div>
         `;
@@ -3698,6 +4021,349 @@
       recordPracticeOutcome(probId, mastered, { rubricPts: earnedPts, rubricMax: maxPts });
       renderPractice();
       showToast(mastered ? `FRQ Mastered (${earnedPts}/${maxPts} pts)! ✅` : `Saved ${earnedPts}/${maxPts} pts — marked for review 🔁`);
+    }
+
+    // =========================================================================
+    // 5C. PER-QUESTION AI CHEM TUTOR CHAT
+    // =========================================================================
+
+    const TUTOR_STORAGE_KEY = "apchem_tutor_chats_v1";
+    let tutorOpen = false;
+    let tutorChats = (() => {
+      try {
+        const raw = sessionStorage.getItem(TUTOR_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === "object" ? parsed : {};
+      } catch (_) {
+        return {};
+      }
+    })();
+    let tutorLoading = {};
+    let tutorError = {};
+    let tutorDraft = {};
+    let tutorQuota = null;
+
+    function persistTutorChats() {
+      try {
+        sessionStorage.setItem(TUTOR_STORAGE_KEY, JSON.stringify(tutorChats));
+      } catch (_) {}
+    }
+
+    function getTutorChat(probId) {
+      if (!Array.isArray(tutorChats[probId])) tutorChats[probId] = [];
+      return tutorChats[probId];
+    }
+
+    function stripHtmlText(html) {
+      if (!html) return "";
+      const tmp = document.createElement("div");
+      tmp.innerHTML = String(html);
+      return (tmp.textContent || tmp.innerText || "").replace(/\s+/g, " ").trim();
+    }
+
+    function escapeHtmlSafe(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatTutorMarkdown(text) {
+      // Clean any stray LaTeX delimiters/commands into readable chemistry Unicode before escaping
+      const cleaned = String(text || "")
+        .replace(/\$\$([\s\S]*?)\$\$/g, (_, eq) => "`" + eq.trim() + "`")
+        .replace(/\$([^$\n]+)\$/g, "$1")
+        .replace(/\\Delta\b/g, "Δ")
+        .replace(/\\cdot\b/g, "×")
+        .replace(/\\times\b/g, "×")
+        .replace(/\\rightarrow\b|\\to\b/g, "→")
+        .replace(/\\circ\b/g, "°")
+        .replace(/\\pm\b/g, "±");
+      const safe = escapeHtmlSafe(cleaned);
+      const formatInline = (line) => line
+        .replace(/`([^`]+)`/g, "<code>$1</code>")
+        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+        .replace(/\*([^*]+)\*/g, "<em>$1</em>");
+
+      const lines = safe.split(/\r?\n/);
+      let out = [];
+      let inUl = false;
+      let inOl = false;
+
+      const closeLists = () => {
+        if (inUl) { out.push("</ul>"); inUl = false; }
+        if (inOl) { out.push("</ol>"); inOl = false; }
+      };
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) {
+          closeLists();
+          continue;
+        }
+        const ulMatch = line.match(/^[-*•]\s+(.*)$/);
+        const olMatch = line.match(/^\d+[.)]\s+(.*)$/);
+        if (ulMatch) {
+          if (inOl) { out.push("</ol>"); inOl = false; }
+          if (!inUl) { out.push("<ul>"); inUl = true; }
+          out.push(`<li>${formatInline(ulMatch[1])}</li>`);
+        } else if (olMatch) {
+          if (inUl) { out.push("</ul>"); inUl = false; }
+          if (!inOl) { out.push("<ol>"); inOl = true; }
+          out.push(`<li>${formatInline(olMatch[1])}</li>`);
+        } else {
+          closeLists();
+          out.push(`<p>${formatInline(line)}</p>`);
+        }
+      }
+      closeLists();
+      return out.join("") || `<p>${safe}</p>`;
+    }
+
+    function isStudentAnswered(q, sess) {
+      if (q.type === "mcq") return sess.selectedIdx !== null;
+      if (q.type === "numeric") return sess.numericResult === "correct" || sess.numericResult === "wrong" || !!sess.revealedSolution;
+      return !!sess.revealedSolution;
+    }
+
+    function buildTutorQuestionContext(q, sess) {
+      const u = getUnitInfo(q.unit);
+      const answered = isStudentAnswered(q, sess);
+      const letters = ["A", "B", "C", "D"];
+      let studentAttempt = "";
+      let displayAnswer = q.displayAnswer || "";
+
+      if (q.type === "mcq") {
+        displayAnswer = `${letters[q.correctIndex]}) ${stripHtmlText(q.choices[q.correctIndex])}`;
+        if (sess.selectedIdx !== null) {
+          const isRight = sess.selectedIdx === q.correctIndex;
+          studentAttempt = `Selected ${letters[sess.selectedIdx]}) ${stripHtmlText(q.choices[sess.selectedIdx])} (${isRight ? "correct" : "incorrect"})`;
+        }
+      } else if (q.type === "numeric") {
+        if (sess.numericInput) {
+          studentAttempt = `Entered ${sess.numericInput} ${q.unitLabel || ""} (${sess.numericResult || "not checked yet"})`.trim();
+        }
+      } else if (q.type === "frq" && sess.frqNotes) {
+        studentAttempt = `Student scratchpad: ${sess.frqNotes.slice(0, 260)}`;
+      }
+
+      return {
+        psId: q.psId,
+        unit: u ? u.name : q.unit,
+        type: q.type,
+        title: q.title,
+        prompt: stripHtmlText(q.prompt),
+        choices: Array.isArray(q.choices) ? q.choices.map(stripHtmlText) : [],
+        parts: Array.isArray(q.parts) ? q.parts.map(pt => ({ label: pt.label, text: stripHtmlText(pt.text) })) : [],
+        unitLabel: q.unitLabel || "",
+        hint: stripHtmlText(q.hint),
+        displayAnswer: stripHtmlText(displayAnswer),
+        explanation: stripHtmlText(q.explanation),
+        steps: Array.isArray(q.steps) ? q.steps.map(stripHtmlText) : [],
+        rubric: Array.isArray(q.rubric) ? q.rubric.map(r => ({ pts: r.pts, criteria: stripHtmlText(r.criteria), modelAnswer: stripHtmlText(r.modelAnswer) })) : [],
+        trap: stripHtmlText(q.trap),
+        studentAnswered: answered,
+        studentAttempt
+      };
+    }
+
+    function getTutorStarterPrompts(q, answered) {
+      if (!answered) {
+        if (q.type === "numeric") {
+          return [
+            "How do I set up the equation?",
+            "What unit or sign trap should I watch for?",
+            "Guide me through step 1 without giving the answer"
+          ];
+        }
+        if (q.type === "frq") {
+          return [
+            "What AP Chem concepts do I need to mention for full credit?",
+            "Help me outline part (a) step by step",
+            "What common justification mistake loses AP points here?"
+          ];
+        }
+        return [
+          "Give me a nudge on how to think about this",
+          "Which AP Chemistry principle applies here?",
+          "Help me eliminate wrong choices without spoiling the answer"
+        ];
+      }
+      return [
+        "Explain the underlying chemistry concept more deeply",
+        q.type === "mcq" ? "Why are the other answer choices wrong?" : "Walk through why each sign/unit step works",
+        "Quiz me with a quick follow-up variation!"
+      ];
+    }
+
+    function renderTutorPanelHtml(q, sess) {
+      const msgs = getTutorChat(q.id);
+      const answered = isStudentAnswered(q, sess);
+      const loading = !!tutorLoading[q.id];
+      const err = tutorError[q.id] || "";
+      const draft = tutorDraft[q.id] || "";
+      const starters = getTutorStarterPrompts(q, answered);
+      const quotaText = tutorQuota
+        ? `${tutorQuota.remainingToday}/${tutorQuota.dailyLimit} left today`
+        : "40/day tutor quota";
+
+      return `
+        <aside class="tutor-panel" aria-label="AI Chemistry Tutor">
+          <div class="tutor-head">
+            <div class="tutor-head-title">
+              <span>🤖 AI Chem Tutor</span>
+              <span class="tutor-mode-pill ${answered ? "deep" : ""}">${answered ? "Deep-Dive Mode" : "Socratic Mode"}</span>
+            </div>
+            <div class="tutor-head-actions">
+              ${msgs.length ? `<button type="button" class="tutor-head-btn" onclick="clearTutorChat('${q.id}')">Clear</button>` : ""}
+              <button type="button" class="tutor-head-btn" onclick="toggleTutorPanel('${q.id}')">✕</button>
+            </div>
+          </div>
+
+          <div class="tutor-starters">
+            ${starters.map((st, idx) => `
+              <button type="button" class="tutor-chip" ${loading ? "disabled" : ""} onclick="sendStarterTutorPrompt('${q.id}', ${idx})">${escapeHtmlSafe(st)}</button>
+            `).join("")}
+          </div>
+
+          <div class="tutor-messages" id="tutor-msgs-${q.id}">
+            ${msgs.length === 0 && !loading ? `
+              <div class="tutor-empty">
+                <strong>Ask anything about ${escapeHtmlSafe(q.psId)}: ${escapeHtmlSafe(q.title)}</strong>
+                ${answered
+                  ? "Now that you've tried this question, ask for a deeper conceptual breakdown, why other options fail, or a fresh AP-style follow-up!"
+                  : "I'm in Socratic coaching mode — I'll guide you step-by-step with equations, units, and intuition without spoiling the answer (unless you ask!)."}
+              </div>
+            ` : msgs.map(m => `
+              <div class="tutor-msg ${m.role === "user" ? "user" : "assistant"}">
+                ${m.role === "user" ? escapeHtmlSafe(m.content).replace(/\n/g, "<br/>") : formatTutorMarkdown(m.content)}
+              </div>
+            `).join("")}
+            ${loading ? `
+              <div class="tutor-msg assistant">
+                <div class="tutor-thinking">
+                  <span class="tutor-dot"></span><span class="tutor-dot"></span><span class="tutor-dot"></span>
+                  <span>Thinking through the chemistry...</span>
+                </div>
+              </div>
+            ` : ""}
+          </div>
+
+          ${err ? `<div class="tutor-error">${escapeHtmlSafe(err)}</div>` : ""}
+
+          <form class="tutor-composer" onsubmit="event.preventDefault(); sendTutorMessage('${q.id}');">
+            <textarea
+              id="tutor-inp-${q.id}"
+              class="tutor-input"
+              rows="1"
+              maxlength="800"
+              placeholder="Ask about a step, formula, sign, or concept..."
+              oninput="updateTutorDraft('${q.id}', this.value)"
+              onkeydown="handleTutorKeydown(event, '${q.id}')"
+              ${loading ? "disabled" : ""}
+            >${escapeAttr(draft)}</textarea>
+            <button type="submit" class="btn btn-primary btn-sm" style="height:40px; padding:0 14px;" ${loading ? "disabled" : ""}>Send</button>
+          </form>
+
+          <div class="tutor-foot">
+            <span>Question thread saved for this session</span>
+            <span>${escapeHtmlSafe(quotaText)}</span>
+          </div>
+        </aside>
+      `;
+    }
+
+    function scrollTutorToBottom(probId) {
+      requestAnimationFrame(() => {
+        const box = document.getElementById(`tutor-msgs-${probId}`);
+        if (box) box.scrollTop = box.scrollHeight;
+      });
+    }
+
+    function toggleTutorPanel(probId) {
+      tutorOpen = !tutorOpen;
+      renderPractice();
+      if (tutorOpen) {
+        scrollTutorToBottom(probId);
+      }
+    }
+
+    function updateTutorDraft(probId, val) {
+      tutorDraft[probId] = val;
+    }
+
+    function handleTutorKeydown(ev, probId) {
+      if (ev.key === "Enter" && !ev.shiftKey) {
+        ev.preventDefault();
+        sendTutorMessage(probId);
+      }
+    }
+
+    function clearTutorChat(probId) {
+      tutorChats[probId] = [];
+      tutorError[probId] = "";
+      persistTutorChats();
+      renderPractice();
+      showToast("Cleared tutor chat for this question.");
+    }
+
+    function sendStarterTutorPrompt(probId, idx) {
+      const q = getPracticeBank().find(item => item.id === probId);
+      if (!q) return;
+      const sess = getSessionObj(probId);
+      const starters = getTutorStarterPrompts(q, isStudentAnswered(q, sess));
+      const text = starters[idx];
+      if (!text) return;
+      sendTutorMessage(probId, text);
+    }
+
+    async function sendTutorMessage(probId, overrideText) {
+      if (tutorLoading[probId]) return;
+      const q = getPracticeBank().find(item => item.id === probId);
+      if (!q) return;
+      const text = String(overrideText !== undefined ? overrideText : (tutorDraft[probId] || "")).trim();
+      if (!text) return;
+
+      const sess = getSessionObj(probId);
+      const msgs = getTutorChat(probId);
+      msgs.push({ role: "user", content: text.slice(0, 800) });
+      tutorDraft[probId] = "";
+      tutorError[probId] = "";
+      tutorLoading[probId] = true;
+      persistTutorChats();
+      renderPractice();
+      scrollTutorToBottom(probId);
+
+      try {
+        const payload = {
+          questionId: q.id,
+          questionContext: buildTutorQuestionContext(q, sess),
+          messages: msgs.slice(-12)
+        };
+        const resp = await LearnPlatform.apiFetch("/apps/apchem-mp3/tutor-chat", {
+          method: "POST",
+          body: JSON.stringify(payload)
+        });
+        msgs.push({ role: "assistant", content: resp.reply || "I couldn't generate a response. Please try again." });
+        if (typeof resp.remainingToday === "number" && typeof resp.dailyLimit === "number") {
+          tutorQuota = { remainingToday: resp.remainingToday, dailyLimit: resp.dailyLimit };
+        }
+        persistTutorChats();
+      } catch (err) {
+        // Remove the unsent user bubble if quota or network failed so student can retry cleanly
+        msgs.pop();
+        tutorDraft[probId] = text;
+        tutorError[probId] = (err && err.message) || "Could not reach the AI tutor. Please try again.";
+        if (err && err.data && typeof err.data.remainingToday === "number") {
+          tutorQuota = { remainingToday: err.data.remainingToday, dailyLimit: err.data.dailyLimit || 40 };
+        }
+        persistTutorChats();
+      } finally {
+        tutorLoading[probId] = false;
+        renderPractice();
+        scrollTutorToBottom(probId);
+      }
     }
 
     function renderSchedule() {

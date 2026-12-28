@@ -33,6 +33,29 @@ Parameters:
     Type: String
     Default: /radhasakthi/learn/session-secret
     Description: SSM Parameter Store name containing the HMAC session signing key
+  AiProvider:
+    Type: String
+    Default: gemini
+    AllowedValues:
+      - gemini
+      - bedrock
+    Description: AI Tutor backend provider (gemini or bedrock)
+  GeminiModelId:
+    Type: String
+    Default: gemini-3.5-flash-lite
+    Description: Google Gemini API model ID used when AiProvider is gemini
+  GeminiApiKeyParamName:
+    Type: String
+    Default: /radhasakthi/learn/gemini-api-key
+    Description: SSM Parameter Store SecureString name holding the Gemini API key
+  BedrockModelId:
+    Type: String
+    Default: us.amazon.nova-2-lite-v1:0
+    Description: Amazon Bedrock model/inference profile ID used when AiProvider is bedrock
+  AiDailyLimit:
+    Type: Number
+    Default: 40
+    Description: Maximum AI tutor messages per student per UTC day
 
 Resources:
   # ---------------------------------------------------------------------------
@@ -113,6 +136,13 @@ Resources:
                   - ssm:GetParameter
                 Resource:
                   - !Sub 'arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter${SessionSecretParamName}'
+                  - !Sub 'arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter${GeminiApiKeyParamName}'
+              - Effect: Allow
+                Action:
+                  - bedrock:InvokeModel
+                Resource:
+                  - 'arn:aws:bedrock:*::foundation-model/*'
+                  - !Sub 'arn:aws:bedrock:*:${AWS::AccountId}:inference-profile/*'
 
   ApiLogGroup:
     Type: AWS::Logs::LogGroup
@@ -129,7 +159,7 @@ Resources:
       Handler: app.lambda_handler
       Role: !GetAtt ApiLambdaRole.Arn
       MemorySize: 256
-      Timeout: 15
+      Timeout: 30
       Code:
         S3Bucket: !Ref LambdaCodeBucket
         S3Key: !Ref LambdaCodeKey
@@ -140,6 +170,11 @@ Resources:
           ADMIN_EMAILS: !Ref AdminEmails
           ALLOWED_DOMAINS: !Ref AllowedDomains
           SESSION_SECRET_PARAM: !Ref SessionSecretParamName
+          AI_PROVIDER: !Ref AiProvider
+          GEMINI_MODEL_ID: !Ref GeminiModelId
+          GEMINI_API_KEY_PARAM: !Ref GeminiApiKeyParamName
+          BEDROCK_MODEL_ID: !Ref BedrockModelId
+          AI_DAILY_LIMIT: !Ref AiDailyLimit
           COOKIE_SECURE: 'true'
       Tags:
         - Key: Project

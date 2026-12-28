@@ -6,8 +6,11 @@ import decimal
 import json
 import os
 import re
+import urllib.error
+import urllib.parse
+import urllib.request
 import uuid
-from typing import Any, Dict, List, Optional
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 try:
     import boto3
@@ -26,10 +29,14 @@ from jwt_utils import (
 SESSION_COOKIE_NAME = "rs_session"
 SESSION_TTL_SECONDS = 14 * 86400
 MAX_PROGRESS_BYTES = 100 * 1024
+MAX_CHAT_MESSAGES = 12
+MAX_CHAT_MSG_CHARS = 800
+DEFAULT_AI_DAILY_LIMIT = 40
 APP_ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,48}$")
 
 _table_cache = None
 _session_secret_cache: Optional[str] = None
+_gemini_api_key_cache: Optional[str] = None
 
 
 def iso_now() -> str:
@@ -86,6 +93,340 @@ def get_session_secret() -> str:
     resp = ssm.get_parameter(Name=param_name, WithDecryption=True)
     _session_secret_cache = resp["Parameter"]["Value"]
     return _session_secret_cache
+
+
+def get_gemini_api_key() -> str:
+    global _gemini_api_key_cache
+    if _gemini_api_key_cache:
+        return _gemini_api_key_cache
+    direct = os.environ.get("GEMINI_API_KEY", "").strip()
+    if direct:
+        _gemini_api_key_cache = direct
+        return direct
+    param_name = os.environ.get("GEMINI_API_KEY_PARAM", "/radhasakthi/learn/gemini-api-key").strip()
+    if not param_name or boto3 is None:
+        raise RuntimeError("Gemini API key is not configured")
+    ssm = boto3.client("ssm")
+    resp = ssm.get_parameter(Name=param_name, WithDecryption=True)
+    val = str(resp["Parameter"]["Value"]).strip()
+    if not val:
+        raise RuntimeError("Gemini API key parameter is empty")
+    _gemini_api_key_cache = val
+    return val
+
+
+def _get_ai_daily_limit() -> int:
+    raw = os.environ.get("AI_DAILY_LIMIT", str(DEFAULT_AI_DAILY_LIMIT))
+    try:
+        return max(1, int(raw))
+    except Exception:
+        return DEFAULT_AI_DAILY_LIMIT
+
+
+def _get_chat_quota_count(table: Any, user_sub: str, today_str: str) -> int:
+    item = table.get_item(
+        Key={"PK": f"USER#{user_sub}", "SK": f"CHATQUOTA#{today_str}"}
+    ).get("Item")
+    if not item:
+        return 0
+    try:
+        return max(0, int(item.get("count", 0)))
+    except Exception:
+        return 0
+
+
+def _save_chat_quota_count(
+    table: Any, user_sub: str, today_str: str, new_count: int, now_iso: str
+) -> None:
+    table.put_item(
+        Item=to_dynamodb(
+            {
+                "PK": f"USER#{user_sub}",
+                "SK": f"CHATQUOTA#{today_str}",
+                "entityType": "CHATQUOTA",
+                "userId": user_sub,
+                "date": today_str,
+                "count": new_count,
+                "updatedAt": now_iso,
+            }
+        )
+    )
+
+
+def _clip(val: Any, limit: int) -> str:
+    return str(val or "").strip()[:limit]
+
+
+def _build_tutor_system_prompt(app_id: str, qctx: Dict[str, Any]) -> str:
+    ps_id = _clip(qctx.get("psId"), 32)
+    unit = _clip(qctx.get("unit"), 64)
+    qtype = _clip(qctx.get("type"), 24)
+    title = _clip(qctx.get("title"), 160)
+    prompt = _clip(qctx.get("prompt"), 1400)
+    unit_label = _clip(qctx.get("unitLabel"), 32)
+    hint = _clip(qctx.get("hint"), 400)
+    display_answer = _clip(qctx.get("displayAnswer"), 200)
+    explanation = _clip(qctx.get("explanation"), 1000)
+    trap = _clip(qctx.get("trap"), 400)
+    student_answered = bool(qctx.get("studentAnswered"))
+    student_attempt = _clip(qctx.get("studentAttempt"), 300)
+
+    choices_raw = qctx.get("choices") or []
+    choices_lines = []
+    if isinstance(choices_raw, list):
+        letters = ["A", "B", "C", "D", "E"]
+        for i, ch in enumerate(choices_raw[:5]):
+            lbl = letters[i] if i < len(letters) else str(i + 1)
+            choices_lines.append(f"  {lbl}) {_clip(ch, 240)}")
+
+    parts_raw = qctx.get("parts") or []
+    parts_lines = []
+    if isinstance(parts_raw, list):
+        for pt in parts_raw[:6]:
+            if isinstance(pt, dict):
+                parts_lines.append(f"  {_clip(pt.get('label'), 12)} {_clip(pt.get('text'), 300)}")
+
+    steps_raw = qctx.get("steps") or []
+    steps_lines = []
+    if isinstance(steps_raw, list):
+        for idx, st in enumerate(steps_raw[:8], 1):
+            steps_lines.append(f"  {idx}. {_clip(st, 260)}")
+
+    rubric_raw = qctx.get("rubric") or []
+    rubric_lines = []
+    if isinstance(rubric_raw, list):
+        for rb in rubric_raw[:6]:
+            if isinstance(rb, dict):
+                rubric_lines.append(
+                    f"  +{rb.get('pts', 1)} pt: {_clip(rb.get('criteria'), 180)} | Model: {_clip(rb.get('modelAnswer'), 240)}"
+                )
+
+    context_blocks = [
+        f"App: {app_id}",
+        f"Standard / Unit: {ps_id} ({unit})" if ps_id or unit else "",
+        f"Question Type: {qtype} | Title: {title}" if title or qtype else "",
+        f"Problem Prompt:\n{prompt}" if prompt else "",
+        ("Answer Choices:\n" + "\n".join(choices_lines)) if choices_lines else "",
+        ("FRQ Parts:\n" + "\n".join(parts_lines)) if parts_lines else "",
+        f"Expected Unit: {unit_label}" if unit_label else "",
+        f"Official Hint: {hint}" if hint else "",
+        f"Reference Answer (for tutor accuracy only): {display_answer}" if display_answer else "",
+        f"Reference Explanation: {explanation}" if explanation else "",
+        ("Worked Steps:\n" + "\n".join(steps_lines)) if steps_lines else "",
+        ("AP Rubric:\n" + "\n".join(rubric_lines)) if rubric_lines else "",
+        f"Common AP Trap: {trap}" if trap else "",
+    ]
+    problem_block = "\n".join(b for b in context_blocks if b)
+
+    if student_answered:
+        mode_block = (
+            "MODE: DEEP-DIVE EXPLANATION (student has already attempted or revealed this question).\n"
+            + (f"Student's attempt: {student_attempt}\n" if student_attempt else "")
+            + "- Give a crystal-clear, thorough AP Chemistry conceptual explanation connected to the underlying principle.\n"
+            "- If the student made a mistake, gently diagnose the exact sign, unit, stoichiometric, or conceptual misconception.\n"
+            "- Explain why distractors or common AP traps fail when relevant, and offer a brief follow-up conceptual question or deeper insight if helpful."
+        )
+    else:
+        mode_block = (
+            "MODE: SOCRATIC COACHING (student has NOT answered this question yet).\n"
+            "- Guide the student step-by-step using warm, encouraging Socratic tutoring.\n"
+            "- Help them identify the right AP Chemistry principle, equation, units, and sign convention.\n"
+            "- Do NOT reveal the final multiple-choice letter or final calculated numeric answer unless the student explicitly asks you to just reveal the answer.\n"
+            "- End with one short guiding question or next micro-step so the student stays actively thinking."
+        )
+
+    return (
+        "You are an expert, encouraging AP Chemistry tutor helping a high school student master MP3 topics "
+        "(Thermochemistry PS19–PS21, Electrochemistry PS22–PS23, Solutions & Solubility PS24–PS26) for the AP Chemistry Exam.\n\n"
+        f"{mode_block}\n\n"
+        "STYLE & GUARDRAILS:\n"
+        "- Stay focused on AP Chemistry and this problem (politely redirect unrelated off-topic requests).\n"
+        "- Keep replies well-structured and digestible (typically 80–220 words unless the student asks for a complete derivation).\n"
+        "- Use clean plain Markdown (**bold**, bullet points, inline `equations`) and clean Unicode chemistry symbols "
+        "(ΔH°, ΔS°, ΔG°, E°cell, Ksp, →, −, ×, ₂, ⁺, ⁻). NEVER use raw HTML tags or LaTeX ($...$, $$...$$, \\Delta, \\cdot, \\frac); write equations like `q = m × c × ΔT`.\n"
+        "- Double-check all arithmetic, signs (+/−), unit conversions (J ↔ kJ, °C ↔ K, mL ↔ L), and AP College Board justifications.\n\n"
+        f"CURRENT PROBLEM CONTEXT:\n{problem_block}"
+    )
+
+
+def _call_gemini_api(
+    system_prompt: str,
+    messages: List[Dict[str, str]],
+    model_id: str,
+    api_key: str,
+) -> str:
+    safe_model = urllib.parse.quote(model_id, safe=".-_")
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{safe_model}:generateContent"
+    payload: Dict[str, Any] = {
+        "systemInstruction": {"parts": [{"text": system_prompt}]},
+        "contents": [
+            {
+                "role": "model" if m["role"] == "assistant" else "user",
+                "parts": [{"text": m["content"]}],
+            }
+            for m in messages
+        ],
+        "generationConfig": {
+            "temperature": 0.35,
+            "maxOutputTokens": 1200,
+        },
+    }
+    if "2.5" in model_id:
+        payload["generationConfig"]["thinkingConfig"] = {"thinkingBudget": 128}
+
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "Content-Type": "application/json",
+            "x-goog-api-key": api_key,
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=24) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as exc:
+        err_body = ""
+        try:
+            err_body = exc.read().decode("utf-8", errors="ignore")[:300]
+        except Exception:
+            pass
+        print(f"Gemini API HTTP {exc.code}: {err_body}")
+        if exc.code == 429:
+            raise RuntimeError("AI tutor is temporarily busy (provider rate limit). Please try again in a few seconds.")
+        raise RuntimeError(f"AI tutor service error ({exc.code}). Please try again.")
+    except Exception as exc:
+        print(f"Gemini API request failed: {exc!r}")
+        raise RuntimeError("Could not reach the AI tutor right now. Please try again.")
+
+    candidates = data.get("candidates") or []
+    if not candidates:
+        raise RuntimeError("AI tutor returned an empty response. Please rephrase and try again.")
+    parts = ((candidates[0].get("content") or {}).get("parts")) or []
+    texts = [str(p.get("text") or "") for p in parts if isinstance(p, dict) and p.get("text") and not p.get("thought")]
+    reply = "\n".join(t.strip() for t in texts if t.strip()).strip()
+    if not reply:
+        raise RuntimeError("AI tutor returned an empty response. Please try again.")
+    return reply
+
+
+def _call_bedrock_converse(
+    system_prompt: str,
+    messages: List[Dict[str, str]],
+    model_id: str,
+) -> str:
+    if boto3 is None:
+        raise RuntimeError("boto3 is unavailable for Bedrock")
+    client = boto3.client("bedrock-runtime")
+    bedrock_msgs = [
+        {"role": m["role"], "content": [{"text": m["content"]}]}
+        for m in messages
+    ]
+    resp = client.converse(
+        modelId=model_id,
+        system=[{"text": system_prompt}],
+        messages=bedrock_msgs,
+        inferenceConfig={"maxTokens": 700, "temperature": 0.35},
+    )
+    blocks = ((resp.get("output") or {}).get("message") or {}).get("content") or []
+    texts = [str(b.get("text") or "").strip() for b in blocks if isinstance(b, dict) and b.get("text")]
+    reply = "\n".join(t for t in texts if t).strip()
+    if not reply:
+        raise RuntimeError("AI tutor returned an empty response. Please try again.")
+    return reply
+
+
+def _invoke_configured_ai(
+    system_prompt: str, messages: List[Dict[str, str]]
+) -> Tuple[str, str]:
+    provider = os.environ.get("AI_PROVIDER", "gemini").strip().lower()
+    if provider == "bedrock":
+        model_id = os.environ.get("BEDROCK_MODEL_ID", "us.amazon.nova-2-lite-v1:0").strip()
+        return _call_bedrock_converse(system_prompt, messages, model_id), model_id
+    model_id = os.environ.get("GEMINI_MODEL_ID", "gemini-3.5-flash-lite").strip()
+    api_key = get_gemini_api_key()
+    return _call_gemini_api(system_prompt, messages, model_id, api_key), model_id
+
+
+def handle_tutor_chat(
+    user: Dict[str, Any],
+    app_id: str,
+    event: Dict[str, Any],
+    table: Any,
+    ai_caller: Optional[Callable[[str, List[Dict[str, str]]], Tuple[str, str]]] = None,
+) -> Dict[str, Any]:
+    app_id = validate_app_id(app_id)
+    body = parse_json_body(event)
+    raw_messages = body.get("messages")
+    if not isinstance(raw_messages, list) or not raw_messages:
+        return json_response(400, {"error": "messages must be a non-empty list"})
+
+    cleaned_messages: List[Dict[str, str]] = []
+    for item in raw_messages[-MAX_CHAT_MESSAGES:]:
+        if not isinstance(item, dict):
+            continue
+        role = str(item.get("role") or "").strip().lower()
+        if role not in ("user", "assistant"):
+            continue
+        content = str(item.get("content") or "").strip()[:MAX_CHAT_MSG_CHARS]
+        if not content:
+            continue
+        # Merge consecutive messages of the same role cleanly
+        if cleaned_messages and cleaned_messages[-1]["role"] == role:
+            cleaned_messages[-1]["content"] = (
+                cleaned_messages[-1]["content"] + "\n" + content
+            )[:MAX_CHAT_MSG_CHARS]
+        else:
+            cleaned_messages.append({"role": role, "content": content})
+
+    if not cleaned_messages or cleaned_messages[-1]["role"] != "user":
+        return json_response(400, {"error": "Last message must be a non-empty user message"})
+
+    # Ensure conversation starts with a user message (required by Gemini & Bedrock)
+    while cleaned_messages and cleaned_messages[0]["role"] != "user":
+        cleaned_messages.pop(0)
+    if not cleaned_messages:
+        return json_response(400, {"error": "At least one user message is required"})
+
+    qctx = body.get("questionContext")
+    if not isinstance(qctx, dict):
+        qctx = {}
+
+    daily_limit = _get_ai_daily_limit()
+    now_iso = iso_now()
+    today_str = now_iso[:10]
+    used = _get_chat_quota_count(table, user["sub"], today_str)
+    if used >= daily_limit:
+        return json_response(
+            429,
+            {
+                "error": f"Daily AI tutor limit reached ({daily_limit} messages/day). Your quota resets tomorrow (UTC)!",
+                "remainingToday": 0,
+                "dailyLimit": daily_limit,
+            },
+        )
+
+    system_prompt = _build_tutor_system_prompt(app_id, qctx)
+    caller = ai_caller if ai_caller is not None else _invoke_configured_ai
+    try:
+        reply, model_used = caller(system_prompt, cleaned_messages)
+    except RuntimeError as exc:
+        return json_response(502, {"error": str(exc)})
+
+    new_count = used + 1
+    _save_chat_quota_count(table, user["sub"], today_str, new_count, now_iso)
+    remaining = max(0, daily_limit - new_count)
+    return json_response(
+        200,
+        {
+            "reply": reply,
+            "model": model_used,
+            "usedToday": new_count,
+            "remainingToday": remaining,
+            "dailyLimit": daily_limit,
+        },
+    )
 
 
 def get_admin_emails() -> set:
@@ -672,6 +1013,7 @@ def route_request(
     table: Any = None,
     secret: Optional[str] = None,
     jwks_provider=None,
+    ai_caller=None,
 ) -> Dict[str, Any]:
     http_ctx = (event.get("requestContext") or {}).get("http") or {}
     method = (http_ctx.get("method") or event.get("httpMethod") or "GET").upper()
@@ -685,6 +1027,7 @@ def route_request(
                 {
                     "ok": True,
                     "googleConfigured": bool(os.environ.get("GOOGLE_CLIENT_ID", "").strip()),
+                    "aiProvider": os.environ.get("AI_PROVIDER", "gemini").strip().lower(),
                     "time": iso_now(),
                 },
             )
@@ -715,6 +1058,10 @@ def route_request(
         m_visit = re.match(r"^/api/apps/([^/]+)/visit$", path)
         if m_visit and method == "POST":
             return handle_visit(user, m_visit.group(1), event, db)
+
+        m_chat = re.match(r"^/api/apps/([^/]+)/tutor-chat$", path)
+        if m_chat and method == "POST":
+            return handle_tutor_chat(user, m_chat.group(1), event, db, ai_caller=ai_caller)
 
         if method == "GET" and path == "/api/admin/overview":
             return handle_admin_overview(user, event, db)

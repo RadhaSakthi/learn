@@ -9,6 +9,11 @@ APP_REGION="us-east-2"
 CERT_STACK="radhasakthi-learn-cert"
 PLATFORM_STACK="radhasakthi-learn-platform"
 SESSION_PARAM="/radhasakthi/learn/session-secret"
+GEMINI_KEY_PARAM="${GEMINI_KEY_PARAM:-/radhasakthi/learn/gemini-api-key}"
+AI_PROVIDER="${AI_PROVIDER:-gemini}"
+GEMINI_MODEL_ID="${GEMINI_MODEL_ID:-gemini-3.5-flash-lite}"
+BEDROCK_MODEL_ID="${BEDROCK_MODEL_ID:-us.amazon.nova-2-lite-v1:0}"
+AI_DAILY_LIMIT="${AI_DAILY_LIMIT:-40}"
 ADMIN_EMAILS="${ADMIN_EMAILS:-nagaprabhu@gmail.com,radhasakthisolutions@gmail.com}"
 ALLOWED_DOMAINS="${ALLOWED_DOMAINS:-}"
 
@@ -105,7 +110,12 @@ aws cloudformation deploy \
     GoogleClientId="$GOOGLE_CLIENT_ID" \
     AdminEmails="$ADMIN_EMAILS" \
     AllowedDomains="$ALLOWED_DOMAINS" \
-    SessionSecretParamName="$SESSION_PARAM"
+    SessionSecretParamName="$SESSION_PARAM" \
+    AiProvider="$AI_PROVIDER" \
+    GeminiModelId="$GEMINI_MODEL_ID" \
+    GeminiApiKeyParamName="$GEMINI_KEY_PARAM" \
+    BedrockModelId="$BEDROCK_MODEL_ID" \
+    AiDailyLimit="$AI_DAILY_LIMIT"
 
 WEB_BUCKET="$(aws cloudformation describe-stacks \
   --region "$APP_REGION" \
