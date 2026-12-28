@@ -96,7 +96,7 @@ if not updated:
         "id": slug,
         "name": name,
         "subject": subject,
-        "subtitle": f"Interactive {subject} study hub synced to your Google account.",
+        "subtitle": f"Interactive {subject} study hub with automatic cross-device sync.",
         "path": f"/{slug}/",
         "icon": icon,
         "accent": "#2563eb",

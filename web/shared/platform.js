@@ -138,7 +138,7 @@
       <div class="rs-auth-card">
         <div class="rs-auth-icon">${opts.appIcon || "🎓"}</div>
         <h2>${escapeHtml(opts.appTitle || cfg.siteName)}</h2>
-        <p class="rs-auth-sub">Sign in with your Google account so your study progress syncs automatically across your phone, Chromebook, and laptop.</p>
+        <p class="rs-auth-sub">Sign in with Google so your study progress saves securely and syncs automatically across your phone, iPad, Chromebook, and laptop.</p>
         ${
           hasClientId
             ? `<div id="rs-google-btn-wrap" class="rs-google-btn-wrap"></div>`
